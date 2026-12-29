@@ -1,0 +1,1349 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{bm,graphicx,array}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=3pt,topsep=3pt}
+\setlist[itemize]{itemsep=3pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Hall Drift Alone Cannot Expose a Neutron Star's Buried Magnetic Field: Five Exact 3D Laws},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bmvec}{\mathbf{m}}
+\newcommand{\bve}{\mathbf{v}_e}
+\newcommand{\bOm}{\boldsymbol{\Omega}_e}
+\newcommand{\Ha}{\mathrm{Ha}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Oext}{\Omega_{\mathrm{ext}}}
+\newcommand{\Ocl}{\Omega_{\mathrm{cl}}}
+\newcommand{\Gin}{\Gamma_{\mathrm{in}}}
+\newcommand{\Gout}{\Gamma_{\mathrm{out}}}
+\newcommand{\Qohm}{Q_{\mathrm{Ohm}}}
+\newcommand{\Phitot}{\Phi_{\mathrm{tot}}}
+\newcommand{\etamin}{\eta_{\min}}
+\newcommand{\etamax}{\eta_{\max}}
+\newcommand{\etaHall}{\eta_{\mathrm{Hall}}}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Five exact laws of the Hall--Ohm equation]{Hall Drift Alone Cannot Expose a Neutron Star's Buried Magnetic Field: Five Exact 3D Laws}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76W05; Secondary 35Q85, 78A25, 85A30}
+\keywords{Hall-Ohm equation, electron magnetohydrodynamics, Hall drift, neutron star crusts, magnetars, magnetic helicity, Ohmic dissipation, nonlinear stability, magnetic field evolution}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25748994}{December 29, 2026, 11:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/HVMQP.ZHLPL}{mathpreprints.org/HVMQP.ZHLPL}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Magnetic fields in the crusts of neutron stars, and in other plasmas in which only the electrons move, obey the nonlinear Hall--Ohm equation. We prove five laws for this equation in three dimensions. They need no symmetry of the field and no small amplitude, and they hold as long as a solution with the regularity stated in each theorem exists. (1)~If the resistivity vanishes at the surface, Hall drift cannot change the total unsigned magnetic flux through it. A buried field stays buried, and the moment of an initially pure dipole never grows by more than a factor $3/2$. (2)~If the resistivity depends only on depth, the net gain of poloidal energy is at most the fraction $(\sqrt{1+\mathrm{Ha}^2}-1)/(\sqrt{1+\mathrm{Ha}^2}+1)$ of the initial toroidal energy, where $\mathrm{Ha}$ is the peak Hall parameter, and the same holds in the other direction. (3)~States of rigidly rotating electrons, kept up by a fixed forcing or decaying freely in a solid ball with matched coefficients, are stable against perturbations of any size at any Hall parameter. An explicit bound on the shear of the electron flow is also sufficient for stability. (4)~In a closed domain, magnetic helicity limits how fast a Hall cascade can destroy magnetic energy. For uniform resistivity in a periodic box, we find the best energy floor that follows from the energy balance, the helicity balance and the spectral gap alone. (5)~If the core of a star expels the field and the conductivity depends only on depth, the crust must produce a minimum Ohmic heat, fixed by the structure of the crust and by the field at the surface. In a stratified crust model in steady balance without neutrino losses, this minimum exceeds the observed thermal luminosity of all six X-ray dim isolated neutron stars with measured timing, also after corrections for stellar radius and redshift. In uniform crust models these corrections remove most of the excesses. Simulations in three dimensions are consistent with all five laws.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/HVMQP.ZHLPL}{mathpreprints.org/HVMQP.ZHLPL} and \href{https://github.com/david44hello/paper_hall_ohm_five_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 11:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25748994}{doi:10.5281/zenodo.25748994} (latest \href{https://doi.org/10.5281/zenodo.25748993}{25748993}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hall_ohm_five_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hall_ohm_five_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+In the solid crust of a neutron star only the electrons can move, and they carry the magnetic field with them. There, and in electron plasmas on small scales in laboratory opening switches, inertial-confinement targets and space reconnection layers, magnetic fields evolve according to the nonlinear three-dimensional (3D) Hall--Ohm (electron-magneto\-hydrodynamic, EMHD) induction equation~\cite{GoldreichReisenegger1992,CummingArrasZweibel2004,PonsVigano2019,PonsDehmanVigano2026}:
+\begin{equation}
+  \partial_t \bB = -\nabla \times \Big[\,\eta(\bx)\,\bJ + \chi(\bx)\,\bJ \times \bB\,\Big],
+  \qquad \nabla\cdot\bB = 0,
+  \qquad \bJ = \mu_0^{-1}\nabla\times\bB.
+  \label{eq:intro-hall-ohm}
+\end{equation}
+Here $\bB$ is the magnetic field, $\bJ$ is the current density, $\eta(\bx) = \sigma(\bx)^{-1} > 0$ is the electrical resistivity and $\chi(\bx) = (e n_e(\bx))^{-1} > 0$ is the spatially inhomogeneous Hall coefficient, which spans three to four orders of magnitude radially across a neutron-star crust. Unlike linear magnetoquasistatic diffusion ($\chi = 0$), the quadratic Hall drift $\chi\,\bJ\times\bB$ is dispersive, chiral, and non-dissipative ($\bJ\cdot(\chi\,\bJ\times\bB)\equiv 0$ pointwise): it conserves total magnetic energy while strongly coupling poloidal and toroidal field components, launching whistler waves, driving nonlinear cascades to thin current sheets, and interacting with radial electron-density gradients~\cite{VainshteinChitreOlinto2000,RheinhardtGeppert2002,HollerbachRudiger2004,PonsGeppert2007,Reisenegger2007,KojimaKisaka2012}.
+
+\suppressfloats[t]
+\begin{table}[!t]
+\centering
+\caption{What was known, and what this paper proves.}
+\label{tab:known}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{7.0cm}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+\textbf{Theorem~\ref{thm:surface-flux}:} surface flux & Conservation of unsigned flux and the dipole bound for a perfectly conducting fluid core~\cite{BondiGold1950,Backus1968,GubbinsRoberts1983} & The same barrier for Hall drift below a vacuum, also where the zero set of the normal field is not a smooth curve; for positive resistivity, a minimum dissipation for every Hall-driven departure from Ohmic decay \\
+\textbf{Theorem~\ref{thm:conversion}:} conversion & Axisymmetric toroidal fields stay toroidal~\cite{GoldreichReisenegger1992,PonsGeppert2007,Reisenegger2007} & A closed-form ceiling for the energy exchange between toroidal and poloidal fields, for any three-dimensional Hall coefficient; a formula that shows when a toroidal field starts to produce a poloidal one \\
+\textbf{Theorem~\ref{thm:attractor-stability}:} rigid rotation & Energy balance of perturbations without resistivity, for perturbations that vanish at the boundary~\cite{CummingArrasZweibel2004,Reisenegger2007}; linear stability of special axisymmetric equilibria~\cite{Marchant2014} & Exponential decay of perturbations of any size, with resistivity and a vacuum outside; cases in which such states exist or cannot exist; an explicit sufficient condition on the shear \\
+\textbf{Theorem~\ref{thm:helicity-survival}:} helicity & Limits on the dissipation of helicity and the flux of helicity through a boundary~\cite{Berger1984,BergerField1984}; energy bounds from helicity at one instant~\cite{Woltjer1958,ArnoldKhesin2021,YeatesHornig2026} & An energy floor in time for the Hall cascade; its best form when the spectral gap is included, with a transition at half of the maximal helicity; the Hall term in the helicity flux through a stellar surface \\
+\textbf{Theorem~\ref{thm:heating-floor}:} heating & Minimum Ohmic dissipation in the core of the Earth~\cite{Backus1958,Parker1972,Gubbins1975,JacksonLivermore2009}; least-loss currents through a crust~\cite{KarageorgopoulosGourgouliatosContopoulos2019} & The exact minimum for a crust around a core that expels the field, with a free tangential field at the core; a lower bound for the field that enters the core when the heating is smaller \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five laws in plain words}\label{sec:plain}
+
+Simulations and scaling arguments~\cite{GourgouliatosCumming2014MNRAS,GourgouliatosCumming2014PRL,WoodHollerbach2015,GourgouliatosPons2019,Brandenburg2020,IgoshevPopovHollerbach2021,PonsDehmanVigano2026} have raised five questions about this equation. Each of our theorems answers one of them, at least in part.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
+  \item \textbf{Can Hall drift push a strong buried field out through the surface of the star?} At a surface with vacuum outside, the tangential Hall electric field is proportional to the normal magnetic field $B_n$. It therefore vanishes on the curves where $B_n$ changes sign, and only there could unsigned flux be created or destroyed. So only resistivity at the surface can change the total unsigned flux $\oint|B_n|\,\dd S$. If the resistivity is zero at the surface, this flux is constant and a completely buried field stays buried (Theorem~\ref{thm:surface-flux}). On a sphere, the moment of an initially pure dipole then never exceeds $3/2$ of its initial value. No smaller factor holds for all surface fields with the same flux, but we do not know whether a solution comes close to $3/2$. If the resistivity is positive, a field can emerge, and every departure of a decay mode from pure Ohmic decay has a minimum price in dissipated energy.
+
+  \item \textbf{How much toroidal energy can turn into poloidal energy?} The Hall parameter $\Ha=\chi|\bB|/\eta$ compares the Hall term with the resistive term. Let $\Ha_*$ be its largest value in the crust during the time considered, and let the resistivity depend only on the radius. Then the net gain of poloidal energy, inside and outside the star, is at most
+  \[
+    \frac{\sqrt{1+\Ha_*^2}-1}{\sqrt{1+\Ha_*^2}+1}
+  \]
+  times the initial toroidal energy, and the same holds with the two fields exchanged (Theorem~\ref{thm:conversion}). At $\Ha_*=1$ this is about $17.2\%$, and for strong fields it tends to one. Whether a solution can reach the ceiling is open. The theorem also shows when a purely toroidal field starts to produce a poloidal one. If the field and the Hall coefficient are symmetric about the same axis, it never does. If the Hall coefficient depends only on the radius and the field has a single spherical-harmonic degree, it does so at second order in time at the earliest, and an explicit formula decides whether it does so at that order.
+
+  \item \textbf{When is the electron flow stable?} Suppose that the electrons of a reference state rotate rigidly. Then the Hall term does no net work on a perturbation, however large it is, and the energy of the perturbation decays at least like $e^{-2\lambda_1 t}$, where $\lambda_1$ is the slowest Ohmic decay rate (Theorem~\ref{thm:attractor-stability}). Such reference states need a fixed forcing, or a solid ball whose resistivity and Hall coefficient match each other. In an unforced crust with continuous resistivity around a superconducting core they do not exist, and the electrons there always have some shear, which can feed instabilities~\cite{GourgouliatosHollerbach2016,GourgouliatosPons2019}. For that case we give an explicit bound on the shear below which every perturbation decays. The stability of the Hall attractor of Gourgouliatos and Cumming~\cite{GourgouliatosCumming2014PRL}, where the electrons rotate differentially, stays open in general.
+
+  \item \textbf{How fast can a Hall cascade destroy magnetic energy?} Simulations follow this cascade in periodic boxes~\cite{Brandenburg2020,BrandenburgKumar2026}. The Hall term conserves the magnetic helicity, and a field with helicity cannot have arbitrarily little energy. Let $\chi_0\in[0,1]$ be the initial helicity divided by the largest value that the initial energy allows. Theorem~\ref{thm:helicity-survival} gives a floor for the remaining energy at each time, in any closed domain and for any resistivity between two bounds. If the resistivity is uniform and the spectral gap is that of a periodic cube, we find the best floor that follows from three facts alone: the energy balance, the helicity balance and the spectral gap. For $\chi_0<1$ this floor reaches zero at a finite time, and the formula for this time changes at $\chi_0=\frac12$. Solutions of the equation itself can keep more energy, and for the periodic cube and $\chi_0>1/\sqrt2$ we give a second bound that is better at late times. When field lines cross the surface of the star, helicity can also leave through it, and we give the exact formula for this flux.
+
+  \item \textbf{How much heat must the crust produce?} If a superconducting core expels the magnetic field, the currents that support the field outside the star must flow in the crust, and they heat it. For a crust whose conductivity depends only on the radius, Theorem~\ref{thm:heating-floor} gives the smallest possible Ohmic heat for a given field at the surface. For the dipole, this is $137$ and $234$ times the value for a full sphere in our two uniform crust models, and the factor grows like $1/(15\varepsilon^3)$ when the thickness of the crust is a smaller and smaller fraction $\varepsilon$ of the radius. If the crust of a star produces less heat than this, then for the given crust the field must enter the core, and we bound the dipole moment at the core from below.
+\end{enumerate}
+Table~\ref{tab:known} shows what was known and what is new.
+
+In Section~\ref{sec:numerics} we compare the fifth law with measured X-ray luminosities~\cite{Vigano2013,Potekhin2020,OlausenKaspi2014,Manchester2005,Posselt2024}. This comparison assumes a crust in steady thermal balance and neglects neutrino losses, so it is a test under conditions and not a proof that field enters the core of any star. In our stratified crust model, the minimum heat exceeds the observed luminosity of all six X-ray dim isolated neutron stars with measured timing, also when we correct for stellar radius and redshift. In the two uniform models, these corrections remove most of the excesses, among them that of RX~J0806.4$-$4123 with its timing from 2024. At the other extreme, consider the bright magnetars 1E~2259+586 and 4U~0142+614. If their cores expel the field and crustal Ohmic heat alone powers them, then in our crust models at least $88.8\%$ of this heat comes from currents beyond those that the outer dipole requires.
+
+\subsection{What was known}\label{sec:known}
+
+Analytical results on Hall--MHD, EMHD, and geomagnetic dissipation are the foundation for each of these problems: local or small-data Sobolev well-posedness and algebraic decay in homogeneous $\mathbb{R}^3$~\cite{ChaeSchonbek2013,Dai2021}; classical frozen-flux, null-flux-curve, and geomagnetic unsigned-flux dipole constraints~\cite{BondiGold1950,Backus1968,GubbinsRoberts1983}; linearized and finite-amplitude ideal-Hall perturbation energy balances with Maxwell-stress cancellation for rigid electron rotation under vanishing boundary perturbations~\cite{CummingArrasZweibel2004,Reisenegger2007} and linear stability of special axisymmetric equilibria~\cite{Marchant2014}; resistive helicity-dissipation limits, boundary-flux identities, and static relative-helicity energy bounds~\cite{Woltjer1958,Berger1984,BergerField1984,ArnoldKhesin2021,YeatesHornig2026}; and full-sphere or two-interface geomagnetic Ohmic-dissipation lower bounds~\cite{Backus1958,Parker1972,Gubbins1975,JacksonLivermore2009} as well as minimum-Ohmic-loss studies of magnetospheric current closure through neutron-star crusts~\cite{KarageorgopoulosGourgouliatosContopoulos2019}. Our five theorems build directly on this work. (The two recent preprints~\cite{BrandenburgKumar2026,SellickRay2026} are cited for context only; no proof uses them.) None of our results assume large-data global regularity of 3D Hall--Ohm; Theorems~\ref{thm:surface-flux}--\ref{thm:helicity-survival} hold on the finite existence interval $[0,T]$ of solutions under Section~\ref{sec:setup} together with the section-specific regularity and coefficient hypotheses stated in each theorem, while Theorem~\ref{thm:heating-floor} is an instantaneous variational law.
+
+\section{Setting and Regularity}
+\label{sec:setup}
+
+\subsection{Domain, Boundaries, and Governing Equations}
+Let $\Omega := \{\bx \in \mathbb{R}^3 : R_c < |\bx| < R_*\}$ denote a spherical conducting shell with $0 < R_c < R_*$, together with the solid-ball limit $R_c = 0$, where $\Omega := B_{R_*} = \{|\bx| < R_*\}$ fills the origin ($\bx=\mathbf{0}$) and $\Gin = \emptyset$. For $R_c>0$, its inner crust--core boundary is $\Gin := S^2_{R_c}$ (outward normal from $\Omega$ is $-\hat{\br}$); in both cases its outer crust--vacuum surface is $\Gout := S^2_{R_*}$ (outward normal $\bn = +\hat{\br}$), the vacuum exterior is $\Oext := \{|\bx| > R_*\}$, and the active field domain is $\Dcal := \Omega \cup \Gout \cup \Oext = \{|\bx| > R_c\}$ ($\Dcal = \mathbb{R}^3$ when $R_c=0$). Parts~(a)--(b) of Theorem~\ref{thm:surface-flux} hold on any bounded $C^2$ conductor $\Omega \subset \mathbb{R}^3$ with connected unbounded vacuum exterior $\Oext$ and outer boundary $\Gout := \partial\Oext$ (allowing arbitrary inner cavities such as $B_{R_c}$); Theorem~\ref{thm:helicity-survival}(a)--(b) treat closed domains $\Ocl$, namely either a bounded simply connected $C^2$ conductor with perfectly conducting boundary ($\bB\cdot\bn|_{\partial\Ocl}=0$, $\bE_\parallel|_{\partial\Ocl}=\mathbf{0}$) or the zero-mean periodic 3-torus $\mathbb{T}^3_L = (\mathbb{R}/L\mathbb{Z})^3$.
+
+We work throughout in SI units ($\mu_0 > 0$; resistivity $\eta(\bx) = \sigma(\bx)^{-1}$ in $\Omega\cdot\mathrm{m}$; magnetic diffusivity $D_m(\bx) := \eta(\bx)/\mu_0$ in $\mathrm{m}^2\,\mathrm{s}^{-1}$; Hall coefficient $\chi(\bx) := (e n_e(\bx))^{-1}$ in $\mathrm{m}^3\,\mathrm{C}^{-1}$). The exact CGS conversion dictionary for astrophysical catalogs is $B_{\mathrm{SI}}^2/\mu_0 \leftrightarrow B_{\mathrm{CGS}}^2/(4\pi)$, $D_m \leftrightarrow c^2/(4\pi\sigma_{\mathrm{CGS}})$, and $\chi/\mu_0 \leftrightarrow c/(4\pi e n_e)$. Inside $\Omega$,
+\begin{equation}
+  \partial_t \bB = -\nabla\times\bE, \qquad \nabla\cdot\bB = 0, \qquad
+  \bJ := \mu_0^{-1}\nabla\times\bB, \qquad
+  \bE = \eta(\bx)\,\bJ + \chi(\bx)\,\bJ\times\bB = \eta(\bx)\,\bJ - \bve\times\bB,
+  \label{eq:hall-ohm-si}
+\end{equation}
+where $\bve := -\chi(\bx)\,\bJ$ is the electron drift velocity. In the vacuum exterior $\Oext$,
+\begin{equation}
+  \nabla\times\bB = \mathbf{0}, \qquad \nabla\cdot\bB = 0, \qquad
+  |\bB(\bx,t)| = O(|\bx|^{-3}), \quad |\nabla\bB(\bx,t)| = O(|\bx|^{-4}) \quad (|\bx|\to\infty).
+  \label{eq:vacuum-bc}
+\end{equation}
+
+Some further notation: $\nabla_\Gamma$ and $\nabla_\Gamma\cdot$ are the gradient and the divergence along the surface $\Gout$, and $\nabla_{S^2}$ and $\Delta_{S^2}$ are the gradient and the Laplacian on the unit sphere. On spheres we write $\hat{\br}=(n_x,n_y,n_z)$ for the Cartesian components of the radial unit vector. $P_\ell$ is the Legendre polynomial of degree $\ell$.
+
+\subsection{Standing Solution Class $\Rcal_T$}
+For $T > 0$, we say that a classical/strong solution $\bB$ on $[0,T]$ belongs to the standing class $\Rcal_T$ if:
+\begin{enumerate}
+  \item \emph{Coefficients:} $\eta \in L^\infty(\Omega)$ satisfies $0 < \etamin \le \eta(\bx) \le \etamax < \infty$ a.e.\ (except in the ideal-surface clause of Theorem~\ref{thm:surface-flux}(b), which replaces the positive lower bound by $\eta \in C^1(\overline{\Omega})$ with $\eta \ge 0$ in $\Omega$ and $\eta|_{\Gout}\equiv 0$; we assume $\eta \in C^1(\overline{\Omega})$ whenever boundary traces of $\eta\bJ_\parallel$ appear explicitly in Theorems~\ref{thm:surface-flux}(a) and~\ref{thm:helicity-survival}(c), and $\eta\in C^0(\overline{\Omega})$ whenever individual traces of $\eta\bJ_{0,\parallel}$ are separated on $\Gin$ in Theorem~\ref{thm:attractor-stability}(b)); $\chi \in W^{1,\infty}(\Omega)$ with $\chi(\bx) \ge 0$ a.e.\ ($\chi > 0$ in electron-MHD crusts, while $\chi\equiv 0$ recovers pure Ohmic diffusion; $\chi \in C^1(\overline{\Omega})$ for pointwise identities in Theorems~\ref{thm:surface-flux}--\ref{thm:conversion}).
+  \item \emph{Field regularity and global Faraday law:} $\bB \in C^1([0,T]; L^2(\Dcal)^3) \cap C^0([0,T]; H_{\mathrm{loc}}(\mathrm{curl};\Dcal))$ with $\bB|_\Omega \in C^0([0,T]; H^2(\Omega)^3)$ (ensuring $\bJ|_\Omega \in C^0([0,T]; H^1(\Omega)^3)$ possesses $H^{1/2}$ traces on $\Gin,\Gout$), $\bB|_{\Oext} \in C^1([0,T]; C^\infty(\Oext)^3)$ obeying~\eqref{eq:vacuum-bc} uniformly on $[0,T]$, and $\bE \in C^0([0,T]; H_{\mathrm{loc}}(\mathrm{curl};\Dcal))$ with $|\bE(\bx,t)| = O(|\bx|^{-2})$ as $|\bx|\to\infty$, satisfying Faraday's law $\partial_t\bB = -\nabla\times\bE$ distributionally on all of $\Dcal$ (in particular, $\nabla\cdot\bB=0$ distributionally across $\Gout$).
+  \item \emph{Interface and Meissner conditions:} Across $\Gout$, both $\bB$ and $\bE_\parallel$ are continuous (no outer surface current sheet). On $\Gin$ (superconducting Meissner core, imposed in Theorems~\ref{thm:surface-flux}(c), \ref{thm:conversion}, \ref{thm:attractor-stability}, \ref{thm:helicity-survival}(c) and \ref{thm:heating-floor}(a), and relaxed in the last sentence of Theorem~\ref{thm:attractor-stability}(a) and in Theorem~\ref{thm:heating-floor}(b)),
+  \begin{equation}
+    B_r|_{\Gin^+} = 0, \qquad \bE_\parallel|_{\Gin^+} = \mathbf{0} \qquad \text{on } [0,T]\times\Gin,
+    \label{eq:meissner-bc}
+  \end{equation}
+  while the tangential field $\bB_\parallel|_{\Gin^+}$ is completely free (supported by the zero-resistance Meissner screening current $\mathbf{K}_c = \mu_0^{-1}\hat{\br}\times\bB|_{\Gin^+}$).
+\end{enumerate}
+
+\subsection{Fundamental Energy Balance and Ohmic Spectral Gap}
+Define the total magnetic energy (including the vacuum exterior) and instantaneous crustal Ohmic dissipation power:
+\begin{equation}
+  E(t) := \frac{1}{2\mu_0}\int_{\Dcal} |\bB(\bx,t)|^2\,\dd V, \qquad
+  \Qohm(t) := \int_\Omega \eta(\bx)\,|\bJ(\bx,t)|^2\,\dd V.
+  \label{eq:energy-def}
+\end{equation}
+
+\begin{lemma}[Exact Energy Balance, Vacuum-Coupled Compactness, and Spectral Gap]
+\label{lem:energy}
+Let $\bB \in \Rcal_T$ satisfy~\eqref{eq:hall-ohm-si}--\eqref{eq:meissner-bc} on $\Omega=\{R_c<r<R_*\}$ ($0\le R_c<R_*$, with $\Omega=B_{R_*}$ when $R_c=0$). Define the finite-energy vacuum-coupled Maxwell form domain
+\begin{align*}
+  \Vcal := \big\{\bB \in L^2(\Dcal)^3 :\; &\nabla\cdot\bB=0\text{ in }\mathcal{D}'(\Dcal),\ \nabla\times\bB\in L^2(\Dcal)^3\text{ with }\mathrm{supp}(\nabla\times\bB)\subset\overline{\Omega},\\
+  &B_r|_{\Gin}=0\text{ in }H^{-1/2}(\Gin)\big\}
+\end{align*}
+(where the inner trace condition is vacuous when $R_c=0$; distributional $\nabla\cdot\bB=0$ in $\Dcal$ encodes normal continuity $[B_r]_{\Gout}=0$, and global $\nabla\times\bB\in L^2(\Dcal)^3$ with $\nabla\times\bB=\mathbf{0}$ in $\Oext$ encodes tangential magnetic continuity $[\hat{\br}\times\bB]_{\Gout}=\mathbf{0}$ in $H^{-1/2}(\mathrm{div},\Gout)$, excluding outer surface current sheets), and let $\mathcal{H} := \overline{\Vcal}^{L^2(\Dcal)^3}$ be its $L^2(\Dcal)^3$ closure endowed with the energy-scaled Hilbert inner product $\langle\bB_1,\bB_2\rangle_{\mathcal{H}} := \mu_0^{-1}\int_{\Dcal}\bB_1\cdot\bB_2\,\dd V$ (so $\|\bB\|_{\mathcal{H}}^2 = 2E(\bB)$). Then $\Vcal$ embeds compactly into $\mathcal{H}$ with explicit Poincar\'e bound $2\mu_0 E(\bB) \le \frac{R_*^2}{2}\|\nabla\times\bB\|_{L^2(\Omega)}^2$, so the self-adjoint Ohmic operator on $(\mathcal{H},\langle\cdot,\cdot\rangle_{\mathcal{H}})$ defined by the closed coercive quadratic form $\mathcal{Q}(\bB) := \int_\Omega \eta(\bx)|\mu_0^{-1}\nabla\times\bB|^2\,\dd V$ with form domain $\Vcal$ has compact resolvent, discrete positive spectrum $0 < \lambda_1 \le \lambda_2 \le \cdots \to \infty$ coinciding directly with~\eqref{eq:lambda1-def}, and an $\mathcal{H}$-orthonormal eigenbasis (whose unweighted $L^2(\Dcal)$-unit rescalings $\hat{\bB}_k$ appear in Theorem~\ref{thm:surface-flux}\textup{(c)}), with
+\begin{equation}
+  \lambda_1 := \inf_{\bB \in \Vcal\setminus\{\mathbf{0}\}}
+  \frac{\int_\Omega \eta(\bx)\,|\mu_0^{-1}\nabla\times\bB|^2\,\dd V}{\mu_0^{-1}\int_{\Dcal} |\bB|^2\,\dd V}
+  \ge \frac{2\etamin}{\mu_0 R_*^2} > 0.
+  \label{eq:lambda1-def}
+\end{equation}
+For all $t \in [0,T]$,
+\begin{equation}
+  \frac{\dd E}{\dd t} = -\Qohm(t) \le -2\lambda_1 E(t), \qquad \text{and hence} \qquad E(t) \le E(0)\,e^{-2\lambda_1 t}.
+  \label{eq:energy-decay}
+\end{equation}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:energy}.
+
+\section{Theorem 1: Magnetic Flux through the Surface}
+\label{sec:thm1}
+
+\begin{theorem}[Surface Flux Barrier, $3/2$ Dipole Ceiling, and Ohmic Mode-Growth Floor]
+\label{thm:surface-flux}
+Let $\bB \in \Rcal_T$ solve~\eqref{eq:hall-ohm-si}--\eqref{eq:vacuum-bc} in a bounded $C^2$ conductor $\Omega$ matched to a vacuum exterior $\Oext$ (with $\bB|_\Omega \in C^1([0,T]; C^0(\overline{\Omega})^3) \cap C^0([0,T]; C^2(\overline{\Omega})^3)$ and $\eta,\chi \in C^1(\overline{\Omega})$ in parts~(a)--(b), ensuring $\bJ_\parallel \in C^0([0,T]; C^1(\Gout)^3)$ and $\nabla_\Gamma\cdot\mathbf{v}_{e,\parallel}\in C^0([0,T]\times\Gout)$). Define the normal surface field $B_n := \bB\cdot\bn|_{\Gout}$, tangential surface current $\bJ_\parallel := \bn\times(\bJ\times\bn)|_{\Gout^-}$, tangential electron velocity $\mathbf{v}_{e,\parallel} := -\chi\bJ_\parallel$, positive-polarity region $\Gamma_+(t) := \{x\in\Gout : B_n(x,t) > 0\}$, and total unsigned surface flux
+\begin{equation}
+  \Phitot(t) := \oint_{\Gout} |B_n(\cdot,t)|\,\dd S = 2\Phi_+(t),
+  \qquad \Phi_+(t) := \int_{\Gamma_+(t)} B_n(\cdot,t)\,\dd S.
+  \label{eq:thm1-phi}
+\end{equation}
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact Surface Advection--Diffusion Law and Polarity-Inversion Identity.}
+  On $\Gout$, $J_n|_{\Gout^-} \equiv 0$ identically, the tangential Hall electric field is $\bE_{H,\parallel} = \chi B_n(\bJ_\parallel\times\bn) = -B_n(\mathbf{v}_{e,\parallel}\times\bn)$ (vanishing pointwise on every polarity-inversion locus $\mathcal{C}(t) := \{B_n(\cdot,t)=0\}$), and $B_n$ obeys
+  \begin{equation}
+    \partial_t B_n + \nabla_\Gamma\cdot(B_n\mathbf{v}_{e,\parallel}) = -\nabla_\Gamma\cdot(\eta\,\bJ_\parallel\times\bn)
+    \qquad \text{on } [0,T]\times\Gout.
+    \label{eq:thm1-surface-pde}
+  \end{equation}
+  At every $t\in[0,T]$ for which $0$ is a regular value of $B_n(\cdot,t)$ on $\Gout$ (so $\partial\Gamma_+(t)$ is a finite union of $C^1$ closed curves oriented positively around $\Gamma_+(t)$ with respect to $\bn$),
+  \begin{equation}
+    \frac{\dd\Phitot}{\dd t} = 2\frac{\dd\Phi_+}{\dd t} = -2\oint_{\partial\Gamma_+(t)} \eta\,\bJ_\parallel\cdot\dd\boldsymbol{\ell}.
+    \label{eq:thm1-line-int}
+  \end{equation}
+  Without any regular-value assumption (allowing arbitrary critical zeros and X-point topology changes), for any smooth odd non-decreasing family $\sigma_\varepsilon(s) = \sigma_1(s/\varepsilon)$ with $\sigma_1(z)=1$ for $z\ge 1$,
+  \begin{equation}
+    \Phitot(T) - \Phitot(0) = \lim_{\varepsilon\downarrow 0}
+    \int_0^T \oint_{\Gout} \sigma_\varepsilon'(B_n)\,\nabla_\Gamma B_n \cdot (\eta\,\bJ_\parallel\times\bn)\,\dd S\,\dd t,
+    \label{eq:thm1-reg}
+  \end{equation}
+  in which the Hall drift contribution vanishes identically in the limit $\varepsilon\downarrow 0$.
+
+  \item[\textup{(b)}] \textbf{Ideal-Hall Zero-Emergence Barrier and Kinematically Sharp $3/2$ Dipole Ceiling.}
+  If $\eta\in C^1(\overline{\Omega})$ is nonnegative in $\Omega$ with $\eta\equiv 0$ on $\Gout$ (for arbitrary 3D $\chi(\bx)\ge 0$ and arbitrary buried crustal energy) and $\nabla_\Gamma\cdot\mathbf{v}_{e,\parallel}\in L^1(0,T; L^\infty(\Gout))$, then:
+  \textup{(i)} $\Phitot(t) = \Phitot(0)$ for all $t\in[0,T]$;
+  \textup{(ii)} if $B_n(\cdot,0)\equiv 0$ on $\Gout$, then $B_n(\cdot,t)\equiv 0$ for all $t\in[0,T]$;
+  \textup{(iii)} on a spherical surface $\Gout = S^2_{R_*}$, the exterior dipole moment $\bmvec(t) := \frac{3R_*}{2\mu_0}\oint_{S^2_{R_*}} B_r(\cdot,t)\,\hat{\br}\,\dd S$ obeys
+  \begin{equation}
+    |\bmvec(t)| \le \frac{3 R_*}{2\mu_0}\,\Phitot(0) = \frac{3 R_*}{\mu_0}\,\Phi_+(0)
+    \qquad \forall\, t \in [0,T].
+    \label{eq:thm1-dipole-ceil}
+  \end{equation}
+  For any initially pure exterior dipole ($\bmvec(0)\ne\mathbf{0}$, for which $|\bmvec(0)| = \frac{R_*}{\mu_0}\Phitot(0)$), $|\bmvec(t)| \le \frac{3}{2}|\bmvec(0)|$ for all $t\in[0,T]$ (recovering in the Hall--Ohm vacuum-interface setting the classical frozen-flux and null-flux geomagnetic dipole bounds~\cite{BondiGold1950,Backus1968,GubbinsRoberts1983}). The factor $3/2$ is kinematically sharp among smooth zero-net-flux surface distributions (approached arbitrarily closely by concentrating positive and negative flux into antipodal polar spots, along which the static exterior magnetic energy $E_{\mathrm{ext}}$ diverges at fixed $\Phitot(0)$; along any single unforced trajectory with no energy influx through any inner cavity---for instance, $\bE_\parallel|_{\Gin}=\mathbf{0}$ or $\Gin=\emptyset$---Lemma~\ref{lem:energy} keeps $E_{\mathrm{ext}}(t)\le E(t)\le E(0)$ bounded).
+
+  \item[\textup{(c)}] \textbf{Finite-$\eta$ Space--Time Ohmic Mode-Growth Floor.}
+  Let $\bB\in\Rcal_T$ satisfy~\eqref{eq:hall-ohm-si}--\eqref{eq:meissner-bc} on $\Omega=\{R_c<r<R_*\}$ with $\eta \ge \etamin > 0$. Let $\hat{\bB}_k \in \Vcal$ be any $L^2(\Dcal)$-unit-normalized Ohmic eigenmode of Lemma~\ref{lem:energy} ($\int_{\Dcal}|\hat{\bB}_k|^2\,\dd V = 1$, eigenvalue $\lambda_k > 0$; e.g., the lowest $\ell=1$ poloidal dipole eigenmode when $\eta=\eta(r)$ is radial, which is not the slowest mode of $\Vcal$ for uniform $\eta$ and $R_c/R_* > 0.41874$, where the slowest mode is toroidal, whereas strongly stratified radial $\eta(r)$ can preserve a poloidal ground state even in thin shells) satisfying $\nabla\times\hat{\bB}_k \in L^\infty(\Omega)^3$ (guaranteed for all eigenmodes whenever $\eta\in C^{1,\alpha}(\overline{\Omega})$ by interior and boundary Schauder regularity of the elliptic div--curl system $\nabla\times(\eta\hat{\bJ}_k)=\lambda_k\hat{\bB}_k$, $\nabla\cdot\hat{\bJ}_k=0$, and directly by separated Sturm--Liouville ODE regularity for smooth radial $\eta(r)$), set $a_k(t) := (2\mu_0)^{-1/2}\int_{\Dcal}\bB(\cdot,t)\cdot\hat{\bB}_k\,\dd V$, and define
+  \begin{equation}
+    \widehat{\mathcal{M}}_k := \operatorname*{ess\,sup}_{\bx\in\Omega} \frac{\chi(\bx)\,|\nabla\times\hat{\bB}_k(\bx)|}{\sqrt{\eta(\bx)}} < \infty.
+    \label{eq:thm1-Mk}
+  \end{equation}
+  Then on the solution interval $[0,T]$ (for every $t'\in(0,T]$, written at $t'=T$, and requiring no $L^\infty$ assumption on $\bB$),
+  \begin{equation}
+    \big|a_k(T) - e^{-\lambda_k T} a_k(0)\big|
+    \le \widehat{\mathcal{M}}_k\,\sqrt{\frac{1 - e^{-2\lambda_k T}}{4\lambda_k}}\,\sqrt{E(0)^2 - E(T)^2}.
+    \label{eq:thm1-mode-floor}
+  \end{equation}
+  When $\chi\equiv 0$, $a_k(T) = e^{-\lambda_k T}a_k(0)$ identically (note that a buried field with $B_r|_{S^2_{R_*}}(0)\equiv 0$ may have nonzero cancellations among multiple radial modes $a_k(0)$, whose distinct decay rates $e^{-\lambda_k t}$ drive purely Ohmic emergence); for $\chi \not\equiv 0$, any Hall-driven modal departure $\Delta a_k(T) := |a_k(T) - e^{-\lambda_k T}a_k(0)| > 0$ enforces the strictly positive space--time dissipation floor $E(0)^2 - E(T)^2 \ge 4\lambda_k [\Delta a_k(T)]^2 / [\widehat{\mathcal{M}}_k^2(1-e^{-2\lambda_k T})]$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:surface-flux}.
+
+\section{Theorem 2: Conversion between Toroidal and Poloidal Fields}
+\label{sec:thm2}
+
+On the spherical shell $\Omega=\{R_c<r<R_*\}$ matched to $\Oext$, every divergence-free field $\bB\in\Rcal_T$ admits the unique Mie poloidal--toroidal decomposition $\bB = \bB_P + \bB_T$, where $\bB_P = \nabla\times\nabla\times(P\br)$ and $\bB_T = \nabla\times(T\br)$ with zero spherical mean on each $S^2_r$, $T|_{\Oext}\equiv 0$, $T|_{S^2_{R_*}}=0$, and $P|_{S^2_{R_c}}=0$. Set $E_P := \frac{1}{2\mu_0}\int_{\Dcal}|\bB_P|^2\,\dd V$, $E_T := \frac{1}{2\mu_0}\int_\Omega|\bB_T|^2\,\dd V$, $\bJ^{(P)} := \mu_0^{-1}\nabla\times\bB_P$ (toroidal current), $\bJ^{(T)} := \mu_0^{-1}\nabla\times\bB_T$ (poloidal current), and $Q_P := \int_\Omega \eta|\bJ^{(P)}|^2\,\dd V$, $Q_T := \int_\Omega \eta|\bJ^{(T)}|^2\,\dd V$.
+
+\begin{theorem}[Poloidal--Toroidal Conversion Efficiency Ceiling and Toroidal Breakout Rule]
+\label{thm:conversion}
+Let $\bB\in\Rcal_T$ solve~\eqref{eq:hall-ohm-si}--\eqref{eq:meissner-bc} on $\Omega=\{R_c<r<R_*\}$ with \textbf{radial} resistivity $\eta = \eta(r) > 0$ and \textbf{arbitrary 3D (possibly non-axisymmetric)} Hall coefficient $\chi = \chi(\bx) \ge 0$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Algebraic Quadratic Conversion Efficiency Ceiling.}
+  At every $t\in[0,T]$, $E = E_P + E_T$, $\Qohm = Q_P + Q_T$, and
+  \begin{equation}
+    \frac{\dd E_P}{\dd t} = -Q_P + \Tcal_{T\to P}, \qquad
+    \frac{\dd E_T}{\dd t} = -Q_T - \Tcal_{T\to P}, \qquad
+    \Tcal_{T\to P}(t) := \int_\Omega \chi(\bx)\,\bB\cdot(\bJ^{(T)}\times\bJ^{(P)})\,\dd V.
+    \label{eq:thm2-budget}
+  \end{equation}
+  Let $\Ha_* := \sup_{t\in[0,T]}\operatorname*{ess\,sup}_{\bx\in\Omega} \chi(\bx)|\bB(\bx,t)|/\eta(r) \in [0,\infty)$ be the peak local Hall magnetization parameter, and define
+  \begin{equation}
+    \etaHall(\Ha_*) := \frac{\sqrt{1+\Ha_*^2} - 1}{\sqrt{1+\Ha_*^2} + 1} \in [0, 1).
+    \label{eq:thm2-etaHall}
+  \end{equation}
+  Then $E_P(t) + \etaHall(\Ha_*) E_T(t)$ and $E_T(t) + \etaHall(\Ha_*) E_P(t)$ are monotonically non-increasing on $[0,T]$, yielding the bidirectional conversion ceilings
+  \begin{align}
+    E_P(T) - E_P(0) &\le \etaHall(\Ha_*)\,\big(E_T(0) - E_T(T)\big) \le \etaHall(\Ha_*)\,E_T(0), \label{eq:thm2-TtoP}\\
+    E_T(T) - E_T(0) &\le \etaHall(\Ha_*)\,\big(E_P(0) - E_P(T)\big) \le \etaHall(\Ha_*)\,E_P(0). \label{eq:thm2-PtoT}
+  \end{align}
+  In particular, $\etaHall(0) = 0$ (exact Ohmic decoupling), $\etaHall(\Ha_*) = \frac{1}{4}\Ha_*^2 + O(\Ha_*^4)$ for $\Ha_*\ll 1$, and $\etaHall(1) = 3 - 2\sqrt{2} \approx 17.16\%$.
+
+  \item[\textup{(b)}] \textbf{Inhomogeneous 3D Toroidal-Breakout Poisson-Bracket Selection Rule.}
+  If $\bB$ is purely toroidal at an instant $t_0$ ($B_r(\cdot,t_0)\equiv 0$, so $\bB(\cdot,t_0) = \nabla\times(T\br)$ in $\Omega$) with $\bB(\cdot,t_0)|_\Omega \in C^2(\overline{\Omega})^3$, then for radial $\eta(r)$ and arbitrary 3D $\chi(r,\theta,\phi)\in C^1(\overline{\Omega})$,
+  \begin{equation}
+    \partial_t B_r\big|_{t=t_0} = \frac{1}{\mu_0 r^2}\,\big\{\,\chi\,\Delta_{S^2} T,\; T\,\big\}_{S^2},
+    \qquad \{f,g\}_{S^2} := \frac{1}{\sin\theta}\big(\partial_\theta f\,\partial_\phi g - \partial_\phi f\,\partial_\theta g\big).
+    \label{eq:thm2-poisson}
+  \end{equation}
+  Consequently:
+  \begin{itemize}
+    \item[\textup{(i)}] \emph{Axisymmetric invariance about any axis:} If $\chi$ and $T(\cdot,t_0)$ are axisymmetric about a common unit axis $\hat{\mathbf{a}}\in S^2$ (e.g., $\partial_\phi\equiv 0$ for $\hat{\mathbf{a}}=\hat{\mathbf{z}}$, or any rotated zonal harmonic $T = f(r)P_\ell(\hat{\mathbf{a}}\cdot\hat{\br})$ when $\chi=\chi(r)$ is radial, which is non-axisymmetric in fixed $(\theta,\phi)$ coordinates yet axisymmetric about $\hat{\mathbf{a}}$), then $\partial_t B_r|_{t=t_0}\equiv 0$. Moreover, if $\bJ \in L^2(t_0,T;L^\infty(\Omega)^3)$ (e.g., $\bB|_\Omega\in C^0([t_0,T];C^2(\overline{\Omega})^3)$), then because the Hall--Ohm PDE and boundary conditions with radial $\eta(r)$ and $\hat{\mathbf{a}}$-axisymmetric $\chi$ are invariant under rotations about $\hat{\mathbf{a}}$ and axial-vector reflection across meridian planes containing $\hat{\mathbf{a}}$ (and full $SO(3)$-equivariant when $\chi=\chi(r)$ is radial), such purely toroidal fields remain axisymmetric and purely toroidal ($B_r(t)\equiv 0$, $E_P(t)\equiv 0$) for all $t\in[t_0,T]$~\cite{GoldreichReisenegger1992,PonsGeppert2007,Reisenegger2007}, even as quadratic Hall self-advection populates secondary toroidal harmonics $\ell'\ne\ell$ axisymmetric about $\hat{\mathbf{a}}$.
+    \item[\textup{(ii)}] \emph{Single-degree suppression for radial $\chi(r)$ and exact second-order criterion:} When $\chi = \chi(r)$ is \textbf{radial}, if $T(\cdot,t_0)$ is a single-degree spherical harmonic ($\Delta_{S^2}T = -\ell(\ell+1)T$ for a single $\ell\ge 1$, arbitrary $m$-superposition), then instantaneous breakout vanishes identically: $\partial_t B_r|_{t=t_0} \equiv 0$. Thus first-order instantaneous breakout ($\partial_t B_r|_{t=t_0}\ne 0$) strictly requires either multi-$\ell$ coupling or angular Hall stratification $\nabla_{S^2}\chi\ne\mathbf{0}$ (for example, $T=f(r)n_x$ with $\chi = 1+\epsilon n_z$ yields $\{\chi\Delta_{S^2}T,T\}_{S^2} = -2\epsilon f^2 n_x n_y \ne 0$). Moreover, if $\bB \in C^2([t_0,t_0+\delta]; L^2(\Dcal)^3)$ with $\partial_t\bB|_\Omega \in C^0([t_0,t_0+\delta]; C^2(\overline{\Omega})^3)$, then $\partial_t B_r|_{t_0}\equiv 0$ forces $\partial_t\bB_P|_{t_0}\equiv\mathbf{0}$ and yields the exact second-order interior breakout identity
+    \begin{equation}
+      \partial_t^2 B_r\big|_{t=t_0} = \frac{\chi(r)}{\mu_0 r^2}\,\Big\{\big(\Delta_{S^2} + \ell(\ell+1)\big)\,\partial_t T\big|_{t=t_0},\; T\Big\}_{S^2}.
+      \label{eq:thm2-second-order}
+    \end{equation}
+    Hence interior poloidal generation satisfies $B_r(t) = O((t-t_0)^2)$ and $E_P(t) = O((t-t_0)^4)$ as $t\to t_0^+$ (distinct from outer-surface emergence across $S^2_{R_*}$, which remains governed by Theorem~\ref{thm:surface-flux}), with delayed second-order interior poloidal breakout occurring \emph{if and only if}~\eqref{eq:thm2-second-order} is nonvanishing. In particular, nonvanishing~\eqref{eq:thm2-second-order} requires overlap with nonzero Hall coupling ($\chi>0$) and breaking axisymmetry about every axis $\hat{\mathbf{a}}\in S^2$, though broken axisymmetry alone is insufficient:
+    \begin{itemize}
+      \item For a twisted $\ell=1$ mode $T = f_1(r)n_x + f_2(r)n_z$, evaluation of~\eqref{eq:thm2-second-order} (Step~6 of the proof, with radial-$\eta(r)$ Ohmic diffusion annihilated identically by $\Delta_{S^2}+2$) yields $\partial_t^2 B_r|_{t_0} = \frac{4\chi(r)^2}{\mu_0^2 r^3}(f_2 f_1'-f_1 f_2')\,T\,n_y$, which vanishes identically if $\chi(f_2 f_1'-f_1 f_2')\equiv 0$ (e.g., for $\chi\equiv 0$, if $f_1,f_2$ have disjoint radial supports, or if $\chi$ vanishes on the support of the Wronskian), and is nonvanishing \emph{iff} $\chi(r)(f_2(r)f_1'(r)-f_1(r)f_2'(r))\not\equiv 0$ on $(R_c,R_*)$ (noting that a nonzero Wronskian at $r$ automatically guarantees $(f_1(r),f_2(r))\ne(0,0)$).
+      \item For a pure $Y_{2,-2}$ mode $T = f(r)n_x n_y$ obeying the outer vacuum condition $f(R_*)=0$, evaluation of~\eqref{eq:thm2-second-order} (Step~6 of the proof, with radial-$\eta(r)$ Ohmic diffusion annihilated identically by $\Delta_{S^2}+6$) yields
+      \[
+        \partial_t^2 B_r\big|_{t_0} = \frac{4\,\chi(r)\,f(r)^2}{\mu_0^2 r^4}\Big(2r\,\chi(r)\,f'(r) + 3r\,f(r)\,\chi'(r) - 4\,\chi(r)\,f(r)\Big)\,n_z(n_x^2 - n_y^2).
+      \]
+      On any connected component $(a,b)$ of $\{r\in(R_c,R_*):\chi(r)>0\text{ and }f(r)\ne 0\}$, the function $h(r) := r^{-2}\chi(r)^{3/2}f(r)$ obeys $h'(r)=\frac{1}{2}r^{-3}\chi^{1/2}(2r\chi f'+3rf\chi'-4\chi f)$ and vanishes at the upper endpoint $b\le R_*$ (since either $b=R_*$ with $f(R_*)=0$ or $\chi(b)f(b)=0$); by the mean value theorem, $\partial_t^2 B_r|_{t_0}\not\equiv 0$ \emph{iff} $\chi\cdot f\not\equiv 0$ on $(R_c,R_*)$. Section~\ref{sec:numerics} tests a 3D non-axisymmetric $\ell=2$ combination $Y_{2,1}+Y_{2,-2}$.
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:conversion}.
+
+\section{Theorem 3: Stability of Rigid Electron Rotation}
+\label{sec:thm3}
+
+In the ideal-Hall limit ($\eta\equiv 0$) with perturbations vanishing on the boundaries, Cumming, Arras, and Zweibel~\cite[Section~4.2]{CummingArrasZweibel2004} showed via the Maxwell stress tensor that linear perturbations around a rigid-electron-rotation equilibrium conserve perturbation energy, and Reisenegger et al.~\cite[Section~5.3]{Reisenegger2007} retained the quadratic perturbation term $\bj\times\bb$ to obtain the exact local ideal-Hall perturbation energy balance. Theorem~\ref{thm:attractor-stability} extends these results to arbitrary-amplitude 3D resistive Hall--Ohm solutions with vacuum exterior matching, arbitrary 3D $\eta(\bx)>0$ and $\chi(\bx)\ge 0$, arbitrary 3D rotation axis $\bOm$, common fixed electromotive forcing, explicit exponential resistive contraction, and an optimized sufficient differential-electron-shear threshold; global stability of the general \emph{differential}-isorotation Gourgouliatos--Cumming Hall attractor~\cite{GourgouliatosCumming2014PRL} ($\Omega_e = \Omega_e(\Psi)$ non-constant) remains open.
+
+\begin{theorem}[Nonlinear Hall--Ohm Reynolds--Orr Identity and Rigid-Rotation Stability]
+\label{thm:attractor-stability}
+Let $\Omega=\{R_c<r<R_*\}$ ($0\le R_c<R_*$, with $\Omega=B_{R_*}$ when $R_c=0$) have arbitrary 3D $\eta(\bx)\ge\etamin>0$ and arbitrary 3D $\chi(\bx)\ge 0$. Let $\bB,\bB_0 \in \Rcal_T$ be either \textup{(i)} \textbf{any two unforced free-decaying solutions} of~\eqref{eq:hall-ohm-si}--\eqref{eq:meissner-bc}, or \textup{(ii)} a perturbed solution $\bB$ and a reference solution $\bB_0$ sustained by any common field-independent electromotive force $\bE_{\mathrm{src}}(\bx,t)$ (with total electric field $\bE_{\mathrm{tot}}=\eta\bJ+\chi\bJ\times\bB+\bE_{\mathrm{src}}$ obeying $(\bE_{\mathrm{tot}})_\parallel|_{\Gin}=\mathbf{0}$ for both $\bB$ and $\bB_0$, so the difference $\delta\bE = \bE_{\mathrm{tot}}(\bB)-\bE_{\mathrm{tot}}(\bB_0)$ obeys $\delta\bE_\parallel|_{\Gin}=\mathbf{0}$). Define $\bb := \bB - \bB_0$, $\bj := \mu_0^{-1}\nabla\times\bb$, perturbation energy $E_{\bb}(t) := \frac{1}{2\mu_0}\int_{\Dcal}|\bb|^2\,\dd V$, and reference electron velocity $\mathbf{v}_{e,0}(\bx,t) := -\chi(\bx)\bJ_0(\bx,t)$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact Arbitrary-Amplitude Reynolds--Orr Identity and Zero-Torque Invariance.}
+  For every $t\in[0,T]$ and every constant angular velocity $\bOm\in\mathbb{R}^3$,
+  \begin{equation}
+    \int_\Omega (\bOm\times\br)\cdot(\bb\times\bj)\,\dd V = 0,
+    \label{eq:thm3-zero-torque}
+  \end{equation}
+  and $E_{\bb}(t)$ satisfies the exact nonlinear energy identity
+  \begin{equation}
+    \frac{\dd E_{\bb}}{\dd t} = -\int_\Omega \eta(\bx)\,|\bj|^2\,\dd V
+    + \int_\Omega \big(\mathbf{v}_{e,0}(\bx,t) - \bOm\times\br\big)\cdot(\bb\times\bj)\,\dd V.
+    \label{eq:thm3-reynolds-orr}
+  \end{equation}
+  \textup{(}If Meissner exclusion at $\Gin$ is relaxed to $b_r|_{\Gin}\ne 0$ while retaining $\delta\bE_\parallel|_{\Gin}=\mathbf{0}$, the exact core-torque boundary integral $I_{\bOm} := +\mu_0^{-1}\oint_{S^2_{R_c}}((\bOm\times\br)\cdot\bb)\,b_r\,\dd S$ appears on the right-hand side of~\eqref{eq:thm3-zero-torque} and enters the right-hand side of~\eqref{eq:thm3-reynolds-orr} with a \textbf{plus} sign.\textup{)}
+
+  \item[\textup{(b)}] \textbf{Unconditional Nonlinear Stability of Rigid-Electron-Rotation References.}
+  Whenever $\mathbf{v}_{e,0}(\bx,t) = \bOm(t)\times\br$ throughout $\Omega$ (which requires bulk solenoidal compatibility $(\bOm\times\br)\cdot\nabla\chi = 0$, satisfied automatically when $\chi$ is radial or axisymmetric about $\bOm$), the Hall production term in~\eqref{eq:thm3-reynolds-orr} vanishes identically at \textbf{arbitrary Hall parameter $\Ha\in[0,\infty)$} and \textbf{arbitrary 3D perturbation amplitude} on the common existence interval $[0,T]$:
+  \begin{equation}
+    \frac{\dd E_{\bb}}{\dd t} = -\int_\Omega \eta(\bx)\,|\bj|^2\,\dd V \le -2\lambda_1 E_{\bb}(t)
+    \implies E_{\bb}(t) \le E_{\bb}(0)\,e^{-2\lambda_1 t}
+    \qquad \forall\, t\in[0,T].
+    \label{eq:thm3-attractor}
+  \end{equation}
+  Remark~\ref{rem:rigid-exist} says for which coefficients and forcings such references exist.
+
+  \item[\textup{(c)}] \textbf{Sufficient Differential-Electron-Shear Energy-Stability Criterion.}
+  Define the differential-electron-shear number (assumed finite, e.g.\ $\bJ_0\in L^\infty([0,T]\times\Omega)^3$)
+  \begin{equation}
+    \Scal_{\mathrm{Hall}}(t) := \inf_{\bOm\in\mathbb{R}^3}\,\operatorname*{ess\,sup}_{\bx\in\Omega}
+    \frac{\big|\mathbf{v}_{e,0}(\bx,t) - \bOm\times\br\big|}{\sqrt{\eta(\bx)}}.
+    \label{eq:thm3-shear}
+  \end{equation}
+  Then at every $t\in[0,T]$,
+  \begin{equation}
+    \frac{\dd E_{\bb}}{\dd t} \le -\left(1 - \Scal_{\mathrm{Hall}}(t)\sqrt{\frac{\mu_0}{\lambda_1}}\right)
+    \int_\Omega \eta(\bx)\,|\bj|^2\,\dd V.
+    \label{eq:thm3-threshold}
+  \end{equation}
+  Consequently, if $\overline{\Scal} := \sup_{t\in[0,T]}\Scal_{\mathrm{Hall}}(t) < \sqrt{\lambda_1/\mu_0}$, then arbitrary-amplitude 3D perturbations decay exponentially on $[0,T]$:
+  $E_{\bb}(t) \le E_{\bb}(0)\exp\!\big(-2\lambda_1(1 - \overline{\Scal}\sqrt{\mu_0/\lambda_1})\,t\big)$ (at equality $\overline{\Scal}=\sqrt{\lambda_1/\mu_0}$,~\eqref{eq:thm3-threshold} ensures non-increasing perturbation energy $E_{\bb}(t)\le E_{\bb}(0)$).
+\end{enumerate}
+\end{theorem}
+
+
+\begin{remark}[When rigid-rotation references exist]
+\label{rem:rigid-exist}
+The equation and the inner boundary condition~\eqref{eq:meissner-bc} distinguish three cases. Settings~\textup{(i)} and~\textup{(ii)} are those of Theorem~\ref{thm:attractor-stability}.
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{A maintained shell.} This is a Meissner-shell equilibrium ($R_c>0$, setting~\textup{(ii)}): for general $\eta\in L^\infty(\Omega)$, setting~\textup{(ii)} imposes only the combined tangential trace $(\eta\bJ_0 + \bE_{\mathrm{src}})_\parallel|_{\Gin} = \mathbf{0}$ in $H^{-1/2}(\mathrm{div},\Gin)$ (so individual traces need not exist separately if $\eta$ oscillates near $\Gin$), whereas whenever $\eta\in C^0(\overline{\Omega})$ this separates to $(\bE_{\mathrm{src}})_\parallel|_{\Gin} = -\eta\bJ_{0,\parallel}|_{\Gin}$.
+  \item[\textup{(2)}] \emph{A solid ball.} This is the limit $R_c=0$ ($\Gin=\emptyset$): for uniform $\eta,\chi>0$, no nonzero \emph{unforced} rigid-rotation reference exists (since $\bJ_0 = -\chi^{-1}(\bOm(t)\times\br)$ uniquely determines the axisymmetric Biot--Savart field $\bB_0\in\Vcal$, so $\nabla\times(\chi\bJ_0\times\bB_0)=\mathcal{L}_{\bOm\times\br}\bB_0=\mathbf{0}$; hence $\partial_t\bB_0 = -\nabla\times(\eta\bJ_0) = 2\eta\chi^{-1}\bOm(t)$ is spatially uniform in $B_{R_*}$, taking the curl forces $\partial_t\bJ_0=\mathbf{0}$ so $\bJ_0$ and $\bOm$ are constant in time, curl-plus-vacuum uniqueness in Lemma~\ref{lem:energy} implies $\bB_0\in\Vcal$ is static [$\partial_t\bB_0=\mathbf{0}$], and energy decay $\dot{E}(\bB_0)\le -2\lambda_1 E(\bB_0)$ forces $\bB_0\equiv\mathbf{0}$ and $\bOm=\mathbf{0}$), so a uniform-coefficient solid-ball dipole reference $\bJ_0 = -\chi^{-1}(\bOm\times\br)$ requires maintained forcing under setting~\textup{(ii)} (with no inner-boundary forcing needed since $\Gin=\emptyset$). In contrast, nonzero \emph{unforced} free-decaying rigid-rotation references ($\bE_{\mathrm{src}}\equiv\mathbf{0}$, setting~\textup{(i)}) do exist on $B_{R_*}$ with matched inhomogeneous radial coefficients---realized explicitly for uniform $\chi>0$ by the smooth origin-even resistivity $\eta(r) = \eta_c\big(1 - \frac{3r^2}{5R_*^2}\big) \in [\frac{2}{5}\eta_c, \eta_c]$, which supports the exact vacuum-matched decaying rigid-rotation dipole $\bB_0(\bx,t)=e^{-\gamma t}\bB_0(\bx,0)$ with $\bOm(t)=e^{-\gamma t}\bOm(0)$ and $\gamma = 6\eta_c/(\mu_0 R_*^2)$, and conversely for uniform $\eta>0$ by $\chi(r)/\eta \propto r^2/u_1(r)$ where $u_1(r)=r j_1(\pi r/R_*)$ is the fundamental $\ell=1$ poloidal eigenmode (while at the pure-Ohmic degeneracy $\chi\equiv 0$, $\mathbf{v}_{e,0}\equiv\mathbf{0}=\mathbf{0}\times\br$ is trivially rigid for every unforced solution).
+  \item[\textup{(3)}] \emph{An unforced shell.} This is a strictly resistive Meissner shell ($R_c>0$, $\eta\in C^0(\overline{\Omega})$ with $\eta>0$, $\chi>0$, $\bE_{\mathrm{src}}\equiv\mathbf{0}$): because $B_{0,r}|_{\Gin}=0$ yields $\mathbf{0} = \bE_{0,\parallel}|_{\Gin} = \eta\bJ_{0,\parallel}|_{\Gin} + \chi J_{0,r}|_{\Gin}(\hat{\br}\times\bB_{0,\parallel}|_{\Gin})$ and a rigid-rotation reference has purely tangential current $\bJ_0 = -\chi^{-1}(\bOm\times\br)$ ($J_{0,r}\equiv 0$), $\eta|_{\Gin}\ge\etamin>0$ and $\bE_{0,\parallel}|_{\Gin}=\mathbf{0}$ force $\bJ_{0,\parallel}|_{\Gin}=\mathbf{0}$ and hence $\bOm=\mathbf{0}$; thus any nonzero unforced resistive Meissner-shell solution with $\eta\in C^0(\overline{\Omega})$ and $\chi>0$ necessarily exhibits non-rigid differential electron shear, controlled quantitatively by part~\textup{(c)} of the theorem.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[A weaker condition, and the slowest mode for uniform resistivity]
+\label{rem:shear}
+In part~\textup{(c)} of Theorem~\ref{thm:attractor-stability}, more generally, define the crust-weighted Rayleigh constant
+\[
+  \Lambda_{\mathrm{crust}} := \inf_{\bb\in\Vcal\setminus\{\mathbf{0}\}} \frac{\int_\Omega\eta|\bj|^2\,\dd V}{(2\mu_0)^{-1}\int_\Omega|\bb|^2\,\dd V} \ge 2\lambda_1.
+\]
+Then the weakly less restrictive sufficient condition $\overline{\Scal} < \sqrt{\Lambda_{\mathrm{crust}}/(2\mu_0)}$ guarantees $E_{\bb}(t) \le E_{\bb}(0)\exp\!\big(-2\lambda_1(1 - \overline{\Scal}\sqrt{2\mu_0/\Lambda_{\mathrm{crust}}})\,t\big)$. This improves strictly on $\sqrt{\lambda_1/\mu_0}$ if and only if every fundamental eigenmode of $\Vcal$ has nonzero exterior energy, whereas $\Lambda_{\mathrm{crust}} = 2\lambda_1$ identically whenever a fundamental eigenmode is purely toroidal. For uniform $\eta$ this occurs when $R_c/R_*$ lies strictly above the unique poloidal--toroidal ground-state crossover $a_* \approx 0.4187399735$.
+
+This crossover is found as follows. For uniform $\eta$, the Rayleigh quotient increases strictly with $\ell$, so the global fundamental mode of $\Vcal$ has $\ell=1$. With $a:=R_c/R_*\in(0,1)$ and dimensionless wavenumbers $k:=k_* R_*$, the $\ell=1$ poloidal determinant $j_1(ka)y_0(k)-y_1(ka)j_0(k)=0$ reduces to $\sin(k(1-a)) + ak\cos(k(1-a)) = 0$. Its unique fundamental branch $k_P(a)\in(\pi,\pi/(1-a))$ obeys $k_P(1-a)+\arctan(ak_P)=\pi$ with $k_P'(a) = a^2 k_P^3/[1+a^2 k_P^2(1-a)] > 0$ strictly. Substituting $\sin(k_P(1-a)) = -ak_P\cos(k_P(1-a))$ into the $\ell=1$ toroidal determinant $v_j'(a)y_1(k)-v_y'(a)j_1(k)=0$ [$v_j(r):=r j_1(kr)$, $v_y(r):=r y_1(kr)$] reduces exact coincidence $k_T(a)=k_P(a)$ to $k_P(1-a^3 k_P^2)\cos(k_P(1-a))=0$, i.e., $a^3 k_P(a)^2 = 1$ since $k_P(1-a)\in(\pi/2,\pi)$ has $\cos<0$. Because $a\mapsto a^3 k_P(a)^2$ increases strictly from $0$ to $+\infty$ on $(0,1)$, $a_*=0.418739973469\ldots\in(0.418,0.419)$ is the unique crossover on $(0,1)$, with $k_P<k_T$ on $(0,a_*)$ and $k_T<k_P$ on $(a_*,1)$. For example, at $a=0.418$, $k_P=3.68776 < k_T=3.68980$, whereas at $a=0.419$, $k_T=3.69073 < k_P=3.69145$. The shell of our simulations, $R_c/R_* = 0.75$ ($\mu_0=1$, $\eta=0.02$), lies above the crossover, and there $\lambda_1\mu_0 R_*^2/\eta = 42.45436$, $\lambda_1 = 0.849087$, and $\sqrt{\lambda_1/\mu_0}=0.92146$.
+Because~\eqref{eq:thm3-threshold} bounds the production form via $L^\infty$, it is a sufficient global energy-stability criterion rather than a necessary condition for stability.
+\end{remark}
+
+The proof is in Appendix~\ref{app:attractor-stability}.
+
+\section{Theorem 4: Helicity and the Survival of Magnetic Energy}
+\label{sec:thm4}
+
+On a closed domain $\Ocl$ (either a simply connected $C^2$ conductor with $\bB\cdot\bn|_{\partial\Ocl}=0$, $\bE_\parallel|_{\partial\Ocl}=\mathbf{0}$, or the zero-mean periodic 3-torus $\mathbb{T}^3_L$; as shown in Theorem~\ref{thm:helicity-survival}\textup{(c)}, a completely buried vacuum-matched crustal field with $B_r|_{S^2_{R_*}}\equiv 0$ on $[0,T]$ also obeys~\eqref{eq:thm4-unconstrained} even when $\eta(R_*)>0$, because $B_r|_{S^2_{R_*}}\equiv 0$ annihilates both surface helicity fluxes in~\eqref{eq:thm4-open-flux}), let $H(t) := \int_{\Ocl}\bA\cdot\bB\,\dd V$ ($\nabla\times\bA=\bB$) be the gauge-invariant magnetic helicity. Let $K := \mathrm{curl}^{-1}$ be the compact self-adjoint Biot--Savart helicity operator on the closed solenoidal $L^2(\Ocl)^3$ subspace (zero-mean on $\mathbb{T}^3_L$; tangent to $\partial\Ocl$ on a simply connected bounded conductor), and define the Woltjer--Arnold constant $\alpha_1 := \|K\|^{-1} > 0$ (equivalently, the smallest absolute curl eigenvalue on $\mathbb{T}^3_L$, $\alpha_1 = 2\pi/L$)~\cite{ChandrasekharKendall1957,Woltjer1958,ArnoldKhesin2021,YeatesHornig2026}, so $|H(t)| \le \frac{2\mu_0}{\alpha_1}E(t)$ (extending classical solar helicity-dissipation limits~\cite{Berger1984} to the coupled nonlinear Hall-cascade regime). Let $\mu_{\mathrm{curl}}$ be the spectral gap of the curl--curl operator, that is, the largest number with $\int_{\Ocl}|\nabla\times\bB|^2\,\dd V \ge \mu_{\mathrm{curl}}\int_{\Ocl}|\bB|^2\,\dd V$ for all fields of this subspace. For $E(0) > 0$, define the initial fractional helicity, helicity timescale, and dimensionless time:
+\begin{equation}
+  \chi_0 := \frac{\alpha_1 |H(0)|}{2\mu_0 E(0)} \in [0, 1], \qquad
+  \tau_H := \frac{\mu_0}{\etamax\,\alpha_1^2}, \qquad
+  \tau := \frac{t}{\tau_H}.
+  \label{eq:thm4-defs}
+\end{equation}
+
+\begin{theorem}[Hall-Cascade Energy Survival Floor, $\chi_0=1/2$ Transition, and Open-Boundary Flux]
+\label{thm:helicity-survival}
+For any smooth solution of the 3D nonlinear Hall--Ohm equation~\eqref{eq:hall-ohm-si} with arbitrary 3D $\chi(\bx)\ge 0$ (arbitrary Hall cascade strength $\Ha\in[0,\infty)$):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Universal Closed-Domain Survival Floor (Arbitrary $\eta(\bx)\in[\etamin,\etamax]$).}
+  On any closed domain $\Ocl$, $\frac{\dd H}{\dd t} = -2\int_{\Ocl}\eta(\bx)\,\bJ\cdot\bB\,\dd V$, and
+  \begin{equation}
+    \frac{E(t)}{E(0)} \ge \frac{\chi_0 - \sqrt{\tau\,(1+\tau-\chi_0^2)}}{1+\tau}
+    \qquad \forall\, 0 \le \tau < \chi_0^2
+    \qquad \textup{(trivial $0$ for $\tau \ge \chi_0^2$)}.
+    \label{eq:thm4-unconstrained}
+  \end{equation}
+
+  \item[\textup{(b)}] \textbf{Exact Spectral-Gap-Coupled Survival Floor and $\chi_0 = 1/2$ Phase Transition.}
+  Suppose $\eta>0$ is uniform and the curl--curl Ohmic spectral gap equals the squared Woltjer eigenvalue ($\mu_{\mathrm{curl}}=\alpha_1^2$, so $\Qohm \ge 2\tau_H^{-1}E$; this holds \textbf{identically} on $\mathbb{T}^3_L$ with $\alpha_1=2\pi/L$, whereas on bounded shells/balls with natural boundary conditions $\mu_{\mathrm{curl}} < \alpha_1^2$). Define the switching time and exact finite-time extinction horizon
+  \begin{equation}
+    \tau_{\mathrm{sw}}(\chi_0) := \frac{\sqrt{2(1-\chi_0)} - (1-\chi_0)}{2}, \qquad
+    \tau_{\mathrm{kill}}(\chi_0) := \begin{cases}
+      \chi_0^2, & 0 \le \chi_0 \le \tfrac{1}{2},\\[4pt]
+      \tfrac{1}{4} + \tfrac{1}{2}\ln\!\dfrac{1}{2(1-\chi_0)}, & \tfrac{1}{2} < \chi_0 < 1,\\[4pt]
+      +\infty, & \chi_0 = 1.
+    \end{cases}
+    \label{eq:thm4-horizon}
+  \end{equation}
+  Then $\frac{E(t)}{E(0)} \ge y_*(\chi_0,\tau)$ for all $\tau \in [0, T/\tau_H]$ on the solution interval $[0,T]$ (and for all $\tau\ge 0$ whenever the solution exists globally), where:
+  \begin{itemize}
+    \item For $0\le\chi_0\le\frac{1}{2}$, or for $\frac{1}{2}<\chi_0<1$ with $0\le\tau\le\tau_{\mathrm{sw}}(\chi_0)$, $y_*(\chi_0,\tau)$ equals the positive part of~\eqref{eq:thm4-unconstrained}.
+    \item For $\frac{1}{2}<\chi_0<1$ and $\tau_{\mathrm{sw}}(\chi_0) < \tau < \tau_{\mathrm{kill}}(\chi_0)$,
+    \begin{equation}
+      y_*(\chi_0,\tau) = e^{-2(\tau - s_*)}\,\sqrt{1 - 4s_*},
+      \label{eq:thm4-coupled}
+    \end{equation}
+    where $s_* \in (0,\min(\tau,1/4))$ is the unique root of the strictly increasing equation
+    \begin{equation}
+      e^{-2(\tau - s_*)}\Big(1 - 2s_* - \sqrt{1 - 4s_*}\Big) = 1 - \chi_0.
+      \label{eq:thm4-sstar}
+    \end{equation}
+    \item For $\frac{1}{2}<\chi_0<1$ and $\tau \ge \tau_{\mathrm{kill}}(\chi_0)$, $y_*(\chi_0,\tau) = 0$.
+    \item For $\chi_0 = 1$, $y_*(1,\tau) = e^{-2\tau}$ identically for all $\tau\ge 0$ (exact Beltrami decay, continuously recovered as $\chi_0\to 1^-$).
+  \end{itemize}
+  Moreover, for every $\tau > 0$, $y_*(\chi_0,\tau)$ is the \textbf{exact global infimum} over all absolutely continuous scalar trajectories $(E,H)\in AC_{\mathrm{loc}}([0,\infty))$ with $E\ge 0$ and dissipation rate $Q := -\dot{E}\in L^1_{\mathrm{loc}}([0,\infty))$ obeying $Q \ge 2\tau_H^{-1}E$, $|\dot{H}|\le 2\sqrt{2\mu_0\eta Q E}$, and $|H|\le \frac{2\mu_0}{\alpha_1}E$ a.e.: on $0<\tau<\tau_{\mathrm{kill}}(\chi_0)$ it is attained by an explicit two-phase control (given in Step~4 of the proof, with $Q\in C^\infty([0,\tau])$ if $\chi_0\le\frac12$ or $\tau\le\tau_{\mathrm{sw}}(\chi_0)$, and $Q\in C^0([0,\tau])$ otherwise, and continued beyond $\tau$ with $Q=2\tau_H^{-1}E$), while for $0<\chi_0<1$ and $\tau\ge\tau_{\mathrm{kill}}(\chi_0)$, $y_*=0$ is both approached arbitrarily closely by globally Lipschitz strictly positive trajectories ($W^{1,\infty}_{\mathrm{loc}}$, $E>0$) and attained identically at $\tau=\tau_{\mathrm{kill}}(\chi_0)$ in the stated $AC_{\mathrm{loc}}$ class via an integrable inverse-square-root dissipation rate $Q\in L^1_{\mathrm{loc}}$. Remark~\ref{rem:torus} treats the case $\chi_0=0$ and compares the floor with solutions on the periodic cube.
+
+  \item[\textup{(c)}] \textbf{Open Vacuum-Exterior Hall Relative-Helicity Flux Identity.}
+  On a spherical shell $\Omega=\{R_c<r<R_*\}$ with Meissner core~\eqref{eq:meissner-bc}, $\eta,\chi\in C^1(\overline{\Omega})$, and \textbf{vacuum exterior} $\Oext$, working in the decaying Mie gauge $\bA = \bA_P + \bA_T$ ($\bA_P=\nabla\times(P\br)$ with $|\bA_P|=O(r^{-2})$ as $r\to\infty$, $\bA_T=T\br$ with $T|_{\Oext}\equiv 0$), the relative magnetic helicity $H(t) := \int_{\Dcal}\bA\cdot\bB\,\dd V = 2\int_\Omega \bA_P\cdot\bB_T\,\dd V$ (relative to the zero-helicity potential vacuum reference field sharing the same boundary normal trace~\cite{BergerField1984,YeatesHornig2026}, invariant under decaying gauge shifts $\bA\mapsto\bA+\nabla\psi$ with $\psi=O(r^{-1})$ as $r\to\infty$) obeys
+  \begin{equation}
+    \frac{\dd H}{\dd t} = -2\int_\Omega \eta(\bx)\,\bJ\cdot\bB\,\dd V
+    - 2\oint_{S^2_{R_*}} \eta(\bJ_\parallel\times\bA_P)\cdot\hat{\br}\,\dd S
+    + 2\oint_{S^2_{R_*}} B_r\,(\mathbf{v}_{e,\parallel}\cdot\bA_P)\,\dd S.
+    \label{eq:thm4-open-flux}
+  \end{equation}
+  Thus open-crust Hall footpoint shearing $\mathbf{v}_{e,\parallel} = -\chi\bJ_\parallel$ injects or ejects helicity across $S^2_{R_*}$ at rate $+2\oint_{S^2_{R_*}} B_r(\mathbf{v}_{e,\parallel}\cdot\bA_P)\,\dd S$ (matching the Berger--Field boundary flux~\cite{BergerField1984} with outward stellar normal $+\hat{\br}$), whereas for buried fields ($B_r|_{S^2_{R_*}}\equiv 0 \implies \bA_P|_{S^2_{R_*}}=\mathbf{0}$) both boundary fluxes vanish and~\eqref{eq:thm4-unconstrained} applies.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[The case $\chi_0=0$, and solutions on the periodic cube]
+\label{rem:torus}
+As in the proof, write $y$ and $h$ for the energy and the helicity of a trajectory in dimensionless form ($y(0)=1$, $h(0)=\chi_0$) and $q:=-y'$. For $\chi_0=0$ ($\tau_{\mathrm{kill}}(0)=0$), absolute continuity and $y(0)=1$ preclude extinction at $\tau=0$; instead, for every $a>0$ the admissible trajectory $h\equiv 0$, $y(s)=e^{-2s}(1-s/a)_+$ obeys $q-2y=e^{-2s}/a>0$ on $[0,a)$ with $\int_0^a q\,\dd s=1$ and attains $y(a)=0$, proving $\inf y(\tau)=0$ for every $\tau>0$ with no earliest positive extinction time (at $\tau=0$ when $\chi_0<1$, $y(0)=1 > \chi_0 = \lim_{\tau\downarrow 0}y_*(\chi_0,\tau)$ reflects arbitrarily rapid initial dissipation of the non-helical fraction $1-\chi_0$). 
+For $\chi_0\in(0,1)$ Theorem~\ref{thm:helicity-survival}\textup{(b)} establishes exact optimality of the universal scalar energy--helicity relaxation rather than geometry-specific PDE realizability: on particular discrete-spectrum domains such as $\mathbb{T}^3_L$ (where the first excited curl wavenumber is $\alpha_2=\sqrt{2}\alpha_1$), setting $y(\tau):=E(t)/E(0)$ and $h(\tau):=\frac{\alpha_1\,\mathrm{sgn}(H(0))\,H(t)}{2\mu_0 E(0)}$ (assuming $H(0)>0$ without loss of generality by parity, so $h(0)=\chi_0$) and expanding in curl eigenmodes shows that Hall transfer cancels identically from both $y'$ and $h'$ while $G := h - 2^{-1/2}y$ obeys $G'+2G = 2\sum_{|\mathbf{k}|>\alpha_1}\big(\frac{|\mathbf{k}|^2}{\alpha_1^2}-1\big)\big[(2^{-1/2}-\frac{\alpha_1}{|\mathbf{k}|})e_{\mathbf{k},+} + (2^{-1/2}+\frac{\alpha_1}{|\mathbf{k}|})e_{\mathbf{k},-}\big]\ge 0$, whence $(1-2^{-1/2})y(\tau)\ge G(\tau)\ge e^{-2\tau}(\chi_0-2^{-1/2})$ yields the geometry-specific lower bound $g(\chi_0,\tau):=e^{-2\tau}(\chi_0-2^{-1/2})/(1-2^{-1/2})$ for $\chi_0>2^{-1/2}$, which exceeds $y_*(\chi_0,\tau)$ at sufficiently late times (for $\chi_0\to 1^-$, when $\tau > \frac{1}{2}\ln(1+2^{-1/2})\approx 0.2674$, whereas at early times $g(\chi_0,0)<\chi_0=\lim_{\tau\downarrow 0}y_*(\chi_0,\tau)$ for every $2^{-1/2}<\chi_0<1$); the pointwise maximum $\max(g(\chi_0,\tau),y_*(\chi_0,\tau))$ is a valid $\mathbb{T}^3_L$ floor, whereas $\chi_0=1$ is attained identically by a single-wavenumber Beltrami eigenmode.
+\end{remark}
+
+The proof is in Appendix~\ref{app:helicity-survival}.
+
+\section{Theorem 5: The Minimum Ohmic Heating of a Crust}
+\label{sec:thm5}
+
+Define the enlarged penetrating finite-current-energy space (dropping the inner Meissner condition $B_r|_{\Gin}=0$ from $\Vcal$ while preserving the monopole-free solenoidal condition $\oint_{S^2_{R_*}}B_r\,\dd S = \oint_{S^2_{R_c}}B_r\,\dd S = 0$):
+\begin{align*}
+  \Vcal_{\mathrm{pen}} := \Big\{\bB \in L^2(\Dcal)^3 :\; &\nabla\cdot\bB=0\text{ in }\mathcal{D}'(\Dcal),\ \nabla\times\bB\in L^2(\Dcal)^3\text{ with }\mathrm{supp}(\nabla\times\bB)\subset\overline{\Omega},\\
+  &\oint_{S^2_{R_*}} B_r\,\dd S = 0\Big\},
+\end{align*}
+so $\Vcal \subset \Vcal_{\mathrm{pen}}$ is the Meissner-confined subspace $B_r|_{\Gin}=0$ (whereas for $R_c>0$, any vacuum continuation $u_{\ell m}(r) = C r^{-\ell}$ belongs to $\Vcal_{\mathrm{pen}}$ with nonzero exterior multipole $B_{\ell m}(R_*)$, matched scaled traces $R_*^{\ell+2}B_{\ell m}(R_*)=R_c^{\ell+2}B_{\ell m}(R_c)$, and identically zero shell dissipation $\Qohm=0$). Expand any $\bB\in\Vcal_{\mathrm{pen}}$ on $\Omega=\{R_c<r<R_*\}$ ($0\le R_c<R_*$, with $\Omega=B_{R_*}$ when $R_c=0$) in real $L^2(S^2)$-orthonormal spherical harmonics $Y_{\ell m}$ ($\ell\ge 1$, $|m|\le\ell$):
+\begin{equation}
+  P(r,\theta,\phi) = \sum_{\ell=1}^\infty\sum_{m=-\ell}^\ell \frac{u_{\ell m}(r)}{r}\,Y_{\ell m}(\theta,\phi), \qquad
+  B_{\ell m}(r) := \oint_{S^2} B_r(r,\Omega)\,Y_{\ell m}(\Omega)\,\dd\Omega = \frac{\ell(\ell+1)}{r^2}\,u_{\ell m}(r).
+  \label{eq:thm5-exp}
+\end{equation}
+For radial resistivity $\eta=\eta(r)=\sigma(r)^{-1}>0$ ($\eta,\eta^{-1}\in L^\infty(R_c,R_*)$), define the Meissner Green's kernel, weighted shell resistance integral, dipole geometry factor, and kernel-weighted effective crustal conductivity:
+\begin{align}
+  \phi_\ell(r) &:= r^{\ell+1} - R_c^{2\ell+1} r^{-\ell}, &
+  \Ical_\ell[\eta; R_c, R_*] &:= \int_{R_c}^{R_*} \frac{\phi_\ell(r)^2}{\eta(r)}\,\dd r, \notag\\
+  I_1 &:= \int_{R_c}^{R_*} \phi_1(r)^2\,\dd r, &
+  J_1[\sigma] &:= \Ical_1[\sigma^{-1}; R_c, R_*], \qquad
+  \sigma_{\mathrm{eff}}[\sigma] := \frac{J_1[\sigma]}{I_1}.
+  \label{eq:thm5-kernel}
+\end{align}
+
+\begin{theorem}[Multipole Ohmic-Heating Floor and Field-Configuration-Independent Core-Penetration Bound]
+\label{thm:heating-floor}
+At any instant $t$, regardless of nonlinear Hall dynamics, arbitrary hidden toroidal fields, or finite-current thin-layer structure (for $\bB\in\Vcal_{\mathrm{pen}}$, restricting to the Meissner-confined subspace $\Vcal$ in part~\textup{(a)}; distributional bulk current sheets have infinite $\Qohm$ and trivially exceed the finite floor):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact Meissner-Core Multipole Ohmic-Heating Floor.}
+  If $\bB\in\Vcal$ (Meissner superconducting core $B_r|_{S^2_{R_c}} = 0$, with $\bB_\parallel|_{S^2_{R_c}}$ unconstrained), then
+  \begin{equation}
+    \Qohm = Q_P + Q_T \ge \sum_{\ell=1}^\infty\sum_{m=-\ell}^\ell Q_{\ell m}^{\min}, \qquad
+    Q_{\ell m}^{\min} := \frac{(2\ell+1)^2\,R_*^{2\ell+4}}{\ell(\ell+1)\,\mu_0^2\,\Ical_\ell[\eta; R_c, R_*]}\,\big|B_{\ell m}(R_*)\big|^2.
+    \label{eq:thm5-floor}
+  \end{equation}
+  For any zero-mean surface data $B_r|_{S^2_{R_*}} \in H^{1/2}(S^2_{R_*})$ ($\iff \sum_{\ell,m} Q_{\ell m}^{\min} < \infty$), equality holds in the finite-current-energy space $\Vcal$ iff $\bB_T\equiv\mathbf{0}$ and every poloidal mode obeys the unique Euler--Lagrange profile
+  $L_\ell u_{\ell m}(r) := -u_{\ell m}''(r) + \frac{\ell(\ell+1)}{r^2}u_{\ell m}(r) = \frac{(2\ell+1)R_*^\ell u_{\ell m}(R_*)}{\Ical_\ell[\eta; R_c, R_*]}\,\frac{\phi_\ell(r)}{\eta(r)}$.
+  Mode by mode, for each nonzero mode ($B_{\ell m}(R_*)\ne 0$), the minimizing field $\bB_{P,\ell m}$ belongs to $H^2(\Omega)^3$ whenever $\eta\in W^{1,\infty}(R_c,R_*)$, and to $C^\infty(\overline{\Omega})^3$ if and only if $\bx\mapsto\eta(|\bx|)\in C^\infty(\overline{\Omega})$ (i.e., $\eta\in C^\infty([R_c,R_*])$ for $R_c>0$, and additionally $\eta^{(2k+1)}(0)=0$ for all $k\ge 0$ at the solid-ball limit $R_c=0$). Globally across all modes, the summed minimizer belongs to $H^2(\Omega)^3$ (for $\eta\in W^{1,\infty}$) if and only if $B_r|_{S^2_{R_*}}\in H^{3/2}(S^2_{R_*})$ ($\sum_{\ell,m}\ell^3|B_{\ell m}(R_*)|^2<\infty$), and to $C^\infty(\overline{\Omega})^3$ (for $\eta(|\bx|)\in C^\infty(\overline{\Omega})$) if and only if $B_r|_{S^2_{R_*}}\in C^\infty(S^2_{R_*})$. For rough $\eta\in L^\infty(R_c,R_*)$,~\eqref{eq:thm5-floor} is the exact trace-preserving infimum over $\bB|_\Omega\in H^2(\Omega)^3$ (whenever $B_r|_{S^2_{R_*}}\in H^{3/2}(S^2_{R_*})$).
+  Furthermore, for \textbf{Meissner-confined fields} ($u_{1m}(R_c)=0$ for $|m|\le 1$), decomposing each $\ell=1$ radial mode orthogonally as $u_{1m} = u_{1m}^{\min} + \delta u_{1m}$ with $\delta u_{1m}(R_c)=\delta u_{1m}(R_*)=0$ and $\delta u'_{1m}(R_*)=0$ yields the exact four-way nonnegative partition
+  \begin{equation}
+    \Qohm = Q_{\mathrm{dip}}^{\min} + Q_{\mathrm{dip,excess}} + Q_{\ell\ge 2} + Q_T,
+    \label{eq:thm5-partition}
+  \end{equation}
+  where $Q_{\mathrm{dip,excess}} := \sum_{|m|\le 1}\frac{2}{\mu_0^2}\int_{R_c}^{R_*}\eta(r)(L_1 \delta u_{1m})^2\,\dd r \ge 0$ is the Ohmic dissipation of radially structured internal $\ell=1$ dipole currents producing zero exterior dipole moment.
+  For the exterior dipole ($\ell=1$, polar field $B_p = \frac{\mu_0|\bmvec|}{2\pi R_*^3}$),
+  \begin{equation}
+    Q_{\mathrm{dip}}^{\min} = \frac{6\pi\,R_*^6\,B_p^2}{\mu_0^2\,\Ical_1[\eta; R_c, R_*]} \quad \textup{(SI)}
+    \equiv \frac{3}{2}\,\frac{B_p^2\,R_*^6}{\int_{R_c}^{R_*} \frac{(r^3 - R_c^3)^2}{D_m(r)\,r^2}\,\dd r}
+    = \frac{3 c^2}{8\pi}\,\frac{B_p^2\,R_*^6}{J_1[\sigma]} \quad \textup{(CGS)}.
+    \label{eq:thm5-dipole}
+  \end{equation}
+  For uniform $\eta$, the exact crust-to-full-sphere dipole heating amplification ratio ($\varepsilon := (R_*-R_c)/R_*$, extending classical full-sphere and geomagnetic Ohmic-dissipation bounds~\cite{Backus1958,Parker1972,Gubbins1975,JacksonLivermore2009} at $R_c=0$ and complementing crustal minimum-loss current-closure analyses~\cite{KarageorgopoulosGourgouliatosContopoulos2019} to a thin Meissner-excluded shell with unconstrained inner tangential screening field) is
+  \begin{equation}
+    \frac{Q_{\mathrm{dip}}^{\min}(R_c, R_*)}{Q_{\mathrm{dip}}^{\min}(0, R_*)}
+    = \frac{R_*^6}{(R_* - R_c)^3\big(R_*^3 + 3R_*^2 R_c + 6R_* R_c^2 + 5R_c^3\big)}
+    = \frac{1}{15\,\varepsilon^3} + \frac{2}{15\,\varepsilon^2} + \frac{13}{75\,\varepsilon} + O(1).
+    \label{eq:thm5-thin}
+  \end{equation}
+
+  \item[\textup{(b)}] \textbf{Exact Core-Penetration Lower Bound and Penetrating Four-Way Partition (Zero Core-Interior Assumption).}
+  For $0 < R_c < R_*$ and any $\bB\in\Vcal_{\mathrm{pen}}$, without assuming $B_r|_{S^2_{R_c}}=0$ (arbitrary zero-net-flux core-interface field $B_{\ell m}(R_c)$ and outer trace $\oint_{S^2_{R_*}} B_r\,\dd S = 0$---automatic for solenoidal fields without magnetic monopoles---and arbitrary tangential field $u_{\ell m}'(R_c)$),
+  \begin{equation}
+    \Qohm \ge \sum_{\ell=1}^\infty\sum_{m=-\ell}^\ell
+    \frac{(2\ell+1)^2}{\ell(\ell+1)\,\mu_0^2\,\Ical_\ell[\eta; R_c, R_*]}\,
+    \Big|\,R_*^{\ell+2} B_{\ell m}(R_*) - R_c^{\ell+2} B_{\ell m}(R_c)\,\Big|^2.
+    \label{eq:thm5-core-sum}
+  \end{equation}
+  Defining the surface and core-interface vector dipole moments $\bmvec_{\mathrm{surf}} := \frac{3R_*}{2\mu_0}\oint_{S^2_{R_*}} B_r(R_*,\Omega)\hat{\br}\,\dd S$ and $\bmvec_{\mathrm{core}} := \frac{3R_c}{2\mu_0}\oint_{S^2_{R_c}} B_r(R_c,\Omega)\hat{\br}\,\dd S$,~\eqref{eq:thm5-core-sum} yields the universal vector bound
+  \begin{equation}
+    \big|\bmvec_{\mathrm{surf}} - \bmvec_{\mathrm{core}}\big|
+    \le \sqrt{\frac{2\pi}{3}}\,\sqrt{\Ical_1[\eta; R_c, R_*]\,\Qohm},
+    \label{eq:thm5-core-mult}
+  \end{equation}
+  and conditioning the $\ell=1$ minimizer on \emph{both} interface dipole traces yields the universal penetrating four-way orthogonal partition
+  \begin{equation}
+    \Qohm = Q_{\mathrm{dip}}^{\min,\mathrm{pen}} + Q_{\mathrm{dip,excess}}^{\mathrm{pen}} + Q_{\ell\ge 2} + Q_T,
+    \qquad
+    Q_{\mathrm{dip}}^{\min,\mathrm{pen}} := \frac{3}{2\pi\,\Ical_1[\eta; R_c, R_*]}\,\big|\bmvec_{\mathrm{surf}} - \bmvec_{\mathrm{core}}\big|^2,
+    \label{eq:thm5-pen-partition}
+  \end{equation}
+  with $Q_{\mathrm{dip,excess}}^{\mathrm{pen}} := Q_{\ell=1} - Q_{\mathrm{dip}}^{\min,\mathrm{pen}} \ge 0$ (reducing to~\eqref{eq:thm5-partition} when $\bmvec_{\mathrm{core}}=\mathbf{0}$).
+  Whenever $0 < R_c < R_*$ and $B_{p,\mathrm{surf}} := \frac{\mu_0|\bmvec_{\mathrm{surf}}|}{2\pi R_*^3} > 0$ (so $Q_{\mathrm{dip}}^{\min} > 0$), setting the \emph{signed} aligned core-interface dipole projection $m_{\mathrm{core}} := \bmvec_{\mathrm{core}}\cdot\hat{\bmvec}_{\mathrm{surf}}$ and $B_{p,\mathrm{core}} := \frac{\mu_0 m_{\mathrm{core}}}{2\pi R_c^3} = \frac{3}{4\pi}\oint_{S^2} B_r(R_c,\Omega)(\hat{\bmvec}_{\mathrm{surf}}\cdot\hat{\br})\,\dd\Omega$ yields
+  \begin{equation}
+    \frac{m_{\mathrm{core}}}{|\bmvec_{\mathrm{surf}}|} \ge 1 - \sqrt{\frac{\Qohm}{Q_{\mathrm{dip}}^{\min}}},
+    \qquad\text{equivalently}\qquad
+    B_{p,\mathrm{core}} \ge \left(\frac{R_*}{R_c}\right)^3 B_{p,\mathrm{surf}}
+    \left(1 - \sqrt{\frac{\Qohm}{Q_{\mathrm{dip}}^{\min}}}\right),
+    \label{eq:thm5-core-bound}
+  \end{equation}
+  providing a strictly positive, field-configuration-independent certificate of aligned core flux penetration whenever $\Qohm < Q_{\mathrm{dip}}^{\min}$.
+
+  \item[\textup{(c)}] \textbf{Magneto-Thermal Identifiability Corollary.}
+  Assume $B_{p,\mathrm{surf}} > 0$ ($\bmvec_{\mathrm{surf}}\ne\mathbf{0}$, so $Q_{\mathrm{dip}}^{\min}>0$), with $0 < R_c < R_*$ whenever a nonzero core-interface moment $\bmvec_{\mathrm{core}}$ on $S^2_{R_c}$ is invoked.
+  \textup{(i)} \emph{Exact magnetic certificate:} Whenever the true crustal Ohmic heating power satisfies $\Qohm < Q_{\mathrm{dip}}^{\min}[\eta_{\mathrm{ref}}; R_{c,\mathrm{ref}}, R_*]$ for a reference radial profile $\eta_{\mathrm{ref}}(r)$ and crust thickness $\Delta R_{\mathrm{ref}} = R_* - R_{c,\mathrm{ref}}$ ($0 < R_{c,\mathrm{ref}} < R_*$), at least one of the following must hold: (1)~aligned core flux penetration across $S^2_{R_c}$, (2)~higher kernel-weighted crustal conductivity $\sigma_{\mathrm{eff}} > \sigma_{\mathrm{eff}}[1/\eta_{\mathrm{ref}}]$, or (3)~a thicker conducting crust $\Delta R > \Delta R_{\mathrm{ref}}$; and together they satisfy the joint inequality $m_{\mathrm{core}}/|\bmvec_{\mathrm{surf}}| \ge 1 - \sqrt{\Qohm/Q_{\mathrm{dip}}^{\min}[\sigma_{\mathrm{eff}}, R_c, R_*]}$.
+  \textup{(ii)} \emph{Thermal-balance inference:} Under the non-relativistic whole-star thermal energy balance $\Qohm = L_\gamma + L_\nu + C_V\dot{T}$ (where $L_\gamma$ is the photon luminosity of the surface, $L_{\mathrm{bol}}^\infty$ is the bolometric thermal luminosity for a distant observer, and $L_\nu$ and $C_V\dot{T}$ denote whole-star neutrino luminosity and thermal-storage rate---equivalently, a crust-only budget includes the conductive flux $L_{\mathrm{cond}}$ exchanged with the core, which satisfies $L_{\mathrm{cond}} = L_{\nu,\mathrm{core}} + C_{V,\mathrm{core}}\dot{T}$ in a nearly isothermal interior---and adopting the Newtonian catalog convention $L_\gamma \approx L_{\mathrm{bol}}^\infty$ up to $O(1)$ general-relativistic redshift factors), a steady-state ($C_V\dot{T}=0$) crust-confined star with $(\eta_{\mathrm{ref}}, R_{c,\mathrm{ref}})$ and $Q_{\mathrm{dip}}^{\min}[\eta_{\mathrm{ref}}] > L_\gamma$ requires neutrino cooling $L_\nu \ge Q_{\mathrm{dip}}^{\min}[\eta_{\mathrm{ref}}] - L_\gamma$; conversely, whenever independent cooling physics establishes that the combined non-photon budget $L_\nu + C_V\dot{T}$ lies strictly below the margin $Q_{\mathrm{dip}}^{\min}[\eta_{\mathrm{ref}}] - L_\gamma$ (noting that $L_\nu\ll L_\gamma$ alone does not bound $C_V\dot{T}$ outside steady balance $C_V\dot{T}=0$), the joint escape inequality of~(i) holds with $\Qohm = L_\gamma + L_\nu + C_V\dot{T}$. Thus catalog comparisons at $C_V\dot{T}=0$, $L_\nu=0$ serve as conditional steady-state fitted-luminosity stress tests, while unconditional physical exclusion certificates require independent bounds on both unseen photon components and $L_\nu + C_V\dot{T}$.
+  \textup{(iii)} \emph{Non-minimal internal dissipation:} For a \textbf{Meissner-confined} star ($u_{1m}(R_c)=0$, $B_{p,\mathrm{surf}}>0$) whose observed luminosity $L_\gamma$ is powered exclusively by crustal Ohmic heating ($\Qohm \ge L_\gamma > Q_{\mathrm{dip}}^{\min}$), the exact orthogonal partition~\eqref{eq:thm5-partition} forces $Q_{\mathrm{dip,excess}} + Q_{\ell\ge 2} + Q_T \ge L_\gamma - Q_{\mathrm{dip}}^{\min}$ of dissipation into non-minimal internal currents invisible to the exterior dipole (poloidal currents driven by the toroidal field $Q_T$, higher multipoles $Q_{\ell\ge 2}$, and/or radially structured $\ell=1$ currents $Q_{\mathrm{dip,excess}}$; arbitrary excess can reside in $Q_{\mathrm{dip,excess}}$ alone---for example, adding a multiple of $\delta u=(r-R_c)^3(R_*-r)^2$ preserves all boundary traces while adding positive dipole-sector dissipation---so isolating $Q_{\ell\ge 2}+Q_T$ separately requires an independent bound on $Q_{\mathrm{dip,excess}}$, while for $0 < R_c < R_*$ admitting anti-aligned core flux penetration $\bmvec_{\mathrm{core}} = (1 - \sqrt{L_\gamma/Q_{\mathrm{dip}}^{\min}})\bmvec_{\mathrm{surf}}$ [well-defined since $Q_{\mathrm{dip}}^{\min}>0$] achieves $Q_{\mathrm{dip}}^{\min,\mathrm{pen}}=L_\gamma$ via~\eqref{eq:thm5-pen-partition} with zero excess dissipation).
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:heating-floor}.
+
+\section{Simulations and Comparison with Neutron-Star Catalogs}
+\label{sec:numerics}
+
+\subsection{Simulations in three dimensions}
+The proofs of the five theorems are analytic. The simulations of this section only illustrate them. We solve the full nonlinear equation~\eqref{eq:hall-ohm-si}, without axisymmetry or linearization, in dimensionless units ($\mu_0=1$, $R_*=1$) and in two geometries. The first is a spherical shell with a vacuum outside and a superconducting core inside, with $16$ Chebyshev points in the radius and real spherical harmonics up to degree $12$. The second is a periodic cube with $64^3$ points. Table~\ref{tab:gpu-summary} lists the runs, and Figures~\ref{fig:thm1}--\ref{fig:thm4} show the results. Appendix~\ref{app:numerics} describes the method, the initial data and the checks of accuracy.
+
+Runs with $20$ radial points and harmonics up to degree $14$ agree with these runs to better than $0.008\%$ for emergence, flux concentration, toroidal breakout and stratified heating, and to $0.31\%$ for the conversion at high Hall parameter. The initial data are built to satisfy the boundary conditions at $t=0$, but not the conditions of higher order that a solution smooth up to $t=0$ would need. The runs are therefore checks of consistency at finite resolution, and they do not realize every regularity hypothesis of the theorems.
+
+\begin{table}[t]
+\centering
+\caption{The simulations of the full 3D equation: parameters, laws and results for Theorems~\ref{thm:surface-flux}--\ref{thm:heating-floor} (dimensionless $\mu_0=1$, $R_*=1$; $N_r=16, L_{\max}=12$ spherical shell with instantaneous $t=0$ boundary-compatible initial data---higher-order differentiated $C^2_t$ compatibility not enforced, see Appendix~\ref{app:numerics}---nonlinear Meissner spheroidal inner BC, and third-order $\mathrm{ARS}(4,4,3)$; $N=64^3$ periodic $\mathbb{T}^3_{2\pi}$; double precision; extrema are taken over the stored output steps). Appendix~\ref{app:numerics} explains the symbols $E_S$, $P_{\mathrm{in}}$, $\Phi$ and $\Psi$.}
+\label{tab:gpu-summary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Law & 3D PDE Experiment \& Parameters & Analytical Law / Ceiling & Result \\
+\midrule
+Thm~\ref{thm:surface-flux}(a--b) & Buried $(1,0)$ pol.\ + $(2,0),(2,1)$ tor.\ ($R_c=0.80$, $\chi=1$, $\eta\in\{2\!\times\!10^{-2},2\!\times\!10^{-3},2\!\times\!10^{-4}\}$, $t=0.04$) & Ideal $\eta=0$: $\Phi_{\mathrm{tot}}\equiv 0$ (resistive trend as $\eta\downarrow$) & $3.42\!\times\!10^{-3}\!\to\!2.73\!\times\!10^{-4}\!\to\!1.16\!\times\!10^{-5}$ ($295\times$ drop for $100\times$ lower $\eta$) \\
+Thm~\ref{thm:surface-flux}(b) & Poleward / equatorward dipole ($R_c=0.80$, $\eta=2\!\times\!10^{-4}$, $\chi=1$, $\Ha_0=219.5$, $t=0.45$) & $\mathcal{R}_m \le 3/2 = 1.500$ (kinematic for any surface field; illustrates Hall flux concentration) & $\mathcal{R}_m = 1.1382$ ($|\bmvec|/|\bmvec_0|=1.098$, $E_{\mathrm{ext}}\!\times\!1.285$) / $0.6968$ ($0.674$, $\times 0.653$) \\
+Thm~\ref{thm:surface-flux}(c) & $\ell=1$ poloidal eigenmode floor (the buried run with $\eta=2\!\times\!10^{-3}$ and the poleward run) & Eq.~\eqref{eq:thm1-mode-floor} ($\mathrm{LHS}/\mathrm{RHS}\le 1$) & Sampled $\max(\mathrm{LHS}/\mathrm{RHS}) = 0.0029 \le 1$ \\
+Thm~\ref{thm:conversion}(a) & 16-run $T\leftrightarrow P$ ($R_c=0.75$, $\eta=0.01$, $\chi\in[0.05,8]$, $\Ha_*\in[0.24,62.7]$) & $\Delta E/|\Delta E_{\mathrm{src}}| \le \etaHall(\Ha_*)$ & All 16 lie below the ceiling; peak $P\to T$: $0.3616 \le 0.9686$ \\
+Thm~\ref{thm:conversion}(b) & Pure toroidal ($R_c=0.75$, $\eta=5\!\times\!10^{-3}$, $\chi=2$, $t=0.06$): axi / $1$-$\ell$ $(2,1)+(2,-2)$ / multi-$\ell$ $(1,0)+(2,1)$ & Axi.\ $0$; $1$-$\ell$ $\partial_t B_r(0)=0$, $O(t^4)$; multi-$\ell$ $O(t^2)$ & $8.64\!\times\!10^{-33}$ ($|\dot{B}_r(0)|=6.7\!\times\!10^{-17}$) / $1.89\!\times\!10^{-6}$ ($1.1\!\times\!10^{-16}$) / $1.59\!\times\!10^{-4}$ ($2.1\!\times\!10^{-3}$, $83.9\times$); $|\eta\Psi''(R_*,0)|\le 3.1\!\times\!10^{-14}$ \\
+Thm~\ref{thm:attractor-stability}(b) & Rigid $\Omega_e\in\{0,5,12\}$ ($R_c=0.75$, $\eta=0.02$, $\chi=1$, $\Ha_{\mathrm{ref}}\in\{0,54.59,131.02\}$, $\Ha_{\mathrm{tot}}\in\{3.32,54.59,131.02\}$, $\ell\le 4$ random IC, $t=0.08$) & $E_{\bb}(t)/E_{\bb}(0) \le e^{-2\lambda_1 t}$ ($\lambda_1\mu_0 R_*^2/\eta=42.454$, $\lambda_1=0.8491$) & Sampled $\max E_{\bb}/E_{\bb}(0)=1.0000$; final $0.548, 0.541, 0.535 \le 0.873$; $|\delta E_S(R_c)|\le 1.1\!\times\!10^{-13}$ \\
+Thm~\ref{thm:attractor-stability}(c) & Shear exact $\Scal=0.566$ (grid $0.565$) vs.\ $31.82$ (sampled axial-grid estimate $31.76$; same $R_c,\eta,\chi$) & $\Scal_{\mathrm{crit}}=\sqrt{\lambda_1/\mu_0}=0.921$ & Subcrit.\ $0.549$ (monotone $\le 0.873$); supercrit.\ rebounds $0.847\to 0.929 > 0.873$ \\
+Thm~\ref{thm:helicity-survival}(b) & $64^3$ $\mathbb{T}^3_{2\pi}$ ($\eta=0.02$, $\chi=1.5$, $\chi_0\in[0,1]$, $t=40$, $\tau=0.80$) & $y_*(\chi_0,\tau) \le E/E_0 \le e^{-2\tau}$ & All 7 lie above the floor; $\chi_0=0.98$: $0.1972\ge 0.1700$; $\chi_0=1$: $0.2019$ \\
+Thm~\ref{thm:helicity-survival}(c) & Open-shell helicity ($R_c=0.75$, $\eta=5\!\times\!10^{-4}$, $\chi=5$, $\Ha_0=722$, $t=0.015$) & $\Delta H_{\mathrm{Ohm,vol}}+\Delta H_{\mathrm{Ohm,surf}}+\Delta H_{\mathrm{Hall,surf}}$ & $\Delta H_{\mathrm{rel}}=-3.12\!\times\!10^{-5}$ vs.\ $(+0.41+0.18-312.83)\!\times\!10^{-7}$ (rel.\ err.\ $9.71\!\times\!10^{-4}$) \\
+Thm~\ref{thm:heating-floor}(a) & Uniform ($\eta=0.01$) \& stratified quadratic-$\sigma$ proxy ($R_c/R_*=0.90$, $\chi=1.5$, $t=2\!\times\!10^{-3}$; variational-minimizer $\Phi_{10}$ IC) & $\Qohm / Q_{\mathrm{dip}}^{\min} \ge 1$ & Minimizer $1.000000000000$; Hall $1.277\!\to\!1.253$ / $2.353\!\to\!1.149$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_thm1_surface_flux.pdf}
+\caption{Direct 3D spherical-shell GPU consistency check of Theorem~\ref{thm:surface-flux} ($R_c/R_*=0.80$, $\chi=1$, instantaneous $t=0$ boundary-compatible initial profiles, nonlinear Meissner spheroidal inner BC). (a)~For completely buried initial data ($\Phitot(0)=0$) evolved at positive resistivity, reducing $\eta$ by $100\times$ (raising $\Ha_0$ from $1.3$ to $129.1$) suppresses emergent unsigned surface flux by $295\times$, consistent with ideal-surface non-emergence (Open Question~9.1). (b)~Starting from a pure exterior dipole at $\Ha_0 = 219.5$, poleward Hall drift concentrates surface flux into polar caps, raising the dipole ratio $\mathcal{R}_m = \mu_0|\bmvec|/(R_*\Phitot)$ to $1.1382$ (strictly below the kinematically sharp $3/2$ ceiling), the dipole moment $|\bmvec|/|\bmvec(0)|$ to $1.0982$, and exterior magnetic energy by $1.285\times$, whereas equatorward drift reduces $\mathcal{R}_m$ to $0.6968$ and $|\bmvec|/|\bmvec(0)|$ to $0.6744$.}
+\label{fig:thm1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_thm2_conversion_breakout.pdf}
+\caption{Direct 3D spherical-shell GPU consistency check of Theorem~\ref{thm:conversion}. (a)~Across all 16 bidirectional conversion runs ($T\to P$ and $P\to T$, $\Ha_*\in[0.24, 62.7]$), the maximum trajectory conversion ratio $\max_t \Delta E/|\Delta E_{\mathrm{src}}|$ lies strictly below the algebraic quadratic ceiling $\etaHall(\Ha_*)$ (peaking at $0.3616 \le 0.9686$ for $P\to T$ at $\Ha_*=62.7$, leaving realization of the ceiling open; Open Question~9.2). (b)~Starting from purely toroidal fields ($E_P(0)=0$; instantaneous outer compatibility $\max|\eta\Psi''(R_*)|=3.05\times 10^{-14}$, whereas higher-order $\partial_r\dot\Psi(R_c,0)\approx -0.923$ is not enforced at $t=0$) with radial $\chi$, axisymmetric multi-$\ell$ data remain strictly invariant ($\max|\partial_t B_r(0)| = 6.65\times 10^{-17}$, $E_P/E_T(0) = 8.64\times 10^{-33}$), non-axisymmetric single-$\ell$ ($\ell=2$) data obey exact instantaneous zero breakout ($\max|\partial_t B_r(0)| = 1.06\times 10^{-16}$) followed by delayed observed $O(t^4)$ secondary-mode breakout ($1.89\times 10^{-6}$), and non-axisymmetric multi-$\ell$ ($\ell=1,2$) data break out immediately at observed $O(t^2)$ ($\max|\partial_t B_r(0)| = 2.10\times 10^{-3}$, $E_P/E_T(0) = 1.59\times 10^{-4}$, $83.9\times$ larger).}
+\label{fig:thm2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig3_thm3_attractor_stability.pdf}
+\caption{Direct 3D spherical-shell GPU consistency check of Theorem~\ref{thm:attractor-stability} solving the fully nonlinear, spectrally truncated difference PDE ($\eta=0.02$, $\mu_0=1$, $R_c/R_*=0.75$, initial $|P_{\mathrm{in}}(0)|/\Qohm = 8.76\times 10^{-30}$, $\max|\delta E_S(R_c)| \le 1.1\times 10^{-13}$, background curl error $\le 9.7\times 10^{-13}$). Rigid electron rotation ($\Omega_e = 0, 5, 12$, with $\Ha_{\mathrm{ref}}\in\{0,54.59,131.02\}$, $\Ha_{\mathrm{tot}}\in\{3.32,54.59,131.02\}$, $\Scal_{\mathrm{Hall}}=0$) decays monotonically below the exact Meissner Ohmic envelope $e^{-2\lambda_1 t}$ ($\lambda_1\mu_0 R_*^2/\eta = 42.454$, $\lambda_1(\Vcal) = 0.8491$, attained by the $\ell=1$ toroidal Meissner mode); subcritical differential shear (exact $\Scal_{\mathrm{Hall}}=0.566$, sampled axial-grid estimate $0.565 < \sqrt{\lambda_1/\mu_0}=0.921$) also decays monotonically below both its sufficient shear-dependent envelope $\exp[-2\lambda_1(1-\Scal_{\mathrm{Hall}}\sqrt{\mu_0/\lambda_1})t]$ and the stronger rigid-rotation envelope $e^{-2\lambda_1 t}$ ($0.549 \le 0.873$), whereas supercritical shear (exact $\Scal_{\mathrm{Hall}}=31.82$, sampled axial-grid estimate $31.76$) drives finite-amplitude 3D energy rebound from $0.847$ at $t\approx 0.041$ up to $0.929$ at $t=0.08$, piercing and exceeding the Meissner decay envelope $0.873$ by $6.4\%$ (and exceeding the $\Omega_e=0$ trajectory $0.548$ by $69\%$).}
+\label{fig:thm3}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_thm4_pontryagin_helicity.pdf}
+\caption{Direct 3D GPU consistency check of Theorem~\ref{thm:helicity-survival}. (a)~Dealiased $64^3$ $\mathbb{T}^3_{2\pi}$ nonlinear Hall cascades ($\eta=0.02$, $\chi=1.5$, $\Ha_0\in[19,33]$) across all seven initial fractional helicities $\chi_0\in\{0, 0.25, 0.50, 0.75, 0.90, 0.98, 1.00\}$ remain at or above the coupled scalar survival floor $y_*(\chi_0,\tau)$ (dashed) and at or below $e^{-2\tau}$ (with equality at $\tau=0$ and for the Beltrami mode $\chi_0=1$): at $\tau=0.80$, $\chi_0=0.98$ holds $E/E_0=0.1972 \ge y_*=0.1700$ (nearly double the uncoupled Theorem~\ref{thm:helicity-survival}(a) floor $0.089$), while the Beltrami mode ($\chi_0=1$) saturates $y_*(1,\tau)=0.2019$ identically. (b)~In an open vacuum-matched Meissner spherical shell ($\Ha_0=722$, instantaneous inner compatibility $|P_{\mathrm{in}}(0)|/\Qohm=2.70\times 10^{-30}$; higher-order outer nonlinear $\max|\dot\Psi(R_*,0)|\approx 0.561$ not enforced at $t=0$), cumulative relative magnetic helicity change $\Delta H_{\mathrm{rel}} = -3.119\times 10^{-5}$ matches the Theorem~\ref{thm:helicity-survival}(c) sum ($\Delta H_{\mathrm{Ohm,vol}} = +4.12\times 10^{-8}$, $\Delta H_{\mathrm{Ohm,surf}} = +1.84\times 10^{-8}$, $\Delta H_{\mathrm{Hall,surf}} = -3.128\times 10^{-5}$) to relative error $9.71\times 10^{-4}$, with Hall footpoint shearing dominating volume Ohmic dissipation by $759\times$ and total Ohmic dissipation by $524\times$.}
+\label{fig:thm4}
+\end{figure}
+
+Figures~\ref{fig:thm1}--\ref{fig:thm4} highlight three physical features directly visible in the 3D PDE trajectories: (i)~in Figure~\ref{fig:thm2}(b), the 3D solver cleanly separates all-time axisymmetric toroidal invariance ($<10^{-32}$) from the subtle instantaneous-zero, delayed-$O(t^4)$ secondary-harmonic cascade of non-axisymmetric single-$\ell$ toroidal modes; (ii)~in Figure~\ref{fig:thm3}, increasing rigid-body electron rotation from $\Omega_e = 0$ to $\Omega_e = 12$ (reaching $\Ha_{\mathrm{ref}}=\Ha_{\mathrm{tot}}=131.02$ at $\Omega_e=12$) produces zero transient growth (sampled $\max E_{\bb}/E_{\bb}(0) = 1.0000$) and a slightly lower final energy ($E_{\bb}(0.08)/E_{\bb}(0)$ moves from $0.548$ to $0.535$, well below the exact Meissner envelope $e^{-2\lambda_1 t}=0.873$); because the normalized endpoint difference ($0.0134$) is comparable in magnitude to the cumulative high-rotation inner-boundary leakage ($\approx 0.0092$ initial-energy units, peak $|P_{\mathrm{in}}|/\Qohm = 5.42\times 10^{-2}$, time-integrated $1.98\times 10^{-2}$), we interpret this mild decrease cautiously as consistent with dispersive redistribution rather than a resolved physical acceleration without full-duration radial refinement; and (iii)~in Figure~\ref{fig:thm4}(b), open-surface Hall footpoint shearing dominates total Ohmic dissipation by $524\times$ ($>99\%$ of the relative-helicity budget at low resistivity), illustrating quantitatively why open magnetar crusts obey~\eqref{eq:thm4-open-flux} rather than closed-domain helicity conservation.
+
+\subsection{Comparison of Theorem 5 with catalogs of neutron stars and magnetars}
+We confront Theorem~\ref{thm:heating-floor} with four published catalogs and with the 2024 NICER timing update for RX~J0806.4$-$4123~\cite{Posselt2024}. We keep bolometric thermal luminosities separate from narrow-band X-ray fluxes and state every selection:
+\begin{itemize}
+  \item \textbf{Vigan\`o et al.\ (2013)~\cite{Vigano2013} (our main bolometric catalog; the timing of all 38 sources is compared with other catalogs):} $40$ isolated neutron stars (INS) $\to$ $38$ included ($2$ dropped for missing timing $B_p$: Cas~A and RX~J1605.3+3249), spanning $17$ magnetars (MAG), $4$ high-$B$ pulsars (HB), $6$ timing-measured Magnificent Seven X-ray dim INS (XINS), $8$ rotation-powered pulsars (RPP), and $3$ central compact objects (CCO), with homogeneously re-analyzed bolometric ranges $[L_{\mathrm{bol,lo}}^\infty, L_{\mathrm{bol,hi}}^\infty]$ (noting Vigan\`o et al.'s explicit caveats that fitted emission in persistently bright magnetars may include unresolved magnetospheric contributions and that low-$B$ SGR~0418+5729 allows an unseen cooler thermal component up to $10^{31.5}\,\mathrm{erg\,s}^{-1}$ above its fitted $10^{31.1}\,\mathrm{erg\,s}^{-1}$ upper endpoint). We compared the timing of every retained source with the ATNF catalog~\cite{Manchester2005} ($38/38$ matched within $<1\%$ in period: $37/38$ with ATNF $B_p$ and epoch \texttt{PEPOCH}, plus SGR~1627$-$41 / J1635$-$4735 verified via McGill at $+0.047\,\mathrm{dex}$), Potekhin~\cite{Potekhin2020} ($21/21$ non-magnetars), and McGill~\cite{OlausenKaspi2014} ($17/17$ magnetars) tables. Across all $38$ sources, this comparison finds: (i)~one apparent misprint in the timing---PSR~J1740+1000, listed in Vigan\`o Table~1 with $\log_{10}\dot{P}=-11.7$, $\log_{10}B_p=13.60$ versus ATNF J1740+1000 (\texttt{PEPOCH}~$59400$, $P=0.154101\,\mathrm{s}$, $\dot{P}=2.1332\times 10^{-14}$, $\log_{10}B_p=12.565$, $+1.035\,\mathrm{dex}$, matching Potekhin \#25 $\log_{10}B_p=12.556$)---which we correct (reducing its $Q_{\mathrm{dip}}^{\min}/L_{\mathrm{bol,hi}}^\infty$ from $0.880/1.456/4.457$ to $0.0075/0.0124/0.0379$ in U1/U2/S1); (ii)~four magnetars with $0.15 < |\Delta\log_{10}B_p| \le 0.27\,\mathrm{dex}$ between Vigan\`o's historical timing epochs and ATNF due to documented variable $\dot{P}$ / epoch differences---Swift~J1822.3$-$1606 ($+0.266\,\mathrm{dex}$), XTE~J1810$-$197 ($+0.196\,\mathrm{dex}$), SGR~0526$-$66 ($-0.165\,\mathrm{dex}$), and 1E~1547.0$-$5408 ($+0.153\,\mathrm{dex}$; McGill agrees with Vigan\`o within $0.004$--$0.049\,\mathrm{dex}$ on the latter three)---which we keep at Vigan\`o's historical epochs in Table~\ref{tab:catalog-thm5} and test with three other choices of the timing epoch in Table~\ref{tab:sensitivity}; (iii)~two moderate variable-$\dot{P}$ magnetars ($0.10$--$0.12\,\mathrm{dex}$: SGR~1806$-$20 at $-0.115\,\mathrm{dex}$ and 1E~1048.1$-$5937 at $-0.101\,\mathrm{dex}$); and (iv)~$30$ remaining sources agreeing with ATNF within $\le 0.048\,\mathrm{dex}$ (plus SGR~1627$-$41 via McGill).
+  \item \textbf{Posselt, Pavlov, Ho \& Haberl (2024)~\cite{Posselt2024} (2024 NICER timing sensitivity for RX~J0806.4$-$4123):} Reports a revised spin-down dipole field $B_{\mathrm{eq}} = 1.1\times 10^{13}\,\mathrm{G}$ ($B_p = 2.2\times 10^{13}\,\mathrm{G}$ under the standard polar convention, vs.\ Vigan\`o's historical $B_p = 5.0\times 10^{13}\,\mathrm{G}$), evaluated directly alongside Vigan\`o's bolometric interval $[1.58, 2.51]\times 10^{31}\,\mathrm{erg\,s}^{-1}$.
+  \item \textbf{Potekhin et al.\ (2020)~\cite{Potekhin2020} (independent cooling-INS / XINS bolometric cross-check):} $55$ cooling INS (explicitly excluding SGRs and AXPs, so this sample independently cross-checks cooling-INS and XINS crust-confinement exceedances rather than bright magnetars) $\to$ $36$ retained sources ($32$ uncensored detections plus $4$ explicitly tagged luminosity upper limits: \#47 PSR~B0531+21, \#48 PSR~B1727$-$47, \#49 PSR~J2043+2740, and \#50 PSR~B2224+65, for which lower-endpoint diagnostics such as $L_{\mathrm{bol,lo}}^\infty$ and excess-dissipation lower bounds are left undefined rather than evaluated from upper limits; noting that entry \#41, RX~J0806.4$-$4123, adopts an effective $1.3\,\mathrm{km}$ emitting radius rather than whole-surface emission; $19$ dropped: $10$ missing $B_{\mathrm{dip}}$, $1$ unmeasured range $B_{\mathrm{dip}}$, $5$ Group~VI hotspot-only pulsars, and $3$ rows whose period, characteristic age and dipole field do not fit together: \#40 RX~J0720.4$-$3125 [factor $0.49$, from the double period $16.782\,\mathrm{s}$ instead of $8.391\,\mathrm{s}$], \#45 RX~J2143.0+0654 [factor $10.1$, apparently a misprint], and \#46 PSR~J0007+7303 [factor $0.10$, apparently a misprint]).
+  \item \textbf{McGill Magnetar Catalog~\cite{OlausenKaspi2014} \& ATNF Pulsar Catalog~\cite{Manchester2005} (band-separated and population context):} McGill ($31\to 17$ exact $+ 3$ upper limits) reports $2$--$10\,\mathrm{keV}$ unabsorbed luminosity rather than bolometric $L_{\mathrm{bol}}^\infty$ (e.g., on soft-spectrum XTE~J1810$-$197, $L_{2-10\mathrm{keV}} = 4.3\times 10^{31}\,\mathrm{erg\,s}^{-1}$ lies $>230\times$ below Vigan\`o's bolometric $L_{\mathrm{bol}}^\infty = 1.0\text{--}2.5\times 10^{34}\,\mathrm{erg\,s}^{-1}$) and is therefore never substituted for bolometric luminosities; ATNF ($4{,}503\to 105$ pulsars with $B_{\mathrm{eq}}\ge 10^{13}\,\mathrm{G}$) provides high-$B$ population context.
+\end{itemize}
+
+We evaluate the exact Theorem~\ref{thm:heating-floor} CGS dipole floor $Q_{\mathrm{dip}}^{\min} = \frac{3 c^2}{8\pi} B_p^2 R_*^6 / J_1[\sigma]$ across three explicitly parameterized crust models:
+\begin{enumerate}
+  \item \textbf{Model U1 (canonical uniform crust):} $R_* = 12.0\,\mathrm{km}$, $R_c = 11.0\,\mathrm{km}$ ($\Delta R = 1.0\,\mathrm{km}$), uniform $\sigma = 10^{24}\,\mathrm{s}^{-1}$ ($I_1 = 3.641\times 10^{27}\,\mathrm{cm}^5$; $136.7\times$ above a uniform full sphere).
+  \item \textbf{Model U2 (SLy4 thin uniform crust):} $R_* = 11.6\,\mathrm{km}$, $R_c = 10.8\,\mathrm{km}$ ($\Delta R = 0.8\,\mathrm{km}$), uniform $\sigma = 10^{24}\,\mathrm{s}^{-1}$ ($I_1 = 1.795\times 10^{27}\,\mathrm{cm}^5$; $234.0\times$ above a uniform full sphere).
+  \item \textbf{Model S1 (parameterized radially stratified crust on an SLy4-like shell geometry):} $R_* = 11.6\,\mathrm{km}$, $R_c = 10.8\,\mathrm{km}$, quadratic profile $\sigma(r) = \sigma_{\mathrm{out}} + (\sigma_{\mathrm{in}}-\sigma_{\mathrm{out}})[(R_*-r)/\Delta R]^2$ with $\sigma_{\mathrm{in}} = 3\times 10^{24}\,\mathrm{s}^{-1}$ and $\sigma_{\mathrm{out}} = 3\times 10^{22}\,\mathrm{s}^{-1}$. Because the Green's weight $\phi_1(r)^2 = (r^2-R_c^3/r)^2$ peaks toward the resistive outer crust, the exact kernel-weighted conductivity is $\sigma_{\mathrm{eff}} = J_1[\sigma]/I_1 = 3.27\times 10^{23}\,\mathrm{s}^{-1}$ ($9.2\times$ below $\sigma_{\mathrm{in}}$), yielding a $2{,}149\times$ heating amplification relative to a full ball at $\sigma_{\mathrm{in}}$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact Theorem~\ref{thm:heating-floor} crustal Ohmic-heating and conditional steady-state ($C_V\dot{T}=0$, $L_\nu=0$) fitted-luminosity stress tests for key Vigan\`o et al.\ (2013)~\cite{Vigano2013} bolometric isolated neutron stars (top 10 crust-confinement stress tests, plus the 2024 NICER timing sensitivity row for RX~J0806.4$-$4123~\cite{Posselt2024} and the two brightest moderate-dipole magnetars), computed from the published catalog values under the baseline fixed-published-$B_p$, Newtonian $L^\infty$ convention (see Table~\ref{tab:sensitivity} for fixed-timing-moment and general-relativistic redshift sensitivities, and the text for $L_\nu>0$ sensitivities; for SGR~0418+5729, Vigan\`o et al.\ separately permit an unseen cooler thermal component up to $10^{31.5}\,\mathrm{erg\,s}^{-1} > Q_{\mathrm{U1}}^{\min}=1.39\times 10^{31}\,\mathrm{erg\,s}^{-1}$). Crust-confinement ratios $Q_{\mathrm{dip}}^{\min}/L_{\mathrm{bol,hi}}^\infty$ use the upper luminosity endpoint $L_{\mathrm{bol,hi}}^\infty$, whereas conservative minimum excess dissipation fractions for bright magnetars use the lower endpoint $L_{\mathrm{bol,lo}}^\infty$. Under Model~S1 ($R_c/R_* = 10.8/11.6$, $(R_*/R_c)^3=1.239$), the exact \emph{signed} $L_\nu=0$ endpoint bounds~\eqref{eq:thm5-core-bound} $m_c/m_s \ge 1 - \sqrt{L_{\mathrm{bol,hi}}^\infty/Q_{\mathrm{dip}}^{\min}}$ and $B_{p,c}/B_{p,s} = (R_*/R_c)^3 m_c/m_s$ are shown unclipped (negative values indicate no positive core penetration is forced); all printed lower bounds ($\ge$) are conservatively rounded outward.}
+\label{tab:catalog-thm5}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Source & Class & $\log_{10} B_p$ & $[L_{\mathrm{bol,lo}}^\infty,\,L_{\mathrm{bol,hi}}^\infty]$ & \multicolumn{3}{c}{$Q_{\mathrm{dip}}^{\min} / L_{\mathrm{bol,hi}}^\infty$} & $\sigma_{\mathrm{eff}}^{\min}$ (U1) & $m_c/m_s$ & $B_{p,c}/B_{p,s}$ \\
+\cmidrule(lr){5-7}
+ & & (G) & ($\mathrm{erg\,s}^{-1}$) & U1 & U2 & S1 & ($\mathrm{s}^{-1}$) & (S1, signed) & (S1, signed) \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{High-ratio crust-confinement stress tests ($Q_{\mathrm{dip}}^{\min} > L_{\mathrm{bol,hi}}^\infty$ even under canonical U1):}} \\
+RX J0806.4$-$4123 & XINS & 13.70 & $[1.58,2.51]\!\times\!10^{31}$ & 8.80 & 14.56 & 44.57 & $\ge 8.79\!\times\!10^{24}$ & $\ge 0.850$ & $\ge 1.053$ \\
+\quad\emph{(NICER 2024~\cite{Posselt2024})} & \emph{XINS} & \emph{13.34} & $[1.58,2.51]\!\times\!10^{31}$ & \emph{1.70} & \emph{2.81} & \emph{8.59} & $\ge 1.69\!\times\!10^{24}$ & $\ge 0.658$ & $\ge 0.816$ \\
+RX J0420.0$-$5022 & XINS & 13.30 & $[0.79,1.00]\!\times\!10^{31}$ & 3.50 & 5.80 & 17.74 & $\ge 3.50\!\times\!10^{24}$ & $\ge 0.762$ & $\ge 0.944$ \\
+SGR 1806$-$20     & MAG  & 15.50 & $[1.26,3.16]\!\times\!10^{35}$ & 2.78 & 4.60 & 14.09 & $\ge 2.78\!\times\!10^{24}$ & $\ge 0.733$ & $\ge 0.909$ \\
+RX J1308.6+2127   & XINS & 13.80 & $[1.26,1.58]\!\times\!10^{32}$ & 2.21 & 3.66 & 11.19 & $\ge 2.20\!\times\!10^{24}$ & $\ge 0.701$ & $\ge 0.868$ \\
+RX J1856.5$-$3754 & XINS & 13.50 & $[3.16,5.01]\!\times\!10^{31}$ & 1.76 & 2.90 & 8.89 & $\ge 1.75\!\times\!10^{24}$ & $\ge 0.664$ & $\ge 0.823$ \\
+RX J2143.0+0654   & XINS & 13.60 & $[6.31,7.94]\!\times\!10^{31}$ & 1.76 & 2.90 & 8.89 & $\ge 1.75\!\times\!10^{24}$ & $\ge 0.664$ & $\ge 0.823$ \\
+1E 1048.1$-$5937  & MAG  & 14.90 & $[0.63,3.16]\!\times\!10^{34}$ & 1.76 & 2.90 & 8.89 & $\ge 1.75\!\times\!10^{24}$ & $\ge 0.664$ & $\ge 0.823$ \\
+SGR 0501+4516     & MAG  & 14.60 & $[0.16,1.00]\!\times\!10^{34}$ & 1.39 & 2.31 & 7.06 & $\ge 1.39\!\times\!10^{24}$ & $\ge 0.623$ & $\ge 0.772$ \\
+PSR J0726$-$2612  & HB   & 13.80 & $[1.26,3.16]\!\times\!10^{32}$ & 1.11 & 1.83 & 5.61 & $\ge 1.10\!\times\!10^{24}$ & $\ge 0.577$ & $\ge 0.715$ \\
+SGR 0418+5729     & MAG  & 13.10 & $[0.50,1.26]\!\times\!10^{31}$ & 1.11 & 1.83 & 5.61 & $\ge 1.10\!\times\!10^{24}$ & $\ge 0.577$ & $\ge 0.715$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Bright moderate-dipole magnetars (conservative $L_{\mathrm{bol,lo}}^\infty$ excess dissipation $\ge 97.7$--$98.6\%$ [U1] or $\ge 88.8$--$92.9\%$ [S1]):}} \\
+1E 2259+586       & MAG  & 14.10 & $[1.00,2.51]\!\times\!10^{35}$ & 0.0056 & 0.0092 & 0.0281 & $\ge 5.55\!\times\!10^{21}$ & $\ge -4.97$ & $\ge -6.16$ \\
+4U 0142+614       & MAG  & 14.40 & $[2.51,6.31]\!\times\!10^{35}$ & 0.0088 & 0.0146 & 0.0446 & $\ge 8.79\!\times\!10^{21}$ & $\ge -3.74$ & $\ge -4.64$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_thm5_magnetar_diagnostics.pdf}
+\caption{Comparison of Theorem~\ref{thm:heating-floor} with all $38$ isolated neutron stars of Vigan\`o et al.\ (2013)~\cite{Vigano2013} that have a timing field (PSR~J1740+1000 with its ATNF value). The figure writes $Q_{10}^{\min}$ for $Q_{\mathrm{dip}}^{\min}$. (a)~Bolometric thermal luminosity $L_{\mathrm{bol}}^\infty$ (plotted at geometric mean with vertical bars spanning $[L_{\mathrm{bol,lo}}^\infty, L_{\mathrm{bol,hi}}^\infty]$; conservative crust-confinement violations require the \emph{upper} endpoint $L_{\mathrm{bol,hi}}^\infty$ to lie below a floor curve, noting that seven source--model pairs (five for U1 and two for S1) have their geometric-mean marker below a floor curve while their upper endpoint $L_{\mathrm{bol,hi}}^\infty$ remains above it) versus polar dipole field $B_p$, compared against the exact Meissner-core dipole floors for Models~S1 (solid) and~U1 (dashed) and the full-ball limit $R_c=0$ (dotted, $136.7\times$ lower than U1). The open blue diamond and arrow show the 2024 NICER timing revision for RX~J0806.4$-$4123~\cite{Posselt2024} ($B_p = 2.2\times 10^{13}\,\mathrm{G}$), which still lies below both U1 and S1 floors. (b)~Top 12 conditional steady-state ($C_V\dot{T}=0$, $L_\nu=0$) crust-confinement stress tests ranked by Model~S1 $Q_{\mathrm{dip}}^{\min}/L_{\mathrm{bol,hi}}^\infty$ (10 of 12 also exceed unity under Model~U1), led by cool timing-measured Magnificent Seven XINS where standard cooling predicts $L_\nu\ll L_{\mathrm{bol}}^\infty$.}
+\label{fig:thm5}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Astrophysical sensitivity of Theorem~\ref{thm:heating-floor} conditional steady-state ($C_V\dot{T}=0$, $L_\nu=0$) crust-confinement counts (for the $38$ sources of Vigan\`o et al.\ with PSR~J1740+1000 corrected) and 2024 NICER RX~J0806.4$-$4123~\cite{Posselt2024} endpoint bounds to general-relativistic surface-luminosity redshift ($1.4\,M_\odot$, $R_s=4.135\,\mathrm{km}$), fixed timing-inferred dipole moment ($B_p(R_*)=B_{p,10}(10\,\mathrm{km}/R_*)^3$), and other timing epochs (bottom block), keeping the magnetic floor itself Newtonian with observational rescalings. Potekhin counts show total (uncensored $+$ upper limit); XINS counts refer to the $6$ timing-measured Magnificent Seven XINS. All printed lower bounds ($\ge$) are conservatively rounded outward.}
+\label{tab:sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Normalization / Thermal / Epoch Regime & Model & Vigan\`o & XINS & Potekhin & NICER $Q/L$ & NICER $m_c/m_s$ \\
+ & & (/38) & (/6) & (/36) & & ($L_\nu=0$) \\
+\midrule
+Baseline (fixed $B_p$, Newtonian $L^\infty$)
+  & U1 & 10 & 5 & 5 (4+1) & 1.70 & $\ge 0.231$ \\
+  & U2 & 15 & 6 & 6 (5+1) & 2.81 & $\ge 0.402$ \\
+  & S1 & 22 & 6 & 9 (8+1) & 8.59 & $\ge 0.658$ \\
+\midrule
+GR redshift only ($(1-R_s/R_*)^{-1}$)
+  & U1 &  7 & 5 & 3 (3+0) & 1.11 & $\ge 0.051$ \\
+  & U2 & 10 & 5 & 6 (5+1) & 1.81 & $\ge 0.255$ \\
+  & S1 & 20 & 6 & 9 (8+1) & 5.53 & $\ge 0.574$ \\
+\midrule
+Fixed timing moment ($(10\,\mathrm{km}/R_*)^6$)
+  & U1 &  2 & 2 & 2 (2+0) & 0.568 & $\ge -0.328$ \\
+  & U2 &  7 & 5 & 3 (3+0) & 1.15 & $\ge 0.068$ \\
+  & S1 & 18 & 6 & 6 (5+1) & 3.52 & $\ge 0.467$ \\
+\midrule
+Combined (Fixed moment + GR redshift)
+  & U1 &  1 & 1 & 1 (1+0) & 0.372 & $\ge -0.640$ \\
+  & U2 &  3 & 2 & 2 (2+0) & 0.741 & $\ge -0.162$ \\
+  & S1 & 12 & 6 & 6 (5+1) & 2.27 & $\ge 0.336$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Sensitivity to the timing epoch (Vigan\`o / XINS counts; NICER 2024 row unchanged):}} \\
+ATNF $>0.15\,\mathrm{dex}$ (4 mag.): Baseline / Combined
+  & U1 & 10 / 1 & 5 / 1 & --- & --- & --- \\
+  & U2 & 14 / 3 & 6 / 2 & --- & --- & --- \\
+  & S1 & 23 / 12 & 6 / 6 & --- & --- & --- \\
+ATNF all 37 matched: Baseline / Combined
+  & U1 & 10 / 2 & 5 / 1 & --- & --- & --- \\
+  & U2 & 15 / 5 & 6 / 3 & --- & --- & --- \\
+  & S1 & 23 / 12 & 6 / 6 & --- & --- & --- \\
+McGill 16 exact-$B$ mag.: Baseline / Combined
+  & U1 & 10 / 1 & 5 / 1 & --- & --- & --- \\
+  & U2 & 17 / 3 & 6 / 2 & --- & --- & --- \\
+  & S1 & 22 / 12 & 6 / 6 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:catalog-thm5} and Figure~\ref{fig:thm5} show a sharp contrast across the Vigan\`o (2013) sample, with the cooling-INS / XINS crust-confinement exceedances independently confirmed by Potekhin (2020) (which excludes SGRs/AXPs, and where $5/36$ [U1: $4/32$ uncensored $+ 1/4$ upper-limit source \#48 PSR~B1727$-$47, where an upper limit $L < L_{\mathrm{bol,hi}}^\infty$ makes floor exceedance even more conservative], $6/36$ [U2: $5/32 + 1/4$], and $9/36$ [S1: $8/32 + 1/4$] sources satisfy $Q_{\mathrm{dip}}^{\min} > L_{\mathrm{bol,hi}}^\infty$, again led by RX~J0806.4$-$4123 at $9.52$ [U1] / $48.20$ [S1], RX~J0420.0$-$5022 at $4.31$ / $21.84$, and PSR~J1718$-$3718 at $2.20$ / $11.14$):
+\begin{enumerate}
+  \item \textbf{Cool Magnificent Seven XINS strongly challenge crust confinement under conditional steady-state stress tests (and survive the 2024 NICER revision):} Overall, after the ATNF timing correction on PSR~J1740+1000, $10/38$ (U1), $15/38$ (U2), and $22/38$ (S1) Vigan\`o sources satisfy $Q_{\mathrm{dip}}^{\min} > L_{\mathrm{bol,hi}}^\infty$ (noting that for SGR~0418+5729, Vigan\`o's fitted upper endpoint $1.26\times 10^{31}\,\mathrm{erg\,s}^{-1}$ lies just below $Q_{\mathrm{U1}}^{\min}=1.39\times 10^{31}\,\mathrm{erg\,s}^{-1}$, whereas Vigan\`o et al.\ separately allow an unseen cooler component up to $10^{31.5}\,\mathrm{erg\,s}^{-1}$ that would remove its U1 exceedance). Most strikingly, \textbf{5 of 6 timing-measured XINS} (RX~J0806.4$-$4123, RX~J0420.0$-$5022, RX~J1308.6+2127, RX~J1856.5$-$3754, and RX J2143.0+0654) satisfy $Q_{\mathrm{dip}}^{\min} > L_{\mathrm{bol,hi}}^\infty$ even under canonical uniform U1 (and all 6 under U2 and S1). Unlike hot young magnetars such as SGR~1806$-$20 ($kT \approx 690\,\mathrm{eV}$), where crustal neutrino emission $L_\nu$ can absorb excess Joule heat, XINS are old ($t_c \sim 10^6\,\mathrm{yr}$), cool ($kT \approx 50\text{--}107\,\mathrm{eV}$) stars in the photon-cooling era where standard cooling predicts $L_\nu \ll L_{\mathrm{bol}}^\infty$. Under conditional steady-state ($C_V\dot{T}=0$) Newtonian whole-star thermal balance for a fixed reference shell geometry ($R_*=11.6$--$12.0\,\mathrm{km}$, $\Delta R = 0.8$--$1.0\,\mathrm{km}$; noting that $L_\nu\ll L_\gamma$ alone does not bound $C_V\dot{T}$ outside steady balance), Theorem~\ref{thm:heating-floor}(c) forces a joint trade-off among three physical escapes---higher kernel-weighted conductivity $\sigma_{\mathrm{eff}}$, aligned core flux penetration $m_{\mathrm{core}}/|\bmvec_{\mathrm{surf}}|$, and/or a thicker conducting crust $\Delta R$---governed by
+  \[
+    \frac{m_{\mathrm{core}}}{|\bmvec_{\mathrm{surf}}|} \ge 1 - \sqrt{\frac{L_{\mathrm{bol,hi}}^\infty + L_\nu}{Q_{\mathrm{dip}}^{\min}[\sigma_{\mathrm{eff}}, R_c, R_*]}}.
+  \]
+  For historical Vigan\`o inputs on RX~J0806.4$-$4123, the $L_\nu=0$ pure-endpoint limits are $\sigma_{\mathrm{eff}} \ge 8.79\times 10^{24}\,\mathrm{s}^{-1}$ (zero penetration, $\Delta R=1.0\,\mathrm{km}$) or $m_{\mathrm{core}}/|\bmvec_{\mathrm{surf}}| \ge 0.662$ (U1, $\Delta R=1.0\,\mathrm{km}$) / $\ge 0.850$ (S1, $\Delta R=0.8\,\mathrm{km}$, $B_{p,\mathrm{core}}/B_{p,\mathrm{surf}} \ge 1.053$), while intermediate mixed solutions are equally permitted (e.g., $\sigma_{\mathrm{eff}} = 4\times 10^{24}\,\mathrm{s}^{-1}$ at $\Delta R=1.0\,\mathrm{km}$ requires $m_{\mathrm{core}}/|\bmvec_{\mathrm{surf}}| \ge 0.325$). Under the revised 2024 NICER timing field $B_p = 2.2\times 10^{13}\,\mathrm{G}$~\cite{Posselt2024} (baseline fixed-$B_p$, Newtonian $L_\nu=0$ endpoint), the Meissner dipole floor still exceeds RX~J0806.4$-$4123's upper bolometric luminosity across all three models ($1.70\times$ U1, $2.81\times$ U2, $8.59\times$ S1, requiring $m_{\mathrm{core}}/|\bmvec_{\mathrm{surf}}| \ge 0.231$ [U1] or $\ge 0.658$ [S1] at baseline $\sigma$), while RX~J0420.0$-$5022 remains at $3.50\times$ (U1) / $17.74\times$ (S1) and those $5/6$ timing-measured XINS retain $L_{\mathrm{bol,hi}}^\infty < Q_{\mathrm{dip}}^{\min}$ under U1. Propagating an explicit non-zero neutrino budget $L_\nu = \varepsilon_\nu L_{\mathrm{bol,hi}}^\infty$ shifts the NICER 2024 Model~S1 bound smoothly from $m_c/m_s \ge 0.658$ ($\varepsilon_\nu=0$) to $\ge 0.657$ ($\varepsilon_\nu=1\%$, $B_{p,c}/B_{p,s}\ge 0.814$), $\ge 0.650$ ($5\%$), and $\ge 0.642$ ($10\%$).
+
+  \item \textbf{Sensitivity to timing-field radius normalization, general-relativistic redshift, and timing epochs (Table~\ref{tab:sensitivity}):} Published timing-inferred dipole fields $B_{p,10}$ conventionally assume a fiducial radius $R_0 = 10\,\mathrm{km}$ and moment of inertia $I_{45}=1$~\cite{Vigano2013,Posselt2024}. Keeping the magnetic floor itself Newtonian while applying observational rescalings---holding the timing-inferred dipole moment fixed when changing stellar radius to $R_*$ rescales $B_p(R_*) = B_{p,10}(10\,\mathrm{km}/R_*)^3$ and multiplies $Q_{\mathrm{dip}}^{\min}$ by $(10\,\mathrm{km}/R_*)^6$ ($0.335$ for U1 at $12.0\,\mathrm{km}$; $0.410$ for U2/S1 at $11.6\,\mathrm{km}$), while converting $L_{\mathrm{bol}}^\infty$ to local surface luminosity for a $1.4\,M_\odot$ star ($R_s = 2GM/c^2 = 4.135\,\mathrm{km}$) multiplies $L_\gamma$ by $(1-R_s/R_*)^{-1}$ ($1.526$ for U1; $1.554$ for U2/S1)---Table~\ref{tab:sensitivity} shows that while uniform Models~U1 and~U2 are sensitive to the timing-radius convention (reversing NICER 2024 RX~J0806.4$-$4123 to $0.372$ [U1] and $0.741$ [U2] under combined corrections, and lowering the Vigan\`o U1 count from $10/38$ to $7/38$ under GR redshift or $2/38$ under fixed moment), the parameterized radially stratified crust \textbf{Model~S1} remains robust even when \emph{both} fixed timing-inferred moment and general-relativistic redshift are applied simultaneously: $12/38$ Vigan\`o INS, \textbf{all $6/6$ timing-measured Magnificent Seven XINS}, $6/36$ ($5/32$ uncensored) Potekhin INS, and NICER 2024 RX~J0806.4$-$4123 ($Q_{\mathrm{dip}}^{\min}/L_{\mathrm{loc}} = 2.27$, $m_c/m_s \ge 0.336$ at $L_\nu=0$) still have luminosities below the steady-state crust-confined dipole floor. Moreover, substituting other timing epochs---either replacing the four magnetars with $|\Delta\log_{10}B_p|>0.15\,\mathrm{dex}$ by ATNF values (baseline U1/U2/S1: $10/14/23$), substituting ATNF $B_p$ for all $37$ matched sources ($10/15/23$), or substituting McGill exact $B_p$ for all $16$ non-upper-limit magnetars ($10/17/22$)---leaves the Combined Model~S1 stress-test counts completely invariant at \textbf{$12/38$ INS and all $6/6$ timing-measured XINS} across all four timing-epoch conventions (Table~\ref{tab:sensitivity}).
+
+  \item \textbf{Bright moderate-dipole magnetars require conservative excess non-minimal dissipation of $\ge 88.8$--$98.6\%$ under Meissner confinement:} At the opposite extreme, persistently bright magnetars such as 1E~2259+586 ($Q_{\mathrm{dip}}^{\min}/L_{\mathrm{bol,lo}}^\infty = 1.39\%$ [U1], $2.31\%$ [U2], $7.06\%$ [S1]) and 4U~0142+614 ($Q_{\mathrm{dip}}^{\min}/L_{\mathrm{bol,lo}}^\infty = 2.21\%$ [U1], $3.66\%$ [U2], $11.19\%$ [S1]) sit far above the minimal dipole floor even at their conservative \emph{lower} bolometric luminosity endpoint $L_{\mathrm{bol,lo}}^\infty$. Under Meissner confinement ($u_{1m}(R_c)=0$), the adopted crust models, and exclusively crustal Ohmic powering of $L_{\mathrm{bol}}^\infty$ (without unresolved magnetospheric contributions~\cite{Vigano2013}), the exact orthogonal partition~\eqref{eq:thm5-partition} guarantees that at least $98.6\%$ (1E~2259+586) and $97.7\%$ (4U~0142+614) under U1---or $92.9\%$ and $88.8\%$ even under stratified S1---must be powered by excess internal currents invisible to the exterior dipole ($Q_{\mathrm{dip,excess}} + Q_{\ell\ge 2} + Q_T$, noting as in Theorem~\ref{thm:heating-floor}(c)(iii) that isolating $Q_{\ell\ge 2}+Q_T$ from radially structured dipole currents $Q_{\mathrm{dip,excess}}$ requires additional assumptions, and that anti-aligned core penetration can absorb $L_\gamma$ via $Q_{\mathrm{dip}}^{\min,\mathrm{pen}}$), consistent with magneto-thermal modeling~\cite{Vigano2013,PonsVigano2019}.
+\end{enumerate}
+
+
+\FloatBarrier
+\section{Discussion and Open Questions}
+\label{sec:discussion}
+
+The five laws of Theorems~\ref{thm:surface-flux}--\ref{thm:heating-floor} do not rely on axisymmetry of the field, linearization, or closure assumptions for weak turbulence. Each of them rests on one exact structural property of the equation and of its Hall operator $\nabla\times(\chi\bJ\times\bB)$: pointwise vanishing of $\bE_{H,\parallel}$ on surface polarity-inversion curves (Theorem~\ref{thm:surface-flux}), exact spherical-shell poloidal--toroidal dissipation orthogonality (Theorem~\ref{thm:conversion}), Euclidean Killing torque-freeness of rigid electron rotation across vacuum exteriors (Theorem~\ref{thm:attractor-stability}), Hall invariance of closed-domain magnetic helicity coupled to the Ohmic spectral gap (Theorem~\ref{thm:helicity-survival}), and exact Green's-kernel elimination of unknown Meissner core screening currents (Theorem~\ref{thm:heating-floor}).
+
+Three limits of the results should be kept in mind: (i) all dynamical results (Theorems~\ref{thm:surface-flux}--\ref{thm:helicity-survival}) hold on the finite interval of existence $[0,T]$ under their stated regularity and boundary hypotheses (while Theorem~\ref{thm:heating-floor} is an instantaneous variational law) and do not resolve the open PDE problem of global large-data smoothness for 3D Hall--Ohm; (ii) in vacuum-matched crusts with $B_r|_{S^2_{R_*}}\not\equiv 0$, open-boundary Hall footpoint shearing~\eqref{eq:thm4-open-flux} transfers relative magnetic helicity across the stellar surface, distinguishing open magnetar crusts from closed buried shells and periodic Hall-cascade boxes; and (iii) confrontation with astrophysical X-ray luminosities constitutes a \emph{conditional steady-state fitted-luminosity stress test} rather than an unconditional physical exclusion certificate: physical exclusion always requires retaining the full thermal balance $\Qohm = L_\gamma + L_\nu + C_V\dot{T}$ (including independent bounds on $C_V\dot{T}$, $L_\nu$, and unseen cooler photon components), accounting for simultaneous trade-offs among core penetration, effective conductivity, crust thickness, timing-field radius normalization, timing-epoch variability, and general-relativistic redshift (Table~\ref{tab:sensitivity}), distinguishing bolometric thermal luminosities $L_{\mathrm{bol}}^\infty$~\cite{Vigano2013,Potekhin2020} from narrow-band $2$--$10\,\mathrm{keV}$ fluxes~\cite{OlausenKaspi2014}, and tracking updated timing measurements such as the 2024 NICER campaign on RX~J0806.4$-$4123~\cite{Posselt2024} as well as potential unresolved magnetospheric contributions~\cite{Vigano2013}. Recent extensions incorporating chiral magnetic anomalies~\cite{DehmanPons2025}, Landau-quantized electron diamagnetism~\cite{Rau2026}, and curved-spacetime depth correlations~\cite{SellickRay2026} highlight rich directions beyond classical non-relativistic Hall--Ohm.
+
+We conclude with four concrete open problems motivated directly by our results:
+\begin{itemize}
+  \item \textbf{Open Question 9.1 (Sharpness of Finite-$\eta$ Buried-Field Emergence).} Can the space--time mode-growth bound~\eqref{eq:thm1-mode-floor} be sharpened for strictly buried initial data ($B_n(\cdot,0)\equiv 0$) into a radial-barrier inequality that vanishes as $\eta\to 0$, interpolating continuously to the exact ideal-Hall zero-emergence law of Theorem~\ref{thm:surface-flux}(b)?
+  \item \textbf{Open Question 9.2 (Realizability of the $\etaHall(\Ha_*)$ Ceiling by Full 3D Solutions).} While $\etaHall(\Ha_*)$ in~\eqref{eq:thm2-etaHall} is sharp at the quadratic-form level, what is the supremum of $[E_P(T)-E_P(0)]/E_T(0)$ over genuine divergence-free 3D solutions of the spherical-shell Hall--Ohm PDE as $\Ha_*\to\infty$?
+  \item \textbf{Open Question 9.3 (Global Nonlinear Stability Beyond Rigid Electron Rotation).} Does the sufficient differential-electron-shear stability criterion $\Scal_{\mathrm{Hall}} < \sqrt{\lambda_1/\mu_0}$ of Theorem~\ref{thm:attractor-stability}(c) admit a sharpened energy--Casimir extension encompassing non-uniform isorotation equilibria $\Omega_e = \Omega_e(\Psi)$ of the full Gourgouliatos--Cumming attractor family~\cite{GourgouliatosCumming2014PRL}?
+  \item \textbf{Open Question 9.4 (Coupled Magneto-Thermal and Elastic-Plastic Crustal Bounds).} How do Theorems~\ref{thm:surface-flux}--\ref{thm:heating-floor} generalize when coupled dynamically to temperature-dependent resistivity $\eta(T(\bx,t))$, relativistic spacetime metric factors, and elastic--plastic crustal yielding?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proof of Lemma \texorpdfstring{\ref{lem:energy}}{2.1} (Energy Balance and Spectral Gap)}
+\label{app:energy}
+
+\begin{proof}
+\smallskip\noindent\textbf{Step 1.} Differentiating~\eqref{eq:energy-def} and using $\partial_t\bB = -\nabla\times\bE$ in $\Dcal$ gives $\dot{E} = -\mu_0^{-1}\int_{\Dcal}\bB\cdot(\nabla\times\bE)\,\dd V$.
+\smallskip\noindent\textbf{Step 2.} Applying Green's curl identity separately on $\Omega$ (outward normal $+\hat{\br}$ on $\Gout$, $-\hat{\br}$ on $\Gin$) and $\Oext$ (outward normal $-\hat{\br}$ on $\Gout$, where $\nabla\times\bB = \mathbf{0}$ and $r^2|\bE\times\bB|=O(r^{-3})\to 0$ as $r\to\infty$) yields, with $[f]_{-}^{+} := f_{+} - f_{-}$,
+\[
+  \dot{E} = -\int_\Omega \bE\cdot\bJ\,\dd V
+  + \frac{1}{\mu_0}\oint_{\Gout} \big[(\bE_\parallel\times\bB_\parallel)\big]_{-}^{+}\cdot\hat{\br}\,\dd S
+  + \frac{1}{\mu_0}\oint_{\Gin} (\bE_\parallel\times\bB_\parallel)\cdot\hat{\br}\,\dd S.
+\]
+\smallskip\noindent\textbf{Step 3.} Continuity of $\bE_\parallel$ and $\bB_\parallel$ across $\Gout$ cancels the outer boundary jump, and $\bE_\parallel|_{\Gin} = \mathbf{0}$ eliminates the inner integral.
+\smallskip\noindent\textbf{Step 4.} Since $(\chi\,\bJ\times\bB)\cdot\bJ \equiv 0$ pointwise in $\Omega$, $\dot{E} = -\int_\Omega \eta|\bJ|^2\,\dd V = -\Qohm(t)$.
+\smallskip\noindent\textbf{Step 5.} \emph{Elementary Mie-mode Poincar\'e inequality and compact embedding $\Vcal\hookrightarrow \mathcal{H}$:} Expand any $\bB\in\Vcal$ orthogonally into spherical-harmonic poloidal and toroidal radial potentials $P(r,\Omega) = \sum_{\ell\ge 1,m} r^{-1}u_{\ell m}(r)Y_{\ell m}(\Omega)$ and $T(r,\Omega) = \sum_{\ell\ge 1,m} r^{-1}v_{\ell m}(r)Y_{\ell m}(\Omega)$ (the $\ell=0$ monopole mode vanishes identically by $\nabla\cdot\bB=0$ together with the inner zero-flux condition $B_r|_{\Gin}=0$, or origin regularity at $R_c=0$, since exterior $L^2(\Oext)$ alone permits $C\hat{\br}/r^2$). In $\Oext$, $\nabla\times\bB=\mathbf{0}$, $\nabla\cdot\bB=0$, and $\bB\in L^2(\Oext)^3$ force $v_{\ell m}\equiv 0$ and $u_{\ell m}(r)=u_{\ell m}(R_*^+)(r/R_*)^{-\ell}$ for $r>R_*$. Distributional $\nabla\cdot\bB=0$ across $\Gout$ gives $u_{\ell m}(R_*^-)=u_{\ell m}(R_*^+)$, while global $\nabla\times\bB\in L^2(\Dcal)^3$ enforces tangential continuity $[\hat{\br}\times\bB]_{\Gout}=\mathbf{0}$ and therefore forces both $v_{\ell m}(R_*^-)=0$ and the exterior Robin condition $u'_{\ell m}(R_*^-) + \frac{\ell}{R_*}u_{\ell m}(R_*)=0$ (whereas $u_{\ell m}(R_c)=0$ follows from $B_r|_{\Gin}=0$, or when $R_c=0$ from $L_\ell u_{\ell m}\in L^2(0,R_*)$ together with finite-energy $u_{\ell m}\in H^1(0,R_*)$ and $r^{-1}u_{\ell m}\in L^2(0,R_*)$, which via variation of parameters kills the singular $r^{-\ell}$ mode and yields $u_{\ell m}(r)=O(r^{3/2})$, $u'_{\ell m}(r)=O(r^{1/2})$, hence $u_{\ell m}(r)u'_{\ell m}(r)=O(r^2)\to 0$ as $r\to 0^+$). Direct radial evaluation of the interior plus vacuum exterior energies gives, for every $(\ell,m)$ with $L_\ell u := -u'' + \frac{\ell(\ell+1)}{r^2}u$,
+\begin{align*}
+  2\mu_0 E_{P,\ell m} &= \ell(\ell+1)\!\left[\int_{R_c}^{R_*}\!\left(|u'_{\ell m}|^2 + \frac{\ell(\ell+1)}{r^2}|u_{\ell m}|^2\right)\!\dd r + \frac{\ell}{R_*}|u_{\ell m}(R_*)|^2\right]\\
+  &= \ell(\ell+1)\int_{R_c}^{R_*} u_{\ell m}\,(L_\ell u_{\ell m})\,\dd r,\\
+  2\mu_0 E_{T,\ell m} &= \ell(\ell+1)\int_{R_c}^{R_*} |v_{\ell m}|^2\,\dd r,\\
+  \|\nabla\times\bB_{T,\ell m}\|_{L^2(\Omega)}^2 &= \ell(\ell+1)\int_{R_c}^{R_*}\!\left(|v'_{\ell m}|^2 + \frac{\ell(\ell+1)}{r^2}|v_{\ell m}|^2\right)\!\dd r,
+\end{align*}
+while $\|\nabla\times\bB_{P,\ell m}\|_{L^2(\Omega)}^2 = \ell(\ell+1)\|L_\ell u_{\ell m}\|_{L^2(R_c,R_*)}^2$. Since $r\le R_*$, the toroidal mode immediately satisfies $2\mu_0 E_{T,\ell m} \le \frac{R_*^2}{\ell(\ell+1)}\|\nabla\times\bB_{T,\ell m}\|_{L^2(\Omega)}^2$. For the poloidal mode, $\frac{\ell(\ell+1)}{R_*^2}\|u_{\ell m}\|_{L^2}^2 \le \int_{R_c}^{R_*}\frac{\ell(\ell+1)}{r^2}|u_{\ell m}|^2\,\dd r \le \|u_{\ell m}\|_{L^2}\|L_\ell u_{\ell m}\|_{L^2}$ yields $\|u_{\ell m}\|_{L^2} \le \frac{R_*^2}{\ell(\ell+1)}\|L_\ell u_{\ell m}\|_{L^2}$ and hence $2\mu_0 E_{P,\ell m} \le \frac{R_*^2}{\ell(\ell+1)}\|\nabla\times\bB_{P,\ell m}\|_{L^2(\Omega)}^2$. Summing over $\ell\ge 1$ proves $2\mu_0 E(\bB) \le \frac{R_*^2}{2}\|\nabla\times\bB\|_{L^2(\Omega)}^2$ and~\eqref{eq:lambda1-def}. Moreover, along any sequence $\{\bB^{(n)}\}\subset\Vcal$ with $\|\nabla\times\bB^{(n)}\|_{L^2(\Omega)} \le M$, the high-degree tail obeys $\sum_{\ell>L} 2\mu_0 E_\ell(\bB^{(n)}) \le \frac{R_*^2}{(L+1)(L+2)}M^2 \to 0$ uniformly in $n$ as $L\to\infty$; for each fixed $(\ell,m)$, $\{u_{\ell m}^{(n)}\}$ and $\{v_{\ell m}^{(n)}\}$ are bounded in $H^1(R_c,R_*)$, so 1D Rellich--Kondrachov yields a diagonal subsequence converging strongly in $L^2(R_c,R_*)$, which immediately forces $2\mu_0 E_{T,\ell m}(\bB^{(n)}-\bB^{(n')})\to 0$ and $2\mu_0 E_{P,\ell m}(\bB^{(n)}-\bB^{(n')}) \le 2\sqrt{\ell(\ell+1)}\,M\|u_{\ell m}^{(n)}-u_{\ell m}^{(n')}\|_{L^2(R_c,R_*)}\to 0$ (controlling both interior and exterior energies without requiring $H^2$ regularity at $R_c=0$). Hence $\Vcal\hookrightarrow L^2(\Dcal)^3$ is compact, $\mathcal{Q}$ has compact resolvent and discrete eigenbasis, and Gr\"onwall's inequality gives~\eqref{eq:energy-decay}.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:surface-flux}}{1} (Surface Flux)}
+\label{app:surface-flux}
+
+\begin{proof}
+\smallskip\noindent\textbf{Step 1.} \emph{Vanishing normal current ($J_n|_{\Gout^-}=0$):} For any smooth patch $S\subset\Gout$, Stokes' theorem applied on $\Gout^-$ and $\Gout^+$, continuity of $\bB_\parallel$, and $\nabla\times\bB=\mathbf{0}$ in $\Oext$ yield
+\[
+  \mu_0\int_S J_n|_{\Gout^-}\,\dd S = \oint_{\partial S}\bB_\parallel|_{\Gout^-}\cdot\dd\boldsymbol{\ell}
+  = \oint_{\partial S}\bB_\parallel|_{\Gout^+}\cdot\dd\boldsymbol{\ell}
+  = \int_S (\nabla\times\bB)|_{\Gout^+}\cdot\bn\,\dd S = 0.
+\]
+Since $S$ is arbitrary, $J_n|_{\Gout^-}\equiv 0$ pointwise.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Surface electric field and balance law~\eqref{eq:thm1-surface-pde}:} On $\Gout^-$, $\bJ=\bJ_\parallel$ and $\bB=\bB_\parallel + B_n\bn$, so $\bJ\times\bB = (\bJ_\parallel\times\bB_\parallel) + B_n(\bJ_\parallel\times\bn)$. Because $\bJ_\parallel\times\bB_\parallel \parallel \bn$, its tangential projection vanishes, giving $\bE_{H,\parallel} = \chi B_n(\bJ_\parallel\times\bn) = -B_n(\mathbf{v}_{e,\parallel}\times\bn)$ and $\bE_{H,\parallel}\times\bn = -\chi B_n\bJ_\parallel = B_n\mathbf{v}_{e,\parallel}$. Substituting into Faraday's surface identity $\partial_t B_n = -(\nabla\times\bE)\cdot\bn = -\nabla_\Gamma\cdot(\bE_\parallel\times\bn)$ yields~\eqref{eq:thm1-surface-pde}.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Regularized $L^1$ identity~\eqref{eq:thm1-reg} and line integral~\eqref{eq:thm1-line-int}:} Set $A_\varepsilon(s) := \int_0^s \sigma_\varepsilon(\xi)\,\dd\xi \to |s|$ uniformly as $\varepsilon\downarrow 0$, and $G_\varepsilon(s) := \int_0^s \xi\,\sigma_\varepsilon'(\xi)\,\dd\xi$. Note that $|G_\varepsilon(s)| \le \varepsilon\int_0^1 z\,\sigma_1'(z)\,\dd z = O(\varepsilon)$ uniformly on $\mathbb{R}$. Multiplying~\eqref{eq:thm1-surface-pde} by $\sigma_\varepsilon(B_n)$ and integrating by parts over the closed surface $\Gout$,
+\[
+  \frac{\dd}{\dd t}\oint_{\Gout} A_\varepsilon(B_n)\,\dd S
+  = \oint_{\Gout}\!\nabla_\Gamma G_\varepsilon(B_n)\cdot\mathbf{v}_{e,\parallel}\,\dd S
+  + \oint_{\Gout}\!\sigma_\varepsilon'(B_n)\,\nabla_\Gamma B_n\cdot(\eta\bJ_\parallel\times\bn)\,\dd S.
+\]
+Integrating the first integral by parts gives $-\oint_{\Gout} G_\varepsilon(B_n)(\nabla_\Gamma\cdot\mathbf{v}_{e,\parallel})\,\dd S = O(\varepsilon)$, which vanishes uniformly on $[0,T]$ as $\varepsilon\downarrow 0$, proving~\eqref{eq:thm1-reg}. Whenever $0$ is a regular value of $B_n(\cdot,t)$, $\Gamma_+(t)$ has outward unit conormal $\boldsymbol{\nu} = -\nabla_\Gamma B_n/|\nabla_\Gamma B_n|$ on $\partial\Gamma_+(t)$ with positively oriented tangent $\hat{\mathbf{t}} = \bn\times\boldsymbol{\nu}$. By Reynolds transport and the surface divergence theorem (using $B_n=0$ on $\partial\Gamma_+$),
+\[
+  \frac{\dd\Phi_+}{\dd t} = \int_{\Gamma_+(t)}\!\partial_t B_n\,\dd S
+  = -\oint_{\partial\Gamma_+(t)}\!\eta(\bJ_\parallel\times\bn)\cdot\boldsymbol{\nu}\,\dd s
+  = -\oint_{\partial\Gamma_+(t)}\!\eta\,\bJ_\parallel\cdot\dd\boldsymbol{\ell}.
+\]
+Because $\oint_{\Gout} B_n\,\dd S = 0$ by Gauss's divergence theorem applied to $\nabla\cdot\bB=0$ on the vacuum exterior $\Oext$ using $|\bB(\bx,t)|=O(|\bx|^{-3})$ as $|\bx|\to\infty$ from~\eqref{eq:vacuum-bc} (holding even when $\Omega$ contains arbitrary inner cavities), $\Phitot = 2\Phi_+$, proving~\eqref{eq:thm1-line-int}.
+
+\smallskip\noindent\textbf{Step 4.} \emph{Ideal-Hall barrier and kinematically sharp $3/2$ ceiling~\eqref{eq:thm1-dipole-ceil}:} Setting $\eta\equiv 0$ in~\eqref{eq:thm1-reg} gives $\Phitot(t)=\Phitot(0)$. Multiplying~\eqref{eq:thm1-surface-pde} (with $\eta=0$) by $B_n$ and integrating over $\Gout$ yields $\frac{1}{2}\frac{\dd}{\dd t}\oint B_n^2\,\dd S = -\frac{1}{2}\oint B_n^2(\nabla_\Gamma\cdot\mathbf{v}_{e,\parallel})\,\dd S \le \frac{1}{2}\|\nabla_\Gamma\cdot\mathbf{v}_{e,\parallel}\|_{L^\infty}\oint B_n^2\,\dd S$, so Gr\"onwall's inequality forces $B_n(\cdot,0)\equiv 0 \implies B_n(\cdot,t)\equiv 0$. On $S^2_{R_*}$, harmonic multipole orthogonality gives $\bmvec(t) = \frac{3R_*}{2\mu_0}\oint_{S^2_{R_*}} B_r\,\hat{\br}\,\dd S$; for any unit vector $\mathbf{e}$, $|\hat{\br}\cdot\mathbf{e}|\le 1$ gives $\bmvec(t)\cdot\mathbf{e} \le \frac{3R_*}{2\mu_0}\Phitot(t) = \frac{3R_*}{2\mu_0}\Phitot(0)$, yielding~\eqref{eq:thm1-dipole-ceil}. For a pure dipole $B_r = B_0\cos\theta$, $\Phitot(0) = 2\pi R_*^2 B_0$ and $|\bmvec(0)| = \frac{2\pi R_*^3}{\mu_0}B_0 = \frac{R_*}{\mu_0}\Phitot(0)$, whence $|\bmvec(t)|/|\bmvec(0)|\le 3/2$. Smooth antipodal polar caps of angular radius $\delta\downarrow 0$ holding fixed flux $\pm\Phi_+$ achieve $|\bmvec| = \frac{3R_*}{2\mu_0}\Phitot(1-O(\delta^2))$ while $E_{\mathrm{ext}} \ge c\,\Phi_+^2/(\mu_0 R_*\delta)\to\infty$.
+
+\smallskip\noindent\textbf{Step 5.} \emph{Finite-$\eta$ mode-growth floor~\eqref{eq:thm1-mode-floor}:} By the weak eigenvalue identity of Lemma~\ref{lem:energy}, $\int_\Omega \eta\mu_0^{-1}(\nabla\times\bB)\cdot(\nabla\times\hat{\bB}_k)\,\dd V = \lambda_k\int_{\Dcal}\bB\cdot\hat{\bB}_k\,\dd V$. Differentiating $a_k(t)$ and integrating by parts across $\Omega\cup\Oext$ (as in Lemma~\ref{lem:energy}) therefore gives
+\[
+  \frac{\dd a_k}{\dd t} + \lambda_k a_k
+  = -\frac{1}{\sqrt{2\mu_0}}\int_\Omega \chi(\bJ\times\bB)\cdot(\nabla\times\hat{\bB}_k)\,\dd V.
+\]
+Spatial Cauchy--Schwarz gives $|a_k' + \lambda_k a_k| \le \widehat{\mathcal{M}}_k\sqrt{\Qohm(t)\,E(t)} = \widehat{\mathcal{M}}_k\sqrt{-\frac{1}{2}\frac{\dd}{\dd t}(E^2)}$. Multiplying by $e^{\lambda_k t}$, integrating over $[0,T]$, and applying temporal Cauchy--Schwarz yields~\eqref{eq:thm1-mode-floor}.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:conversion}}{2} (Conversion)}
+\label{app:conversion}
+
+\begin{proof}
+\smallskip\noindent\textbf{Step 1.} \emph{Spherical-shell orthogonality:} On each sphere $S^2_r$, $\bB_T = -\br\times\nabla T$ is tangential and surface-divergence-free while $\bB_{P,\parallel} = r^{-1}\nabla_{S^2}\partial_r(rP)$ is a surface gradient; integration by parts on $S^2_r$ yields $\oint_{S^2_r}\bB_P\cdot\bB_T\,\dd S = 0$, hence $E = E_P + E_T$. Likewise $\bJ^{(P)}$ is toroidal and $\bJ^{(T)}_\parallel$ is a surface gradient, so for radial $\eta(r)$, $\oint_{S^2_r}\eta(r)\,\bJ^{(P)}\cdot\bJ^{(T)}\,\dd S = 0$, hence $\Qohm = Q_P + Q_T$.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Energy splitting~\eqref{eq:thm2-budget}:} Using $\bB_P \perp \bB_T$ in $L^2(\Dcal)$ and integrating by parts across $\Omega\cup\Oext$ (boundary terms cancel identically as in Lemma~\ref{lem:energy}) gives
+\[
+  \frac{\dd E_P}{\dd t} = -\int_\Omega \bJ^{(P)}\cdot\bE\,\dd V
+  = -\int_\Omega \eta(r)\,|\bJ^{(P)}|^2\,\dd V
+  - \int_\Omega \chi(\bx)\,\big((\bJ^{(P)}+\bJ^{(T)})\times\bB\big)\cdot\bJ^{(P)}\,\dd V
+  = -Q_P + \Tcal_{T\to P},
+\]
+since $(\bJ^{(P)}\times\bB)\cdot\bJ^{(P)}\equiv 0$ and $-(\bJ^{(T)}\times\bB)\cdot\bJ^{(P)} = \bB\cdot(\bJ^{(T)}\times\bJ^{(P)})$. Subtracting from Lemma~\ref{lem:energy} yields $\dot{E}_T = -Q_T - \Tcal_{T\to P}$.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Monotonic Lyapunov functional and~\eqref{eq:thm2-etaHall}--\eqref{eq:thm2-PtoT}:} Because $\bB|_\Omega \in C^0([0,T]; H^2(\Omega)^3)$ and the 3D Sobolev embedding $H^2(\Omega)\hookrightarrow C^0(\overline{\Omega})$ is continuous, $\Ha_* < \infty$ holds automatically. By Cauchy--Schwarz,
+\[
+  |\Tcal_{T\to P}(t)| \le \int_\Omega \frac{\chi(\bx)|\bB|}{\eta(r)}\,\eta(r)|\bJ^{(T)}|\,|\bJ^{(P)}|\,\dd V
+  \le \Ha_*\,\sqrt{Q_P(t)\,Q_T(t)}.
+\]
+If $\Ha_*=0$, $\Tcal_{T\to P}\equiv 0$ and~\eqref{eq:thm2-TtoP}--\eqref{eq:thm2-PtoT} are immediate. For $\Ha_* > 0$, let $\lambda := \etaHall(\Ha_*)\in(0,1)$, which satisfies $(1-\lambda)^2\Ha_*^2 = 4\lambda$, i.e., $(1-\lambda)\Ha_* = 2\sqrt{\lambda}$. Hence
+\[
+  \frac{\dd}{\dd t}\big(E_P + \lambda E_T\big)
+  = -Q_P - \lambda Q_T + (1-\lambda)\Tcal_{T\to P}
+  \le -Q_P - \lambda Q_T + 2\sqrt{\lambda}\,\sqrt{Q_P Q_T}
+  = -\big(\sqrt{Q_P} - \sqrt{\lambda Q_T}\big)^2 \le 0.
+\]
+Integrating on $[0,T]$ proves~\eqref{eq:thm2-TtoP}, and swapping $(P,T)$ with $\Tcal_{T\to P}\mapsto -\Tcal_{T\to P}$ proves~\eqref{eq:thm2-PtoT}.
+
+\smallskip\noindent\textbf{Step 4.} \emph{Toroidal Poisson-bracket rule~\eqref{eq:thm2-poisson}:} When $B_r\equiv 0$, $\bB = \bB_T = \frac{1}{\sin\theta}\partial_\phi T\,\hat{\boldsymbol{\theta}} - \partial_\theta T\,\hat{\boldsymbol{\phi}}$, whose curl has $J_r = -(\mu_0 r)^{-1}\Delta_{S^2}T$ and $\bJ_\parallel = (\mu_0 r)^{-1}\nabla_{S^2}\partial_r(rT)$. For radial $\eta(r)$, $(\nabla\times(\eta(r)\bJ_\parallel))_r = \frac{\eta(r)}{\mu_0 r^2}\mathrm{curl}_{S^2}(\nabla_{S^2}\partial_r(rT)) \equiv 0$. Since $B_r = 0$, the tangential Hall field is $\bE_{H,\parallel} = \chi J_r(\hat{\br}\times\bB_T) = -(\mu_0 r)^{-1}(\chi\Delta_{S^2}T)\,\nabla_{S^2} T$, because $\hat{\br}\times\bB_T = \nabla_{S^2} T$. Taking the radial curl gives
+\[
+  \partial_t B_r = -(\nabla\times\bE_H)_r
+  = \frac{1}{\mu_0 r^2}\,\hat{\br}\cdot\Big(\nabla_{S^2}(\chi\Delta_{S^2}T)\times\nabla_{S^2}T\Big)
+  = \frac{1}{\mu_0 r^2}\,\{\chi\Delta_{S^2}T,\, T\}_{S^2}.
+\]
+Both instantaneous first-order selection rules follow immediately from antisymmetry of $\{\cdot,\cdot\}_{S^2}$. To prove all-time invariance in~\textup{(i)}, note first that solutions in $\Rcal_T$ with $\bJ^{(1)}\in L^2(t_0,T;L^\infty(\Omega)^3)$ are unique: for any two solutions $\bB^{(1)},\bB^{(2)}\in\Rcal_T$ with $\bB^{(1)}(t_0)=\bB^{(2)}(t_0)$, setting $\bb:=\bB^{(2)}-\bB^{(1)}$ and $\bj:=\mu_0^{-1}\nabla\times\bb$ yields (by the identical boundary cancellations of Lemma~\ref{lem:energy}, since $\bj\cdot(\chi\bj\times\bB^{(1)})\equiv 0$ and $\bj\cdot(\chi\bj\times\bb)\equiv 0$)
+\[
+  \frac{\dd E_{\bb}}{\dd t}
+  = -\int_\Omega \eta|\bj|^2\,\dd V - \int_\Omega \bj\cdot(\chi\bJ^{(1)}\times\bb)\,\dd V
+  \le \frac{\mu_0}{2\etamin}\|\chi\bJ^{(1)}(t)\|_{L^\infty(\Omega)}^2\,E_{\bb}(t),
+\]
+using Young's inequality $|\bj\cdot(\chi\bJ^{(1)}\times\bb)| \le \eta|\bj|^2 + \frac{1}{4\eta}|\chi\bJ^{(1)}|^2|\bb|^2$; Gr\"onwall's lemma gives $E_{\bb}(t)\equiv 0$ on $[t_0,T]$. Now let $\hat{\mathbf{a}}\in S^2$ be the common symmetry axis of $\chi$ and $\bB(t_0)$. Every rotation $R_\alpha\in SO(3)$ about $\hat{\mathbf{a}}$ preserves $\Omega,\Oext,\eta(r),\chi$, and all boundary conditions, so $R_\alpha\bB(R_\alpha^{-1}\bx,t)\in\Rcal_T$ solves the same initial-value problem; uniqueness forces $\bB(t)$ to remain axisymmetric about $\hat{\mathbf{a}}$ on $[t_0,T]$. Next let $\mathcal{M}$ be reflection across any meridian plane containing $\hat{\mathbf{a}}$ ($\det\mathcal{M}=-1$, $\mathcal{M}^2=I$, $\eta\circ\mathcal{M}=\eta$, $\chi\circ\mathcal{M}=\chi$), and define the axial-vector reflection $\widetilde{\bB}(\bx,t) := -\mathcal{M}\bB(\mathcal{M}\bx,t)$. Direct differentiation yields polar reflections $\widetilde{\bJ} = \mathcal{M}\bJ\circ\mathcal{M}$, $\widetilde{\bJ}\times\widetilde{\bB} = \mathcal{M}(\bJ\times\bB)\circ\mathcal{M}$, and $\widetilde{\bE} = \mathcal{M}\bE\circ\mathcal{M}$, whence $-\nabla\times\widetilde{\bE} = -\mathcal{M}(-\nabla\times\bE)\circ\mathcal{M} = \partial_t\widetilde{\bB}$, while preserving $\nabla\cdot\widetilde{\bB}=0$, vacuum exterior matching, and~\eqref{eq:meissner-bc}. In spherical coordinates aligned with $\hat{\mathbf{a}}$, axisymmetric toroidal fields are even ($\widetilde{\bB}_T = +\bB_T$) whereas axisymmetric poloidal fields are odd ($\widetilde{\bB}_P = -\bB_P$). Since $\bB_P(t_0)\equiv\mathbf{0}$ implies $\widetilde{\bB}(t_0)=\bB(t_0)$, uniqueness forces $\widetilde{\bB}(t)\equiv\bB(t)$ and therefore $\bB_P(t)\equiv\mathbf{0}$ ($B_r(t)\equiv 0$, $E_P(t)\equiv 0$) for all $t\in[t_0,T]$.
+
+\smallskip\noindent\textbf{Step 5.} \emph{Second-order breakout identity~\eqref{eq:thm2-second-order}:} For radial $\chi(r)$ and single-degree $\Delta_{S^2}T(\cdot,t_0) = -\ell(\ell+1)T(\cdot,t_0)$, $\partial_t B_r|_{t_0}\equiv 0$ implies $\Delta_{S^2}(\partial_t P|_{t_0}) = -r\partial_t B_r|_{t_0}\equiv 0$, hence $\partial_t P|_{t_0}\equiv 0$ and $\partial_t\bB_P|_{t_0}\equiv\mathbf{0}$ throughout $\Dcal$. Differentiating $\partial_t B_r = -(\nabla\times\bE)_r$ once with respect to $t$ at $t=t_0$ under $C^2_t$ regularity therefore eliminates every term involving $\bB_P(t_0)$ or $\partial_t\bB_P(t_0)$ as well as the radial-$\eta$ Ohmic curl, leaving only the time derivative of~\eqref{eq:thm2-poisson}:
+\[
+  \partial_t^2 B_r\big|_{t_0}
+  = \frac{\chi(r)}{\mu_0 r^2}\Big(\{\Delta_{S^2}(\partial_t T|_{t_0}), T\}_{S^2} + \{\Delta_{S^2} T, \partial_t T|_{t_0}\}_{S^2}\Big)
+  = \frac{\chi(r)}{\mu_0 r^2}\Big\{(\Delta_{S^2}+\ell(\ell+1))\partial_t T|_{t_0},\, T\Big\}_{S^2},
+\]
+using $\Delta_{S^2}T = -\ell(\ell+1)T$ and antisymmetry of $\{\cdot,\cdot\}_{S^2}$. Taylor's theorem then gives $B_r(t) = \frac{1}{2}(t-t_0)^2\partial_t^2 B_r|_{t_0} + o((t-t_0)^2)$ and $E_P(t) = O((t-t_0)^4)$, with nonvanishing $O((t-t_0)^2)$ breakout iff~\eqref{eq:thm2-second-order} is nonzero.
+
+\smallskip\noindent\textbf{Step 6.} \emph{The two examples in~\textup{(ii)}:} We need $\partial_t T$ at $t_0$ only up to functions of $r$ and up to spherical harmonics of degree $\ell$, because $\Delta_{S^2}+\ell(\ell+1)$ and the bracket remove them; in particular the Ohmic part, which keeps the degree $\ell$, drops out. Comparing the tangential parts of $\partial_t\bB=-\nabla\times\bE$ gives $\Delta_{S^2}\partial_t T = r^{-1}\big[\partial_r(r\nabla_{S^2}\cdot\bE_\parallel) - \Delta_{S^2}E_r\big]$. For $\Delta_{S^2}T=-\ell(\ell+1)T$, the Hall field has $\bE_{H,\parallel} = \frac{\ell(\ell+1)\chi}{2\mu_0 r}\nabla_{S^2}T^2$ and $E_{H,r} = -\frac{\chi}{\mu_0 r}\nabla_{S^2}\partial_r(rT)\cdot\nabla_{S^2}T$. Hence, up to the terms that drop out,
+\[
+  \partial_t T\big|_{t_0} = \frac{1}{\mu_0 r}\Big[\frac{\ell(\ell+1)}{2}\,\partial_r(\chi T^2) + \frac{\chi}{r}\,\nabla_{S^2}\partial_r(rT)\cdot\nabla_{S^2}T\Big].
+\]
+We use $\{n_x,n_y\}_{S^2}=n_z$ and its cyclic permutations. For $T=f_1n_x+f_2n_z$, the identity $\nabla_{S^2}(\mathbf{a}\cdot\hat{\br})\cdot\nabla_{S^2}(\mathbf{b}\cdot\hat{\br}) = \mathbf{a}\cdot\mathbf{b}-(\mathbf{a}\cdot\hat{\br})(\mathbf{b}\cdot\hat{\br})$ reduces the right-hand side, up to functions of $r$, to $(\mu_0 r)^{-1}\big[(\chi'-\chi/r)T^2+\chi T\partial_rT\big]$. On its part of degree two $\Delta_{S^2}+2$ is multiplication by $-4$, and $\{T\partial_rT,T\}_{S^2}=T\{\partial_rT,T\}_{S^2}=(f_1f_2'-f_2f_1')\,T\,n_y$, which gives the first formula. For $T=f\,n_xn_y$, we have $|\nabla_{S^2}(n_xn_y)|^2=n_x^2+n_y^2-4n_x^2n_y^2$, so the right-hand side is $(\mu_0 r)^{-1}\big[3(\chi f^2)'-4\chi f(rf)'/r\big]n_x^2n_y^2$ plus a multiple of $n_x^2+n_y^2=1-n_z^2$, which drops out. Since $(\Delta_{S^2}+6)(n_x^2n_y^2) = -14n_x^2n_y^2+2(n_x^2+n_y^2)$ and $\{n_x^2+n_y^2,n_xn_y\}_{S^2}=2n_z(n_x^2-n_y^2)$, the bracket of this term with $n_xn_y$ is $4n_z(n_x^2-n_y^2)$, and $3(\chi f^2)'-4\chi f(rf)'/r = r^{-1}f\,(2r\chi f'+3rf\chi'-4\chi f)$ gives the second formula.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:attractor-stability}}{3} (Rigid Rotation)}
+\label{app:attractor-stability}
+
+\begin{proof}
+\smallskip\noindent\textbf{Step 1.} \emph{Difference PDE and exact cubic cancellation:} Subtracting~\eqref{eq:hall-ohm-si} for $\bB_0$ from that for $\bB$ eliminates any fixed $\bE_{\mathrm{src}}$ and gives $\partial_t\bb = -\nabla\times\delta\bE$ with $\delta\bE = \eta\bj + \chi(\bJ_0\times\bb + \bj\times\bB_0 + \bj\times\bb)$ in $\Omega$. Integrating $\dot{E}_{\bb} = -\mu_0^{-1}\int_{\Dcal}\bb\cdot(\nabla\times\delta\bE)\,\dd V$ by parts across $\Omega\cup\Oext$ (identical boundary cancellations to Lemma~\ref{lem:energy}) gives
+\[
+  \frac{\dd E_{\bb}}{\dd t} = -\int_\Omega \eta|\bj|^2\,\dd V
+  - \int_\Omega \chi\,\bj\cdot(\bJ_0\times\bb + \bj\times\bB_0 + \bj\times\bb)\,\dd V
+  = -\int_\Omega \eta|\bj|^2\,\dd V + \int_\Omega \mathbf{v}_{e,0}\cdot(\bb\times\bj)\,\dd V,
+\]
+because $\bj\cdot(\bj\times\bB_0)\equiv 0$ and the entire cubic Hall nonlinearity $\bj\cdot(\bj\times\bb)\equiv 0$ vanish pointwise.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Zero-torque identity~\eqref{eq:thm3-zero-torque} via Maxwell stress:} Let $\mathbf{w}(\bx):=\bOm\times\br$. Since $\nabla\cdot\bb=0$, the Lorentz force density equals the divergence of the symmetric Maxwell stress tensor $M_{ik}(\bb) := \mu_0^{-1}(b_i b_k - \frac{1}{2}|\bb|^2\delta_{ik})$: $(\bj\times\bb)_i = \partial_k M_{ik}(\bb)$. Because $\mathbf{w}$ is a Euclidean Killing field ($\partial_k w_i + \partial_i w_k = 0$), $(\partial_k w_i)M_{ik}\equiv 0$ pointwise. Integrating by parts on $\Omega$ and noting $\mathbf{w}\cdot\hat{\br}\equiv 0$ eliminates the isotropic pressure term on both spheres:
+\[
+  \int_\Omega \mathbf{w}\cdot(\bb\times\bj)\,\dd V
+  = -\int_\Omega w_i\partial_k M_{ik}(\bb)\,\dd V
+  = -\frac{1}{\mu_0}\oint_{S^2_{R_*}}(\mathbf{w}\cdot\bb)\,b_r\,\dd S
+    +\frac{1}{\mu_0}\oint_{S^2_{R_c}}(\mathbf{w}\cdot\bb)\,b_r\,\dd S.
+\]
+On $S^2_{R_c}$, $b_r=0$ by~\eqref{eq:meissner-bc} (or $\Gin=\emptyset$ if $R_c=0$). On $\Oext$, $\partial_k M_{ik}(\bb)\equiv 0$ and $|\mathbf{w}|\,|M_{ik}(\bb)| = O(r\cdot r^{-6}) = O(r^{-5})$, so the sphere integral at radius $R\to\infty$ decays as $O(R^{-3})\to 0$; integrating $0 = -\int_{\Oext} w_i\partial_k M_{ik}(\bb)\,\dd V$ by parts (outward normal $-\hat{\br}$ at $S^2_{R_*}$) yields $+\mu_0^{-1}\oint_{S^2_{R_*}}(\mathbf{w}\cdot\bb)\,b_r\,\dd S = 0$. This proves~\eqref{eq:thm3-zero-torque} and~\eqref{eq:thm3-reynolds-orr}.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Global stability~\eqref{eq:thm3-attractor} and shear criterion~\eqref{eq:thm3-threshold}:} Setting $\mathbf{v}_{e,0} = \bOm\times\br$ in~\eqref{eq:thm3-reynolds-orr} immediately gives~\eqref{eq:thm3-attractor} via Lemma~\ref{lem:energy}. For general $\mathbf{v}_{e,0}$, Cauchy--Schwarz on~\eqref{eq:thm3-reynolds-orr} combined with $\int_\Omega|\bb|^2\,\dd V \le \int_{\Dcal}|\bb|^2\,\dd V \le (\mu_0/\lambda_1)\int_\Omega\eta|\bj|^2\,\dd V$ yields~\eqref{eq:thm3-threshold} after taking the infimum over $\bOm\in\mathbb{R}^3$; Gr\"onwall's inequality completes the proof.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:helicity-survival}}{4} (Helicity)}
+\label{app:helicity-survival}
+
+\begin{proof}
+\smallskip\noindent\textbf{Step 1.} \emph{Closed-domain helicity balance and dimensionless reduction:} On $\Ocl$, $\partial_t\bA = -\bE - \nabla\phi$ (plus a spatially uniform harmonic $1$-form $+\mathbf{c}(t)\in\mathbb{R}^3$ on $\mathbb{T}^3_L$, which vanishes identically in $\int_{\mathbb{T}^3_L}\mathbf{c}(t)\cdot\bB\,\dd V=0$ because $\bB$ has zero spatial mean), so integrating by parts using $B_n|_{\partial\Ocl}=0$, $\bE_\parallel|_{\partial\Ocl}=\mathbf{0}$, and $(\chi\bJ\times\bB)\cdot\bB\equiv 0$ gives $\dot{H} = -2\int_{\Ocl}\eta\bJ\cdot\bB\,\dd V$. Assuming $H(0)\ge 0$ without loss of generality, set $y(\tau):=E(t)/E(0)\in(0,1]$, $h(\tau):=\frac{\alpha_1 H(t)}{2\mu_0 E(0)} \le y(\tau)$ (with $h(0)=\chi_0$), and $q(\tau):=-y'(\tau)\ge 0$. By Cauchy--Schwarz, $|\dot{H}| \le 2\sqrt{2\mu_0\etamax\Qohm E}$, which reduces to
+\begin{equation}
+  h'(\tau) \ge -\sqrt{2q(\tau)y(\tau)} = -\sqrt{-\frac{\dd(y^2)}{\dd\tau}}, \qquad h(\tau)\le y(\tau).
+  \label{eq:thm4-dimless}
+\end{equation}
+
+\smallskip\noindent\textbf{Step 2.} \emph{Proof of~\eqref{eq:thm4-unconstrained}:} Integrating~\eqref{eq:thm4-dimless} over $[0,\tau]$ and applying temporal Cauchy--Schwarz gives $\chi_0 - y(\tau) \le h(0)-h(\tau) \le \sqrt{\tau}\sqrt{1-y(\tau)^2}$. For $y(\tau) < \chi_0$ (else trivial), squaring yields $(1+\tau)y^2 - 2\chi_0 y + (\chi_0^2-\tau) \le 0$, whose lower root is the right-hand side of~\eqref{eq:thm4-unconstrained}, positive precisely for $\tau < \chi_0^2$.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Elementary $C^1$ Lyapunov barrier proof of~(b):} Under $\mu_{\mathrm{curl}}=\alpha_1^2$ and uniform $\eta$, $q\ge 2y$. On any interval $[0,\tau']$ where $y > 0$, set $u := \sqrt{q/(2y)} \ge 1$ a.e., so $y' = -2u^2 y$ and $h' \ge -2uy$. For any $c > 0$, define the $C^1([0,\infty))$ barrier
+\begin{equation}
+  W_c(y) := \begin{cases}
+    \dfrac{y^2}{4c}, & 0\le y\le c,\\[6pt]
+    y - \dfrac{c}{2}\ln\dfrac{y}{c} - \dfrac{3}{4}c, & y\ge c,
+  \end{cases}
+  \label{eq:thm4-Wc}
+\end{equation}
+which satisfies $W_c(c^-)=W_c(c^+)=c/4$ and $W_c'(c^-)=W_c'(c^+)=1/2$. Along any trajectory with $u\ge 1$,
+\[
+  \frac{\dd}{\dd\tau}\big(h - W_c(y)\big) + c \ge 2y\big(W_c'(y)u^2 - u\big) + c
+  = \begin{cases}
+    (uy-c)^2/c \ge 0, & 0\le y\le c,\\
+    (u-1)((2y-c)u - c) \ge 0, & y\ge c.
+  \end{cases}
+\]
+Integrating on $[0,\tau']$ and using $h(\tau')\le y(\tau')$ gives, for every $c > 0$,
+\begin{equation}
+  g_c(y(\tau')) := y(\tau') - W_c(y(\tau')) \ge \chi_0 - W_c(1) - c\tau',
+  \label{eq:thm4-gc}
+\end{equation}
+where $g_c'(y) = 1 - y/(2c) \ge 1/2 > 0$ on $[0,c]$ and $g_c'(y) = c/(2y) > 0$ on $[c,\infty)$, so $g_c$ is strictly increasing with $g_c(0)=0$. In particular, $y$ cannot vanish at any $t_0 \in (0, \tau_{\mathrm{kill}}(\chi_0))$: if $t_0$ were the first zero of $y$, applying~\eqref{eq:thm4-gc} on $[0, t_0-\delta]$ and letting $\delta\downarrow 0$ with $c = e^{-2(t_0 - \min(t_0, 1/4))}$ (for $\chi_0>1/2$; or applying~\eqref{eq:thm4-unconstrained} for $\chi_0\le 1/2$) would yield $0 = g_c(0) \ge \chi_0 - W_c(1) - c t_0 > 0$, a contradiction. Thus $y > 0$ automatically on $[0,\tau_{\mathrm{kill}}(\chi_0))$ and~\eqref{eq:thm4-gc} holds for all $\tau' = \tau \in [0,\tau_{\mathrm{kill}}(\chi_0))$. On the coupled regime $\chi_0\in(\frac{1}{2},1)$ and $\tau_{\mathrm{sw}}(\chi_0)<\tau<\tau_{\mathrm{kill}}(\chi_0)$, the left-hand side of~\eqref{eq:thm4-sstar} is strictly increasing on $[0,\min(\tau,1/4)]$, vanishes at $s=0$, and exceeds $1-\chi_0$ at $s=\min(\tau,1/4)$, guaranteeing a unique root $s_*$. Substituting $c_* := e^{-2(\tau-s_*)}\in(0,1]$ into~\eqref{eq:thm4-gc} and using~\eqref{eq:thm4-sstar} yields $g_{c_*}(e^{-2(\tau-s_*)}\sqrt{1-4s_*}) = \chi_0 - W_{c_*}(1) - c_*\tau$, so monotonicity of $g_{c_*}$ forces $y(\tau) \ge y_*(\chi_0,\tau)$. For $\chi_0=1$, $y'-h'\le -2yu(u-1)\le 0$ and $h\le y$ force $h\equiv y$ and $u\equiv 1$, giving $y(\tau)=e^{-2\tau}$.
+
+\smallskip\noindent\textbf{Step 4.} \emph{Complete sharpness and attainment proof across all three regimes:} We verify global optimality of $y_*(\chi_0,\tau)$ over all admissible absolutely continuous scalar trajectories $(y,h)\in AC_{\mathrm{loc}}([0,\infty))$ with $y(0)=1$, $h(0)=\chi_0$, $q:=-y'\in L^1_{\mathrm{loc}}([0,\infty))$, $q\ge 2y$, $|h'|\le\sqrt{2qy}$, and $|h|\le y$ a.e.:
+\begin{itemize}
+  \item \emph{Regime A (early-time / low-$\chi_0$ pre-extinction: $0<\chi_0\le\frac{1}{2}$ with $0<\tau<\chi_0^2$, or $\frac{1}{2}<\chi_0<1$ with $0<\tau\le\tau_{\mathrm{sw}}(\chi_0)$):} Set $c := (\chi_0 - y_*)/(2\tau) > 0$, $y(s) := \sqrt{1-4c^2 s}$, and $h(s) := \chi_0 - 2cs$ on $[0,\tau]$, continued for $s>\tau$ by $y(s)=h(s)=y_* e^{-2(s-\tau)}$. Because $y_*$ solves $P(y) := (1+\tau)y^2 - 2\chi_0 y + (\chi_0^2-\tau) = 0$ (equivalently $(\chi_0-y_*)^2 = \tau(1-y_*^2)$), we have $4c^2\tau = 1-y_*^2 < 1$, so $y(s)\ge y_* > 0$ is $C^\infty$ on $[0,\tau]$ with $y(\tau)=h(\tau)=y_*$ and $|h'| = 2c = \sqrt{2qy}$ where $q = -y' = 2c^2/y$. To verify $q\ge 2y$ (equivalently $c\ge 1$ since $y\le 1$), direct algebra yields the exact factorization
+  \[
+    P(\chi_0 - 2\tau) = \tau\Big[\big(2\tau + 1 - \chi_0\big)^2 - 2(1-\chi_0)\Big],
+  \]
+  which is $\le 0$ if and only if $\tau \le \tau_{\mathrm{sw}}(\chi_0)$. For $\chi_0\in(0,\frac{1}{2}]$, $(2\chi_0^2 + 1 - \chi_0)^2 - 2(1-\chi_0) = (2\chi_0 - 1)(2\chi_0^3 - \chi_0^2 + 2\chi_0 + 1) \le 0$ implies $\chi_0^2 \le \tau_{\mathrm{sw}}(\chi_0)$, so $P(\chi_0-2\tau)\le 0$ throughout Regime~A. By convexity of $P$, its smaller root obeys $y_* \le \chi_0 - 2\tau$, i.e., $c\ge 1$ and $q\ge 2y$. Finally, $h(s)$ decreases from $\chi_0>0$ to $y_*>0$ (so $h>0$), while $D(s):=y(s)^2 - h(s)^2 = (1-4c^2 s) - (\chi_0-2cs)^2$ is strictly concave ($D''(s)=-8c^2<0$) with $D(0)=1-\chi_0^2>0$ and $D(\tau)=0$, forcing $0 < h(s) \le y(s)$ everywhere on $[0,\tau]$.
+  \item \emph{Regime B (coupled pre-extinction: $\frac{1}{2}<\chi_0<1$ and $\tau_{\mathrm{sw}}(\chi_0)<\tau<\tau_{\mathrm{kill}}(\chi_0)$):} Set $y(s)=e^{-2s}$, $h(s)=\chi_0-1+e^{-2s}$ ($u\equiv 1$) on $[0,\tau-s_*]$, followed on $[\tau-s_*,\tau]$ ($\xi := s-(\tau-s_*)\in[0,s_*]$) by $y(s)=c_*\sqrt{1-4\xi}$, $h(s) = c_*(2s_*+\sqrt{1-4s_*}) - 2c_*\xi$ ($u(s)=c_*/y(s)\ge 1$), continued for $s>\tau$ by $y(s)=h(s)=y_* e^{-2(s-\tau)}$. By~\eqref{eq:thm4-sstar}, $h$ and $y$ match continuously at $s=\tau-s_*$ with $h(\tau-s_*)=c_*(2s_*+\sqrt{1-4s_*})>0$ and $h(\tau)=y(\tau)=y_*>0$; on Phase~1, $0<h<y$ trivially, and on Phase~2, $y^2-h^2$ is strictly concave ($-8c_*^2<0$) and nonnegative at both endpoints, so $0<h(s)\le y(s)$ throughout $[0,\tau]$.
+  \item \emph{Regime C (extinction horizon and beyond: $\tau\ge\tau_{\mathrm{kill}}(\chi_0)$ for $0<\chi_0<1$, plus $\chi_0=0$):} For any $\varepsilon\in(0,1)$ and any $\tau\ge\tau_{\mathrm{kill}}(\chi_0)$ ($\tau>0$), an explicit globally Lipschitz ($W^{1,\infty}_{\mathrm{loc}}([0,\infty))$, strictly positive $y_\varepsilon>0$, bounded $q_\varepsilon\in L^\infty$) admissible approximating trajectory satisfies $0 < y_\varepsilon(\tau) < \varepsilon$: if $\chi_0=0$, take $h_\varepsilon\equiv 0$ and $y_\varepsilon(s)=e^{-Ms}$ with $M=\max(2,\tau^{-1}\ln(2/\varepsilon))$ (so $0 < y_\varepsilon(\tau) \le \varepsilon/2 < \varepsilon$), while for any $a>0$ the admissible $AC_{\mathrm{loc}}$ trajectory $h\equiv 0$, $y(s)=e^{-2s}(1-s/a)_+$ attains $y(a)=0$ with $q-2y=e^{-2s}/a>0$ on $[0,a)$ and $\int_0^a q\,\dd s=1$ (whereas $y(0)=1$ precludes extinction at $\tau_{\mathrm{kill}}(0)=0$, so there is no earliest positive extinction time at $\chi_0=0$); if $0<\chi_0<1$, since $\lim_{\tau'\uparrow\tau_{\mathrm{kill}}(\chi_0)} y_*(\chi_0,\tau') = 0$, choose $\tau_\delta \in (0,\tau_{\mathrm{kill}}(\chi_0))$ with $y_*(\chi_0,\tau_\delta)<\varepsilon$, run the exact pre-extinction minimizer of Regime~A (for $\chi_0\le\frac{1}{2}$) or Regime~B (for $\chi_0>\frac{1}{2}$) on $[0,\tau_\delta]$, and continue with $y_\varepsilon(s)=h_\varepsilon(s)=y_*(\chi_0,\tau_\delta)e^{-2(s-\tau_\delta)}$ for $s>\tau_\delta$. Then $0 < y_\varepsilon(\tau) \le y_*(\chi_0,\tau_\delta) < \varepsilon$, proving that $y_*(\chi_0,\tau)=0$ is the exact global infimum for all $\tau\ge\tau_{\mathrm{kill}}(\chi_0)$. Moreover, strictly for $0<\chi_0<1$, $y=0$ is actually attained at $\tau=\tau_{\mathrm{kill}}(\chi_0)$ within the stated $AC_{\mathrm{loc}}$ class by taking the limiting $\tau_\delta\uparrow\tau_{\mathrm{kill}}$ profile with integrable inverse-square-root $q\in L^1_{\mathrm{loc}}$: for $\chi_0\le\frac{1}{2}$, $y(s)=\sqrt{1-s/\chi_0^2}$, $h(s)=\chi_0(1-s/\chi_0^2)$ on $[0,\chi_0^2]$ (with $\int_0^{\chi_0^2}q\,\dd s=1$, $q/(2y)\ge (4\chi_0^2)^{-1}\ge 1$); for $\frac{1}{2}<\chi_0<1$, $c_*:=2(1-\chi_0)$ with Phase~1 $y=e^{-2s}$, $h=\chi_0-1+e^{-2s}$ on $[0,\tau_{\mathrm{kill}}-\frac{1}{4}]$ followed by Phase~2 $y=c_*\sqrt{1-4\xi}$, $h=\frac{c_*}{2}(1-4\xi)$ on $\xi\in[0,\frac{1}{4}]$ (with $\int_0^{1/4}q\,\dd\xi = c_*$, $q/(2y)=(1-4\xi)^{-1}\ge 1$), and $y=h=0$ for $s\ge\tau_{\mathrm{kill}}$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Step 5.} \emph{Open-boundary relative-helicity flux~\eqref{eq:thm4-open-flux}:} Writing $\bA = \bA_P + \bA_T$ with $\bA_P=\nabla\times(P\br)$ (tangential, solenoidal) and $\bA_T=T\br$ (radial, $T|_{\Oext}\equiv 0$), orthogonality gives $H = 2\int_\Omega \bA_P\cdot\bB_T\,\dd V$. Differentiating: $\int_\Omega \bA_P\cdot\partial_t\bB_T\,\dd V = -\int_\Omega \bA_P\cdot(\nabla\times\bE)\,\dd V = -\int_\Omega \bB_P\cdot\bE\,\dd V - \oint_{S^2_{R_*}}(\bE_\parallel\times\bA_P)\cdot\hat{\br}\,\dd S$, while $\partial_t\bA_P+\partial_t\bA_T+\bE=-\nabla\phi$ in the simply connected shell $\Omega$ dotted with $\bB_T$ annihilates $\partial_t\bA_T=(\partial_t T)\br$ and $\nabla\phi$ (since $\nabla\cdot\bB_T=0$ and $B_{T,r}\equiv 0$ on $\partial\Omega$), yielding $\int_\Omega \partial_t\bA_P\cdot\bB_T\,\dd V = -\int_\Omega \bE\cdot\bB_T\,\dd V$. Summing, multiplying by $2$, and inserting $\bE_\parallel|_{S^2_{R_*}} = \eta\bJ_\parallel - B_r(\mathbf{v}_{e,\parallel}\times\hat{\br})$ from Theorem~\ref{thm:surface-flux}(a) with $((\mathbf{v}_{e,\parallel}\times\hat{\br})\times\bA_P)\cdot\hat{\br} = +\mathbf{v}_{e,\parallel}\cdot\bA_P$ proves~\eqref{eq:thm4-open-flux}.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:heating-floor}}{5} (Heating)}
+\label{app:heating-floor}
+
+\begin{proof}
+\smallskip\noindent\textbf{Step 1.} \emph{Orthogonal harmonic decoupling:} By the orthogonality in Step~1 of Appendix~\ref{app:conversion}, which uses only that $\eta$ is radial, $\Qohm = Q_P + Q_T \ge Q_P$, where $\bJ^{(P)} = -\mu_0^{-1}\sum_{\ell,m} (L_\ell u_{\ell m})\,r^{-1}(\hat{\br}\times\nabla_{S^2}Y_{\ell m})$ and $\oint_{S^2}|\hat{\br}\times\nabla_{S^2}Y_{\ell m}|^2\,\dd\Omega = \ell(\ell+1)$ yield
+\[
+  Q_P = \sum_{\ell=1}^\infty\sum_{m=-\ell}^\ell \frac{\ell(\ell+1)}{\mu_0^2}\int_{R_c}^{R_*} \eta(r)\,(L_\ell u_{\ell m}(r))^2\,\dd r.
+\]
+\smallskip\noindent\textbf{Step 2.} \emph{Exterior Robin matching and Green's integration by parts:} Vacuum matching with $\nabla\times\bB\in L^2(\Dcal)^3$ enforces $u_{\ell m}(r) \propto r^{-\ell}$ for $r\ge R_*$, hence $u_{\ell m}'(R_*) + \frac{\ell}{R_*}u_{\ell m}(R_*) = 0$. The kernel $\phi_\ell$ solves $L_\ell\phi_\ell = 0$ identically on $(R_c,R_*)$ with $\phi_\ell(R_c)=0$, $\phi_\ell'(R_c)=(2\ell+1)R_c^\ell$, and $\phi_\ell'(R_*) + \frac{\ell}{R_*}\phi_\ell(R_*) = (2\ell+1)R_*^\ell$. Integrating $\phi_\ell L_\ell u_{\ell m}$ by parts twice eliminates $u_{\ell m}'(R_c)$ identically:
+\[
+  \int_{R_c}^{R_*} \phi_\ell(r)\,L_\ell u_{\ell m}(r)\,\dd r
+  = \big[-\phi_\ell u_{\ell m}' + \phi_\ell' u_{\ell m}\big]_{R_c}^{R_*}
+  = (2\ell+1)\big(R_*^\ell u_{\ell m}(R_*) - R_c^\ell u_{\ell m}(R_c)\big).
+\]
+\smallskip\noindent\textbf{Step 3.} \emph{Weighted Cauchy--Schwarz, minimizer regularity, trace-preserving density, and partitions:} Applying Cauchy--Schwarz with weight $\eta(r)$ and substituting $u_{\ell m}(r) = r^2 B_{\ell m}(r)/[\ell(\ell+1)]$ yields~\eqref{eq:thm5-core-sum}, and setting $B_{\ell m}(R_c)=0$ yields~\eqref{eq:thm5-floor} with unique minimizer $L_\ell u_{\ell m} = \frac{(2\ell+1)R_*^\ell u_{\ell m}(R_*)}{\Ical_\ell[\eta]}\frac{\phi_\ell}{\eta}$ in $\Vcal$. Since $\Ical_\ell[\eta]\asymp R_*^{2\ell+3}/\ell$, we have $Q_{\ell m}^{\min}\asymp \ell|B_{\ell m}(R_*)|^2$, so finite minimal dissipation is equivalent to $B_r|_{S^2_{R_*}}\in H^{1/2}(S^2_{R_*})$. For each nonzero mode ($B_{\ell m}(R_*)\ne 0$), $\bJ^{(P)}_{\ell m} = c_{\ell m}\,\eta(r)^{-1}\frac{\phi_\ell(r)}{r}(\hat{\br}\times\nabla_{S^2}Y_{\ell m}) = c_{\ell m}\,\eta(|\bx|)^{-1}\frac{\phi_\ell(r)}{r^{\ell+1}}\,\bx\times\nabla(r^\ell Y_{\ell m}(\hat{\br}))$ with $c_{\ell m} := -\frac{(2\ell+1)R_*^{\ell+2}}{\ell(\ell+1)\mu_0\Ical_\ell[\eta]}B_{\ell m}(R_*)$ ($|c_{\ell m}|^2\asymp R_*^{-(2\ell+2)}|B_{\ell m}(R_*)|^2$): since $r^\ell Y_{\ell m}(\hat{\br})$ is a harmonic homogeneous polynomial, $\bJ^{(P)}_{\ell m}\in H^1(\Omega)^3$ (hence $\bB_{P,\ell m}\in H^2(\Omega)^3$) whenever $\eta\in W^{1,\infty}(R_c,R_*)$, and $\bB_{P,\ell m}\in C^\infty(\overline{\Omega})^3$ iff $\bx\mapsto\eta(|\bx|)\in C^\infty(\overline{\Omega})$ (when $R_c=0$, 1D smoothness such as $\eta(r)=(1+r/R_*)^{-1}$ lacks vanishing odd derivatives at $r=0$ and fails Cartesian $C^\infty$ at the origin). For $\eta\in W^{1,\infty}(R_c,R_*)$, using $\int_{R_c}^{R_*}\phi_\ell(r)^2\,\dd r\asymp R_*^{2\ell+3}/\ell$ and $\int_{R_c}^{R_*}|\phi_\ell'(r)|^2\,\dd r\asymp \ell R_*^{2\ell+1}$, both the angular gradient ($\ell^2(\ell+1)^2|c_{\ell m}|^2\int\eta^{-2}\phi_\ell^2\,\dd r/R_*^2$) and the radial derivative ($\ell(\ell+1)|c_{\ell m}|^2\int\eta^{-2}|\phi_\ell'|^2\,\dd r$) contribute $\asymp \ell^3|B_{\ell m}(R_*)|^2$ while the $\eta'$ term contributes $O(\ell|B_{\ell m}(R_*)|^2)$, giving $\|\nabla\bJ^{(P)}_{\ell m}\|_{L^2(\Omega)}^2 \asymp \ell^3|B_{\ell m}(R_*)|^2$; summing over $(\ell,m)$ yields $\bB^{\min}\in H^2(\Omega)^3$ iff $B_r|_{S^2_{R_*}}\in H^{3/2}(S^2_{R_*})$ (and $C^\infty(\overline{\Omega})^3$ iff $B_r|_{S^2_{R_*}}\in C^\infty(S^2_{R_*})$). For rough $\eta\in L^\infty(R_c,R_*)$ ($\eta_{\min}\le\eta\le\eta_{\max}$) and $B_r|_{S^2_{R_*}}\in H^{3/2}(S^2_{R_*})$, pick smooth origin-compatible $\eta_n\in C^\infty([R_c,R_*])$ with $\eta_{\min}\le\eta_n\le\eta_{\max}$ and $\eta_n\to\eta$ a.e.; letting $\bB^{(n)}\in H^2(\Omega)^3$ be the exact minimizer for $\eta_n$ with the \emph{identical} boundary data $\{B_{\ell m}(R_*)\}$ and $u_{\ell m}^*$ the exact $\Vcal$-minimizer for $\eta$, every mode preserves $B_{\ell m}(R_*)$ exactly and obeys (with $\kappa := \etamax/\etamin$)
+\[
+  Q_{\ell m}[\eta; u_{\ell m}^{(n)}]
+  \le \kappa\,Q_{\ell m}[\eta_n; u_{\ell m}^{(n)}]
+  \le \kappa\,Q_{\ell m}[\eta_n; u_{\ell m}^*]
+  \le \kappa^2\,Q_{\ell m}^{\min}[\eta],
+\]
+so Dominated Convergence yields $\Qohm[\eta; \bB^{(n)}]\to\sum_{\ell,m}Q_{\ell m}^{\min}[\eta]$. For any $\ell=1$ mode sharing both interface traces $(u_{1m}(R_*), u_{1m}(R_c))$, setting $L_1 u_{1m}^{\mathrm{pen}} := \frac{3(R_* u_{1m}(R_*)-R_c u_{1m}(R_c))}{\Ical_1[\eta]}\frac{\phi_1}{\eta}$ and $\delta u_{1m} := u_{1m} - u_{1m}^{\mathrm{pen}}$ gives $\int_{R_c}^{R_*}\eta(L_1 u_{1m}^{\mathrm{pen}})(L_1\delta u_{1m})\,\dd r \propto \int_{R_c}^{R_*}\phi_1(L_1\delta u_{1m})\,\dd r = 3(R_*\cdot 0 - R_c\cdot 0) = 0$, proving~\eqref{eq:thm5-pen-partition} and (for $u_{1m}(R_c)=0$)~\eqref{eq:thm5-partition}. Finally, rotational invariance of $\{Y_{1m}\}_{|m|\le 1}$ gives $\sum_{|m|\le 1}|B_{1m}(R_*)|^2 = \frac{4\pi}{3}B_p^2$ (yielding~\eqref{eq:thm5-dipole}) and $\sum_{|m|\le 1}|R_*^3 B_{1m}(R_*)-R_c^3 B_{1m}(R_c)|^2 = \frac{\mu_0^2}{3\pi}|\bmvec_{\mathrm{surf}}-\bmvec_{\mathrm{core}}|^2$; substituting into~\eqref{eq:thm5-core-sum} proves~\eqref{eq:thm5-core-mult} and~\eqref{eq:thm5-core-bound}, while direct evaluation of $\int_{R_c}^{R_*}(r^3-R_c^3)^2 r^{-2}\,\dd r$ gives~\eqref{eq:thm5-thin}.
+\end{proof}
+
+\section{Method and Accuracy of the Simulations}
+\label{app:numerics}
+
+\paragraph{Method.}
+We solve the full three-dimensional nonlinear equation~\eqref{eq:hall-ohm-si}, without axisymmetry or linearization, in double precision (64-bit IEEE floating point, dimensionless units $\mu_0 = 1$, $R_* = 1$) on a single GPU across two complementary geometries: (i)~a 3D spherical conducting shell (inner core radius $R_c/R_* = 0.80$ for Theorem~\ref{thm:surface-flux}, $R_c/R_* = 0.75$ for Theorems~\ref{thm:conversion}--\ref{thm:helicity-survival}, and thin-crust $R_c/R_* = 0.90$ for Theorem~\ref{thm:heating-floor}; Chebyshev radial collocation $N_r = 16$, real spherical-harmonic truncation $L_{\max} = 12$ with exact vacuum Robin outer matching, nonlinear Meissner inner boundary discretization enforcing $\Phi(R_c)=0$ [$B_r(R_c)=0$] and a cached-LU analytical-Jacobian 2D surface Newton solve for the spheroidal electric condition $E_S(R_c) := (\eta(R_c)/R_c)\Psi'(R_c) + E_{H,S}(R_c)=0$ leaving $\bB_T(R_c)$ completely free, and the textbook L-stable, stiffly accurate third-order IMEX Runge--Kutta scheme $\mathrm{ARS}(4,4,3)$~\cite{Ascher1997}, whose ten unmixed and mixed order-$1/2/3$ conditions are verified in exact rational arithmetic), and (ii)~a 3D dealiased pseudospectral periodic cube $\mathbb{T}^3_{2\pi}$ ($N = 64^3$ with $2/3$-rule dealiasing and fourth-order integrating-factor Runge--Kutta IFRK4 time stepping). 
+\paragraph{Initial data.}
+The initial data are built to satisfy the boundary conditions at $t=0$; where we checked this (see below), the error is $10^{-14}$--$10^{-16}$. There are two kinds of poloidal initial data, and common toroidal profiles, in $u := (r-R_c)/(R_*-R_c)\in[0,1]$: (a)~in Theorems~\ref{thm:surface-flux}(b), \ref{thm:conversion}(a), \ref{thm:attractor-stability}, and~\ref{thm:helicity-survival}(c), poloidal modes use the cubic profile $\Phi_\ell(r) \propto u^3(1 + c_4 u)$ with $c_4 = -(3+\ell\Delta R/R_*)/(4+\ell\Delta R/R_*)$ (satisfying $\Phi(R_c)=\Phi'(R_c)=\Phi''(R_c)=0$ together with exact outer vacuum Robin $\Phi'(R_*)+\frac{\ell}{R_*}\Phi(R_*)=0$), while Theorem~\ref{thm:surface-flux}(a) uses buried $u^3(1-u)^3$ profiles; (b)~in Theorem~\ref{thm:heating-floor} (testing both uniform $\eta=0.01$ and a stratified quadratic-$\sigma$ proxy $\eta(r)=0.01/[0.01+0.99((R_*-r)/\Delta R)^2]$ on $R_c/R_*=0.90$), the $(1,0)$ poloidal dipole is initialized directly from the exact discrete Meissner variational minimizer solving $L_1\Phi_{10} = \phi_1/\eta$ with $\Phi_{10}(R_c)=0$ and $\Phi_{10}'(R_*)+\Phi_{10}(R_*)/R_*=0$, rescaled to $\max|\Phi_{10}| = 0.005$ (which has nonzero free inner tangential derivative $\Phi_{10}'(R_c)=0.0773160$ [uniform] and $0.1264022$ [stratified], expressly admissible under Theorem~\ref{thm:heating-floor}, while preserving instantaneous $E_T(R_c,0)=0$ to $\le 3.5\times 10^{-15}$ because $\eta(R_c)L_1\Phi_{10}(R_c)=\phi_1(R_c)=0$; initial $\Qohm/Q_{\mathrm{dip}}^{\min}=1.276762$ [uniform] and $2.352796$ [stratified]), with the cubic profile $u^3(1+c_4 u)$ supplying only the additional $(2,1)$ poloidal perturbation (amplitude $0.001$) alongside $(2,0)$ ($0.006$) and $(3,2)$ ($0.003$) surface-current toroidal modes. Toroidal modes use $\Psi(r)\propto u^2(1-u)(3-2u)$ for surface-current runs ($\Psi(R_c)=\Psi'(R_c)=\Psi(R_*)=\Psi''(R_*)=0$, nonzero $\Psi'(R_*)$) and $\Psi(r)\propto 1-\frac{3}{2}u^2+\frac{1}{2}u^3$ for check~(5) below, with a free inner field ($\Psi(R_c)\ne 0$, $\Psi'(R_c)=\Psi(R_*)=\Psi''(R_*)=0$). For free non-axisymmetric multi-$\ell$ $\Psi(R_c)\ne 0$ in check~(5), a closed-form one-step linear compatibility projection adds $\Phi''(R_c)$ and $\Psi'(R_c)$ modes (leaving $\bB_\parallel(R_c), J_r(R_c)$, and $\bE_{H,\parallel}(R_c)$ invariant) that cancel the inner Hall electric components identically, setting both $|E_S(R_c,0)|$ and $|E_T(R_c,0)|$ to $\sim 10^{-16}$. 
+\paragraph{Compatibility at $t=0$.}
+The boundary conditions ($\Phi(R_c)=0$, $E_S(R_c)=0$, outer Robin, and $\Psi(R_*)=0$) are enforced at every stage of the time stepping. That the initial data satisfy them at $t=0$ is a separate matter; we checked it for check~(5) and for the runs of Theorems~\ref{thm:attractor-stability}, \ref{thm:helicity-survival}(c) and~\ref{thm:heating-floor}, and for the runs of Theorems~\ref{thm:surface-flux}(b), \ref{thm:conversion}(a) and~\ref{thm:heating-floor} we recorded the boundary values at the end of the run. Higher-order time-differentiated $C^2_t$-up-to-the-boundary compatibility conditions are not enforced at $t=0$: specifically, in Theorem~\ref{thm:conversion}(b) (instantaneous outer $\max|\eta\Psi''(R_*)|=3.05\times 10^{-14}$) the resistive third derivative yields $\partial_r\dot\Psi(R_c,0)=\eta\Psi'''(R_c)\approx -0.923$ ($\dot E_S(R_c,0)\approx -6.15\times 10^{-3}$), and in Theorem~\ref{thm:helicity-survival}(c) the nonlinear Hall right-hand side yields $\max|\dot\Psi(R_*,0)|\approx 0.561$ (dominated by the $(3,0)$ mode). Accordingly, mild resolved initial boundary layers can arise at $t=0^+$, and the runs of this paper are checks of scaling and of consistency at finite resolution, and not realizations of $C^2_t$-up-to-the-boundary initial compatibility.
+
+\paragraph{Accuracy.}
+A comparison at higher resolution in the spherical shell ($N_r = 20$, $L_{\max} = 14$) agrees with the runs of Table~\ref{tab:gpu-summary} ($N_r = 16$, $L_{\max} = 12$) to $<0.008\%$ across buried-field emergence ($4.94\times 10^{-5}$), polar-spot concentration ($\mathcal{R}_m = 1.13822$ vs.\ $1.13830$; $|\bmvec|/|\bmvec_0| = 1.09816$ vs.\ $1.09813$), toroidal breakout ($1.65\times 10^{-7}$), and stratified heating ($7.14\times 10^{-5}$), to $0.31\%$ on high-$\Ha_*$ poloidal-to-toroidal conversion at peak net gain ($0.31279$ vs.\ $0.31375$, distinct from Table~\ref{tab:gpu-summary}'s along-trajectory maximum ratio $0.3616$), and to $1.47\times 10^{-13}$ on the fundamental Meissner decay rate $\lambda_1(\Vcal) = 0.849087195539$ (at $\eta=0.02, \mu_0=1, R_c/R_*=0.75$, i.e., dimensionless $\lambda_1\mu_0 R_*^2/\eta = 42.454360$). Before these runs the program passed eight checks, five of them at machine precision and three at finite resolution or finite $\Delta t$: (1)~spherical-harmonic orthonormality ($3.55\times 10^{-15}$); (2)~Theorem~\ref{thm:heating-floor} exact dipole minimizer ($\Qohm/Q_{\mathrm{dip}}^{\min} = 1.000000000000084$, spectral-vs-physical error $6.51\times 10^{-16}$); (3)~Theorem~\ref{thm:surface-flux} pure-dipole ratio $\mathcal{R}_m = 0.999912$ (exact $1.0$, finite surface quadrature of $|B_r|$); (4)~Theorem~\ref{thm:attractor-stability} rigid-rotation zero-torque integral with free $\bB_T(R_c)$ (relative error $1.88\times 10^{-15}$); (5)~3D nonlinear Meissner inner-boundary enforcement at $\Ha = 9.33$ ($\eta=0.02$, $\chi=2.0$, $R_c/R_*=0.75$) with free $|\Psi(R_c)|=1.60\times 10^{-2}$ ($40$ steps: initial $|E_S(R_c,0)|=1.52\times 10^{-17}$, $|E_T(R_c,0)|=3.18\times 10^{-16}$; monitored $\max|E_S(R_c)| = 2.06\times 10^{-15}$, $\max|E_T(R_c)| = 3.77\times 10^{-5}$, $\max|P_{\mathrm{in}}|/\Qohm = 8.58\times 10^{-6}$, time-integrated $|\int P_{\mathrm{in}}\,\dd t|/\int\Qohm\,\dd t = 2.90\times 10^{-6}$, energy-balance relative error $7.84\times 10^{-5}$); (6)~Theorem~\ref{thm:conversion}(b) instantaneous single-$\ell$ toroidal breakout ($4.86\times 10^{-16}$ vs.\ $0.8016$ for multi-$\ell$); (7)~$\mathbb{T}^3$ ideal-Hall conservation ($\Delta E/E = 1.00\times 10^{-14}$, $\Delta H/H = 1.79\times 10^{-14}$); and (8)~$\mathrm{ARS}(4,4,3)$ full 3D nonlinear $\Delta t$-halving temporal convergence ($\Delta t \in \{2.5, 1.25, 0.625\}\times 10^{-4}$, relative errors $4.58\times 10^{-6}\to 6.84\times 10^{-7}\to 8.46\times 10^{-8}$, observed slopes $2.745$ and $3.015$).
+
+\paragraph{The inner boundary.}
+To test the convergence of the toroidal electric component $E_T(R_c)$ and of the energy $|P_{\mathrm{in}}|/\Qohm$ that leaks through the inner boundary, we compared $N_r\in\{12,16,20\}$ over $60$ steps in three runs: (a)~check~(5) with free $\Psi(R_c)$ ($L_{\max}=6$, $\Delta t=5\times 10^{-5}$), where initial $|E_T(R_c,0)|\le 4.27\times 10^{-16}$, monitored $\max|E_T(R_c)|$ decreases monotonically $6.92\times 10^{-5}\to 3.77\times 10^{-5}\to 2.22\times 10^{-5}$, end $|P_{\mathrm{in}}|/\Qohm$ drops $1.13\times 10^{-5}\to 5.29\times 10^{-6}\to 4.29\times 10^{-6}$, and time-integrated $|\int P_{\mathrm{in}}\,\dd t|/\int\Qohm\,\dd t$ decreases monotonically $5.73\times 10^{-6}\to 2.86\times 10^{-6}\to 6.81\times 10^{-7}$; (b)~Theorem~\ref{thm:attractor-stability} rigid rotation with $\Omega_e=12$ ($L_{\max}=12$, $\Delta t=1.2\times 10^{-6}$), where initial $|E_S(R_c,0)|\le 2.48\times 10^{-17}$, $|E_T(R_c,0)|\le 2.39\times 10^{-16}$, $|P_{\mathrm{in}}(0)|/\Qohm\le 8.76\times 10^{-30}$, and 60-step $|\int P_{\mathrm{in}}\,\dd t|/\int\Qohm\,\dd t$ reaches $9.93\times 10^{-8}$, $1.66\times 10^{-7}$, and $2.81\times 10^{-8}$ (across the full runs to $t=0.08$, $|\int P_{\mathrm{in}}\,\dd t|/\int\Qohm\,\dd t$ is $1.92\times 10^{-7}$ for $\Omega_e=0$, $5.32\times 10^{-3}$ for $\Omega_e=5$, $1.98\times 10^{-2}$ for $\Omega_e=12$ [with peak $|P_{\mathrm{in}}|/\Qohm = 5.42\times 10^{-2}$, corresponding to $\approx 0.0092$ initial-energy units of cumulative inner-boundary leakage], $2.02\times 10^{-7}$ for subcritical shear, and $5.00\times 10^{-5}$ for supercritical shear); and (c)~Theorem~\ref{thm:helicity-survival}(c) open-shell helicity ($L_{\max}=12$, $\Delta t=2\times 10^{-5}$, $\eta=5\times 10^{-4}$, $\chi=5.0$), where initial $|P_{\mathrm{in}}(0)|/\Qohm\le 6.23\times 10^{-29}$, monitored $\max|E_T(R_c)|$ decreases monotonically $7.12\times 10^{-6}\to 4.74\times 10^{-6}\to 2.12\times 10^{-6}$, and $|\int P_{\mathrm{in}}\,\dd t|/\int\Qohm\,\dd t$ drops monotonically $6.49\times 10^{-7}\to 5.34\times 10^{-7}\to 2.46\times 10^{-7}$ ($5.89\times 10^{-5}$ over the full run to $t=0.015$). Across all remaining runs in the shell, end-of-run $|P_{\mathrm{in}}|/\Qohm$ remains $6.66\times 10^{-5}$ / $1.65\times 10^{-4}$ (Theorem~\ref{thm:surface-flux}(b) poleward/equatorward), $1.67\times 10^{-3}$ (Theorem~\ref{thm:conversion}(a) strongest $P\to T$ at $\chi=8$), and $1.16\times 10^{-5}$ / $4.99\times 10^{-5}$ (Theorem~\ref{thm:heating-floor} uniform/stratified), while outer-boundary toroidal compatibility in Theorem~\ref{thm:conversion}(b) obeys $\max|\eta\Psi''(R_*)| = 3.05\times 10^{-14}$ across all three cases.
+
+\FloatBarrier
+\begin{thebibliography}{44}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Goldreich and Reisenegger(1992)]{GoldreichReisenegger1992}
+Peter Goldreich and Andreas Reisenegger.
+\newblock Magnetic field decay in isolated neutron stars.
+\newblock \emph{Astrophysical Journal}, 395:\penalty0 250--258, 1992.
+\newblock \doi{10.1086/171646}.
+
+\bibitem[Cumming et~al.(2004)Cumming, Arras, and
+  Zweibel]{CummingArrasZweibel2004}
+Andrew Cumming, Phil Arras, and Ellen~G. Zweibel.
+\newblock Magnetic field evolution in neutron star crusts due to the {Hall}
+  effect and {Ohmic} decay.
+\newblock \emph{Astrophysical Journal}, 609:\penalty0 999--1017, 2004.
+\newblock \doi{10.1086/421324}.
+
+\bibitem[Pons and Vigan{\`o}(2019)]{PonsVigano2019}
+Jos{\'e}~A. Pons and Daniele Vigan{\`o}.
+\newblock Magnetic, thermal and rotational evolution of isolated neutron stars.
+\newblock \emph{Living Reviews in Computational Astrophysics}, 5:\penalty0 3,
+  2019.
+\newblock \doi{10.1007/s41115-019-0006-7}.
+
+\bibitem[Pons et~al.(2026)Pons, Dehman, and Vigan{\`o}]{PonsDehmanVigano2026}
+Jos{\'e}~A. Pons, Clara Dehman, and Daniele Vigan{\`o}.
+\newblock Magnetic, thermal and rotational evolution of isolated neutron stars.
+\newblock \emph{Living Reviews in Computational Astrophysics}, 12:\penalty0 5,
+  2026.
+\newblock \doi{10.1007/s41115-026-00028-4}.
+
+\bibitem[Vainshtein et~al.(2000)Vainshtein, Chitre, and
+  Olinto]{VainshteinChitreOlinto2000}
+Samuel~I. Vainshtein, Shashikumar~M. Chitre, and Angela~V. Olinto.
+\newblock Rapid dissipation of magnetic fields due to the {Hall} current.
+\newblock \emph{Physical Review E}, 61:\penalty0 4422--4430, 2000.
+\newblock \doi{10.1103/PhysRevE.61.4422}.
+
+\bibitem[Rheinhardt and Geppert(2002)]{RheinhardtGeppert2002}
+Matthias Rheinhardt and Ulrich Geppert.
+\newblock {Hall}-drift induced magnetic field instability in neutron stars.
+\newblock \emph{Physical Review Letters}, 88:\penalty0 101103, 2002.
+\newblock \doi{10.1103/PhysRevLett.88.101103}.
+
+\bibitem[Hollerbach and R{\"u}diger(2004)]{HollerbachRudiger2004}
+Rainer Hollerbach and G{\"u}nther R{\"u}diger.
+\newblock {Hall} drift in the stratified crusts of neutron stars.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  347:\penalty0 1273--1278, 2004.
+\newblock \doi{10.1111/j.1365-2966.2004.07307.x}.
+
+\bibitem[Pons and Geppert(2007)]{PonsGeppert2007}
+Jos{\'e}~A. Pons and Ulrich Geppert.
+\newblock Magnetic field dissipation in neutron star crusts: from magnetars to
+  isolated neutron stars.
+\newblock \emph{Astronomy \& Astrophysics}, 470:\penalty0 303--315, 2007.
+\newblock \doi{10.1051/0004-6361:20077456}.
+
+\bibitem[Reisenegger et~al.(2007)Reisenegger, Benguria, Prieto, Araya, and
+  Lai]{Reisenegger2007}
+Andreas Reisenegger, Rafael Benguria, Joaqu{\'\i}n~P. Prieto, Pablo~A. Araya,
+  and Dong Lai.
+\newblock {Hall} drift of axisymmetric magnetic fields in solid neutron-star
+  matter.
+\newblock \emph{Astronomy \& Astrophysics}, 472:\penalty0 233--240, 2007.
+\newblock \doi{10.1051/0004-6361:20077874}.
+
+\bibitem[Kojima and Kisaka(2012)]{KojimaKisaka2012}
+Yasufumi Kojima and Shota Kisaka.
+\newblock Magnetic field decay with {Hall} drift in neutron star crusts.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  421:\penalty0 2722--2730, 2012.
+\newblock \doi{10.1111/j.1365-2966.2012.20509.x}.
+
+\bibitem[Bondi and Gold(1950)]{BondiGold1950}
+Hermann Bondi and Thomas Gold.
+\newblock On the generation of magnetism by fluid motion.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  110\penalty0 (6):\penalty0 607--611, 1950.
+\newblock \doi{10.1093/mnras/110.6.607}.
+
+\bibitem[Backus(1968)]{Backus1968}
+George~E. Backus.
+\newblock Kinematics of geomagnetic secular variation in a perfectly conducting
+  core.
+\newblock \emph{Philosophical Transactions of the Royal Society of London.
+  Series A, Mathematical and Physical Sciences}, 263\penalty0 (1141):\penalty0
+  239--266, 1968.
+\newblock \doi{10.1098/rsta.1968.0014}.
+
+\bibitem[Gubbins and Roberts(1983)]{GubbinsRoberts1983}
+D.~Gubbins and N.~Roberts.
+\newblock Use of the frozen flux approximation in the interpretation of
+  archaeomagnetic and palaeomagnetic data.
+\newblock \emph{Geophysical Journal of the Royal Astronomical Society},
+  73\penalty0 (3):\penalty0 675--687, 1983.
+\newblock \doi{10.1111/j.1365-246X.1983.tb03339.x}.
+
+\bibitem[Marchant et~al.(2014)Marchant, Reisenegger, Valdivia, and
+  Hoyos]{Marchant2014}
+Pablo Marchant, Andreas Reisenegger, Juan~Alejandro Valdivia, and Jaime~H.
+  Hoyos.
+\newblock Stability of {Hall} equilibria in neutron star crusts.
+\newblock \emph{Astrophysical Journal}, 796:\penalty0 94, 2014.
+\newblock \doi{10.1088/0004-637X/796/2/94}.
+
+\bibitem[Berger(1984)]{Berger1984}
+Mitchell~A. Berger.
+\newblock Rigorous new limits on magnetic helicity dissipation in the solar
+  corona.
+\newblock \emph{Geophysical \& Astrophysical Fluid Dynamics}, 30:\penalty0
+  79--104, 1984.
+\newblock \doi{10.1080/03091928408210078}.
+
+\bibitem[Berger and Field(1984)]{BergerField1984}
+Mitchell~A. Berger and George~B. Field.
+\newblock The topological properties of magnetic helicity.
+\newblock \emph{Journal of Fluid Mechanics}, 147:\penalty0 133--148, 1984.
+\newblock \doi{10.1017/S0022112084002019}.
+
+\bibitem[Woltjer(1958)]{Woltjer1958}
+Lodewijk Woltjer.
+\newblock A theorem on force-free magnetic fields.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 44:\penalty0
+  489--491, 1958.
+\newblock \doi{10.1073/pnas.44.6.489}.
+
+\bibitem[Arnold and Khesin(2021)]{ArnoldKhesin2021}
+Vladimir~I. Arnold and Boris~A. Khesin.
+\newblock \emph{Topological Methods in Hydrodynamics}.
+\newblock Springer, Cham, 2nd edition, 2021.
+\newblock \doi{10.1007/978-3-030-74278-2}.
+
+\bibitem[Yeates and Hornig(2026)]{YeatesHornig2026}
+Anthony~R. Yeates and Gunnar Hornig.
+\newblock Energy bounds from relative magnetic helicity in spherical shells.
+\newblock \emph{Astrophysical Journal}, 999\penalty0 (1):\penalty0 46, 2026.
+\newblock \doi{10.3847/1538-4357/ae30dd}.
+
+\bibitem[Backus(1958)]{Backus1958}
+George Backus.
+\newblock A class of self-sustaining dissipative spherical dynamos.
+\newblock \emph{Annals of Physics}, 4\penalty0 (4):\penalty0 372--447, 1958.
+\newblock \doi{10.1016/0003-4916(58)90054-X}.
+
+\bibitem[Parker(1972)]{Parker1972}
+R.~L. Parker.
+\newblock Inverse theory with grossly inadequate data.
+\newblock \emph{Geophysical Journal International}, 29\penalty0 (2):\penalty0
+  123--138, 1972.
+\newblock \doi{10.1111/j.1365-246X.1972.tb02203.x}.
+
+\bibitem[Gubbins(1975)]{Gubbins1975}
+David Gubbins.
+\newblock Can the {Earth's} magnetic field be sustained by core oscillations?
+\newblock \emph{Geophysical Research Letters}, 2\penalty0 (9):\penalty0
+  409--412, 1975.
+\newblock \doi{10.1029/GL002i009p00409}.
+
+\bibitem[Jackson and Livermore(2009)]{JacksonLivermore2009}
+Andrew Jackson and Philip Livermore.
+\newblock On {Ohmic} heating in the {Earth's} core {I}: nutation constraints.
+\newblock \emph{Geophysical Journal International}, 177\penalty0 (2):\penalty0
+  367--382, 2009.
+\newblock \doi{10.1111/j.1365-246X.2008.04008.x}.
+
+\bibitem[Karageorgopoulos et~al.(2019)Karageorgopoulos, Gourgouliatos, and
+  Contopoulos]{KarageorgopoulosGourgouliatosContopoulos2019}
+V.~Karageorgopoulos, K.~N. Gourgouliatos, and I.~Contopoulos.
+\newblock Current closure through the neutron star crust.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  487\penalty0 (3):\penalty0 3333--3341, 2019.
+\newblock \doi{10.1093/mnras/stz1507}.
+
+\bibitem[Gourgouliatos and
+  Cumming(2014{\natexlab{a}})]{GourgouliatosCumming2014MNRAS}
+Konstantinos~N. Gourgouliatos and Andrew Cumming.
+\newblock {Hall} effect in neutron star crusts: evolution, endpoint and
+  dependence on initial conditions.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  438:\penalty0 1618--1629, 2014{\natexlab{a}}.
+\newblock \doi{10.1093/mnras/stt2300}.
+
+\bibitem[Gourgouliatos and
+  Cumming(2014{\natexlab{b}})]{GourgouliatosCumming2014PRL}
+Konstantinos~N. Gourgouliatos and Andrew Cumming.
+\newblock {Hall} attractor in axially symmetric magnetic fields in neutron star
+  crusts.
+\newblock \emph{Physical Review Letters}, 112:\penalty0 171101,
+  2014{\natexlab{b}}.
+\newblock \doi{10.1103/PhysRevLett.112.171101}.
+
+\bibitem[Wood and Hollerbach(2015)]{WoodHollerbach2015}
+Toby~S. Wood and Rainer Hollerbach.
+\newblock Three-dimensional simulations of the magnetic stress in a neutron
+  star crust.
+\newblock \emph{Physical Review Letters}, 114:\penalty0 191101, 2015.
+\newblock \doi{10.1103/PhysRevLett.114.191101}.
+
+\bibitem[Gourgouliatos and Pons(2019)]{GourgouliatosPons2019}
+Konstantinos~N. Gourgouliatos and Jos{\'e}~A. Pons.
+\newblock Nonaxisymmetric {Hall} instability: A key to understanding magnetars.
+\newblock \emph{Physical Review Research}, 1:\penalty0 032049(R), 2019.
+\newblock \doi{10.1103/PhysRevResearch.1.032049}.
+
+\bibitem[Brandenburg(2020)]{Brandenburg2020}
+Axel Brandenburg.
+\newblock {Hall} cascade with fractional magnetic helicity in neutron star
+  crusts.
+\newblock \emph{Astrophysical Journal}, 901:\penalty0 18, 2020.
+\newblock \doi{10.3847/1538-4357/abad92}.
+
+\bibitem[Igoshev et~al.(2021)Igoshev, Popov, and
+  Hollerbach]{IgoshevPopovHollerbach2021}
+Andrei~P. Igoshev, Sergei~B. Popov, and Rainer Hollerbach.
+\newblock Evolution of neutron star magnetic fields.
+\newblock \emph{Universe}, 7:\penalty0 351, 2021.
+\newblock \doi{10.3390/universe7090351}.
+
+\bibitem[Gourgouliatos and Hollerbach(2016)]{GourgouliatosHollerbach2016}
+Konstantinos~N. Gourgouliatos and Rainer Hollerbach.
+\newblock Resistive tearing instability in electron-{MHD}: application to
+  neutron star crusts.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  463:\penalty0 3381--3389, 2016.
+\newblock \doi{10.1093/mnras/stw2309}.
+
+\bibitem[Brandenburg and Kumar(2026)]{BrandenburgKumar2026}
+Axel Brandenburg and Vinay Kumar.
+\newblock Evolutionary tracks and isochrones of the inverse {Hall} cascade,
+  2026.
+\newblock Preprint, arXiv:2610.40092.
+
+\bibitem[Vigan{\`o} et~al.(2013)Vigan{\`o}, Rea, Pons, Perna, Aguilera, and
+  Miralles]{Vigano2013}
+Daniele Vigan{\`o}, Nanda Rea, Jos{\'e}~A. Pons, Rosalba Perna, D{\'e}bora~N.
+  Aguilera, and Juan~A. Miralles.
+\newblock Unifying the observational diversity of isolated neutron stars via
+  magneto-thermal evolution models.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  434:\penalty0 123--141, 2013.
+\newblock \doi{10.1093/mnras/stt1008}.
+
+\bibitem[Potekhin et~al.(2020)Potekhin, Zyuzin, Yakovlev, Beznogov, and
+  Shibanov]{Potekhin2020}
+Alexander~Y. Potekhin, Dmitry~A. Zyuzin, Dmitry~G. Yakovlev, Mikhail~V.
+  Beznogov, and Yuri~A. Shibanov.
+\newblock Thermal luminosities of cooling neutron stars.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  496:\penalty0 5052--5071, 2020.
+\newblock \doi{10.1093/mnras/staa1871}.
+
+\bibitem[Olausen and Kaspi(2014)]{OlausenKaspi2014}
+Scott~A. Olausen and Victoria~M. Kaspi.
+\newblock The {McGill} magnetar catalog.
+\newblock \emph{Astrophysical Journal Supplement Series}, 212:\penalty0 6,
+  2014.
+\newblock \doi{10.1088/0067-0049/212/1/6}.
+
+\bibitem[Manchester et~al.(2005)Manchester, Hobbs, Teoh, and
+  Hobbs]{Manchester2005}
+R.~N. Manchester, G.~B. Hobbs, A.~Teoh, and M.~Hobbs.
+\newblock The {Australia Telescope National Facility} pulsar catalogue.
+\newblock \emph{Astronomical Journal}, 129:\penalty0 1993--2006, 2005.
+\newblock \doi{10.1086/428488}.
+
+\bibitem[Posselt et~al.(2024)Posselt, Pavlov, Ho, and Haberl]{Posselt2024}
+B.~Posselt, G.~G. Pavlov, W.~C.~G. Ho, and F.~Haberl.
+\newblock {NICER} timing of the {X-Ray} thermal isolated neutron star {RX
+  J0806.4--4123}.
+\newblock \emph{Astrophysical Journal}, 972\penalty0 (2):\penalty0 197, 2024.
+\newblock \doi{10.3847/1538-4357/ad5f8c}.
+
+\bibitem[Chae and Schonbek(2013)]{ChaeSchonbek2013}
+Dongho Chae and Maria~E. Schonbek.
+\newblock On the temporal decay for the {Hall}-magnetohydrodynamic equations.
+\newblock \emph{Journal of Differential Equations}, 255:\penalty0 3971--3982,
+  2013.
+\newblock \doi{10.1016/j.jde.2013.07.059}.
+
+\bibitem[Dai(2021)]{Dai2021}
+Mimi Dai.
+\newblock Local well-posedness for the {Hall-MHD} system in optimal {Sobolev}
+  spaces.
+\newblock \emph{Journal of Differential Equations}, 289:\penalty0 159--181,
+  2021.
+\newblock \doi{10.1016/j.jde.2021.04.019}.
+
+\bibitem[Sellick and Ray(2026)]{SellickRay2026}
+Kathleen Sellick and Subharthi Ray.
+\newblock Correlating surface magnetic field decay with internal field depth of
+  isolated neutron stars, 2026.
+\newblock Preprint, arXiv:2609.39428.
+
+\bibitem[Chandrasekhar and Kendall(1957)]{ChandrasekharKendall1957}
+Subrahmanyan Chandrasekhar and P.~C. Kendall.
+\newblock On force-free magnetic fields.
+\newblock \emph{Astrophysical Journal}, 126:\penalty0 457--460, 1957.
+\newblock \doi{10.1086/146413}.
+
+\bibitem[Dehman and Pons(2025)]{DehmanPons2025}
+Clara Dehman and Jos{\'e}~A. Pons.
+\newblock Magnetar field dynamics shaped by chiral anomalies and helicity.
+\newblock \emph{Physical Review Research}, 7:\penalty0 033231, 2025.
+\newblock \doi{10.1103/rhv5-nd4v}.
+
+\bibitem[Rau(2026)]{Rau2026}
+Peter~B. Rau.
+\newblock Magnetar magnetothermal evolution with {Landau}-quantized electrons:
+  enhanced {Joule} heating due to free electron diamagnetism and the magnetar
+  heating problem.
+\newblock \emph{Astrophysical Journal}, 1013:\penalty0 220, 2026.
+\newblock \doi{10.3847/1538-4357/aeb6ef}.
+
+\bibitem[Ascher et~al.(1997)Ascher, Ruuth, and Spiteri]{Ascher1997}
+Uri~M. Ascher, Steven~J. Ruuth, and Raymond~J. Spiteri.
+\newblock Implicit-explicit {Runge--Kutta} methods for time-dependent partial
+  differential equations.
+\newblock \emph{Applied Numerical Mathematics}, 25\penalty0 (2--3):\penalty0
+  151--167, 1997.
+\newblock \doi{10.1016/S0168-9274(97)00056-1}.
+
+\end{thebibliography}
+
+\end{document}
