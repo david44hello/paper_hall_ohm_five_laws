@@ -1,0 +1,58 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+import HallOhmCrustLaw
+
+#check @HallOhmCrustLaw.Paper.lemma21_energy_balance_and_spectral_gap
+#print axioms HallOhmCrustLaw.Paper.lemma21_energy_balance_and_spectral_gap
+
+#check @HallOhmCrustLaw.Paper.theorem1a_surface_polarity_inversion_and_reg_flux
+#print axioms HallOhmCrustLaw.Paper.theorem1a_surface_polarity_inversion_and_reg_flux
+
+#check @HallOhmCrustLaw.Paper.theorem1b_buried_barrier_and_three_halves_dipole_ceiling
+#print axioms HallOhmCrustLaw.Paper.theorem1b_buried_barrier_and_three_halves_dipole_ceiling
+
+#check @HallOhmCrustLaw.Paper.theorem1c_finite_eta_modal_floor
+#print axioms HallOhmCrustLaw.Paper.theorem1c_finite_eta_modal_floor
+
+#check @HallOhmCrustLaw.Paper.theorem2a_bidirectional_conversion_ceiling
+#print axioms HallOhmCrustLaw.Paper.theorem2a_bidirectional_conversion_ceiling
+
+#check @HallOhmCrustLaw.Paper.theorem2b_toroidal_breakout_selection_rules
+#print axioms HallOhmCrustLaw.Paper.theorem2b_toroidal_breakout_selection_rules
+
+#check @HallOhmCrustLaw.Paper.theorem3_reynolds_orr_stability_and_crossover
+#print axioms HallOhmCrustLaw.Paper.theorem3_reynolds_orr_stability_and_crossover
+
+#check @HallOhmCrustLaw.Paper.theorem4b_coupled_survival_floor_optimality_and_phase_transition
+#print axioms HallOhmCrustLaw.Paper.theorem4b_coupled_survival_floor_optimality_and_phase_transition
+
+#check @HallOhmCrustLaw.Paper.theorem4ac_unconstrained_floor_and_open_flux
+#print axioms HallOhmCrustLaw.Paper.theorem4ac_unconstrained_floor_and_open_flux
+
+#check @HallOhmCrustLaw.Paper.theorem5_meissner_heating_floor_and_core_penetration
+#print axioms HallOhmCrustLaw.Paper.theorem5_meissner_heating_floor_and_core_penetration
+
+#check @HallOhmCrustLaw.Witnesses.ez_isUnit
+#print axioms HallOhmCrustLaw.Witnesses.ez_isUnit
+
+#check @HallOhmCrustLaw.Witnesses.hallElectric_tangProj_nontrivial
+#print axioms HallOhmCrustLaw.Witnesses.hallElectric_tangProj_nontrivial
+
+#check @HallOhmCrustLaw.Witnesses.etaHall_one_pos_and_lt_one
+#print axioms HallOhmCrustLaw.Witnesses.etaHall_one_pos_and_lt_one
+
+#check @HallOhmCrustLaw.Witnesses.beltramiWitness_pos
+#print axioms HallOhmCrustLaw.Witnesses.beltramiWitness_pos
+
+#check @HallOhmCrustLaw.Witnesses.meissnerKernel_nontrivial
+#print axioms HallOhmCrustLaw.Witnesses.meissnerKernel_nontrivial
+
+#check @HallOhmCrustLaw.Witnesses.thinCrustAmpRatio_nontrivial
+#print axioms HallOhmCrustLaw.Witnesses.thinCrustAmpRatio_nontrivial
+
+#check @HallOhmCrustLaw.Witnesses.solidBallInhomogEta_nontrivial
+#print axioms HallOhmCrustLaw.Witnesses.solidBallInhomogEta_nontrivial
+
+#check @HallOhmCrustLaw.Witnesses.excessDipoleWitness_nontrivial
+#print axioms HallOhmCrustLaw.Witnesses.excessDipoleWitness_nontrivial

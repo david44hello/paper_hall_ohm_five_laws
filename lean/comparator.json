@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HallOhmCrustLaw.Paper.lemma21_energy_balance_and_spectral_gap",
+    "HallOhmCrustLaw.Paper.theorem1a_surface_polarity_inversion_and_reg_flux",
+    "HallOhmCrustLaw.Paper.theorem1b_buried_barrier_and_three_halves_dipole_ceiling",
+    "HallOhmCrustLaw.Paper.theorem1c_finite_eta_modal_floor",
+    "HallOhmCrustLaw.Paper.theorem2a_bidirectional_conversion_ceiling",
+    "HallOhmCrustLaw.Paper.theorem2b_toroidal_breakout_selection_rules",
+    "HallOhmCrustLaw.Paper.theorem3_reynolds_orr_stability_and_crossover",
+    "HallOhmCrustLaw.Paper.theorem4b_coupled_survival_floor_optimality_and_phase_transition",
+    "HallOhmCrustLaw.Paper.theorem4ac_unconstrained_floor_and_open_flux",
+    "HallOhmCrustLaw.Paper.theorem5_meissner_heating_floor_and_core_penetration"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
